@@ -2,7 +2,7 @@
 
 ## Starten
 
-Pak de map uit en dubbelklik op **magazine.html**. De losse paginabestanden (`pagina-01.html` …) openen het magazine ook, op die pagina.
+Pak de map uit en dubbelklik op **index.html**. De losse paginabestanden (`pagina-01.html` …) openen het magazine ook, op die pagina.
 
 Er is geen internet en geen webserver nodig. Werkt in actuele versies van Chrome, Edge, Firefox en Safari.
 
@@ -20,7 +20,7 @@ Er is geen internet en geen webserver nodig. Werkt in actuele versies van Chrome
 
 ## Aanpassen
 
-Bestanden: `magazine.html` (start, menu en navigatie), `pagina-NN.html` (één per pagina), `stijl.css` (alle opmaak), `bediening.js` (al het gedrag – meestal niet nodig om aan te passen), `fotos/`, `lettertypes/`.
+Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per pagina), `stijl.css` (alle opmaak), `bediening.js` (al het gedrag – meestal niet nodig om aan te passen), `fotos/`, `lettertypes/`.
 
 - **Tekst** is gewone HTML. Open het paginabestand (of het ene HTML-bestand) in een teksteditor en wijzig de tekst tussen de tags.
 - **Kleuren en lettertypes**: het THEMA-deel onderaan `stijl.css` (variabelen zoals `--mz-accent`).
@@ -29,7 +29,7 @@ Bestanden: `magazine.html` (start, menu en navigatie), `pagina-NN.html` (één p
 - **Pop-ups**: een element `<div class="mz-popup" id="id" data-title="Titel">…</div>` op dezelfde pagina; alles met `data-popup="id"` opent het.
 - **Tooltips**: zet `data-tip="tekst"` op een element.
 - **Interne links**: `data-goto="5"` springt naar pagina 5.
-- **Pagina's / menu**: titels en volgorde staan in het `mz-config`-blok bovenaan `magazine.html`.
+- **Pagina's / menu**: titels en volgorde staan in het `mz-config`-blok bovenaan `index.html`.
 - **Lees-meer-lades**: `<div class="mz-drawer" id="id" data-title="…">`, geopend met `data-drawer="id"`.
 - Accordeons (`mz-accordion`), tabbladen (`mz-tabs`), flipkaarten (`mz-flip`) en carrousels (`mz-carousel`) zijn ook gewone HTML; kopieer een bestaande om er nog een te maken.
 
@@ -195,7 +195,7 @@ Bestanden: `magazine.html` (start, menu en navigatie), `pagina-NN.html` (één p
 
 **21. Stewardtraining: stewards als gastheer**
 - popup window 'Over het onderzoek · Stewards en melden'
-- 1 hover tooltip(s)
+- 2 hover tooltip(s)
 - 6 jump link(s) to: 1, 13, 22, 33, 34
 - 1 custom interactive element
 
@@ -305,7 +305,7 @@ Bestanden: `magazine.html` (start, menu en navigatie), `pagina-NN.html` (één p
 
 **34. Projecten, publicaties en auteurs**
 - 1 hover tooltip(s)
-- 24 jump link(s) to: 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 30, 32, 33, 34
+- 25 jump link(s) to: 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 30, 32, 33, 34
 
 ## Niet overgenomen uit de presentatie
 

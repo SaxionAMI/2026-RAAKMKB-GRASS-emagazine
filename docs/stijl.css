@@ -1861,3 +1861,5 @@ a.vid-yt { cursor: pointer; }
 .bn-two .bn-lit li { font-size: 14.5px; margin-bottom: 6px; padding-top: 7px; padding-bottom: 7px; }
 .bn-two .bn-list a { cursor: pointer; font-weight: 700; white-space: nowrap; color: var(--mz-ink); text-decoration: none; border-bottom: 2px solid var(--mz-accent); }
 .page-34 .pt-title { white-space: nowrap; }
+
+.mz-dialog .cv-note { font-size: .82em; line-height: 1.5; margin: 0 0 14px; color: var(--mz-ink); }
