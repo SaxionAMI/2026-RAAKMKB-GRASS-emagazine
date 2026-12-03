@@ -1908,3 +1908,21 @@ document.addEventListener('click', function (e) {
 })();
 /* v23: (i) in canvas labels must not toggle the checkbox */
 (function(){document.querySelectorAll('.cv-i').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();});});})();
+/* v24 · p09: pin op de stadionkaart opent het netwerk gefilterd op die plek */
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-popup="p09-kg"]'); if (!t) return;
+    var f = document.querySelector('iframe.kg-frame'); if (!f) return;
+    var base = f.getAttribute('data-base'), loc = t.getAttribute('data-kg-loc');
+    f.setAttribute('data-src', base + (loc ? '#locatie=' + encodeURIComponent(loc) : '#magazine'));
+  }, true);
+})();
+/* v24 · knoppen binnen een popup die een andere popup openen (via verborgen opener op de pagina) */
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ond-open]'); if (!b) return;
+    e.preventDefault();
+    var o = document.querySelector('.ond-hid [data-popup="' + b.getAttribute('data-ond-open') + '"]');
+    if (o) o.click();
+  });
+})();

@@ -1927,3 +1927,22 @@ a.vid-yt { cursor: pointer; }
 .page-01 .p01-over:hover { border-color: var(--mz-accent); color: var(--mz-accent); }
 .cv-i { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 6px; border-radius: 50%; border: 0; background: var(--mz-accent); color: var(--night); font: 800 12px/1 var(--mz-font-display); font-style: italic; cursor: help; vertical-align: 2px; padding: 0; }
 .cv-i.sm { width: 17px; height: 17px; font-size: 10px; margin-left: 4px; vertical-align: 1px; }
+/* v24 · p09 causaal netwerk */
+.kg-map { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); background: #ddd; }
+.kg-map img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kg-txt { position: absolute; }
+.kg-txt h3 { margin: 8px 0 0; font: 800 30px/1.15 var(--mz-font-display); }
+.mz-page .kg-sub { margin: 10px 0 0; font-size: 19px; line-height: 1.45; color: var(--mz-muted); }
+.kg-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 16px; font-size: 15px; color: var(--mz-muted); }
+.kg-legend b { color: var(--mz-ink); font: 800 15px var(--mz-font-display); margin-right: 4px; }
+.kg-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.kg-d { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.kg-d.int { background: #2563eb; border-radius: 3px; } .kg-d.pos { background: var(--pos); } .kg-d.neg { background: var(--neg); } .kg-d.neu { background: #78716c; }
+.kg-l { width: 26px; height: 0; border-top: 2.5px solid var(--mz-ink); display: inline-block; }
+.kg-l.kg-hyp { border-top-style: dashed; } .kg-l.side { border-top-color: #E8892B; }
+.kg-btn { margin-top: 18px; font-size: 16px; padding: 12px 22px; }
+.ond-nw { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; } .ond-nw .cn-btn { margin-top: 0; font-size: 14px; padding: 10px 16px; }
+.kg-legend .kg-br { flex-basis: 100%; height: 0; }
+.kg-legend span { white-space: nowrap; }
+.kg-legend b { flex-basis: 100%; }
+.kg-l { flex: none; }

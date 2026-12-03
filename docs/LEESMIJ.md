@@ -95,6 +95,19 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - 1 tabbed panel (4 tabs)
 
 **9. Causaal netwerk**
+- hotspot 'Netwerk bij Online / Social Media / Ticketing' → popup
+- hotspot 'Netwerk bij Openbaar vervoer (Trein/Bus)' → popup
+- hotspot 'Netwerk bij Pendelbus & Opstapplek' → popup
+- hotspot 'Netwerk bij Parkeerterrein & Aanlooproute' → popup
+- hotspot 'Netwerk bij Stadionomgeving / Foodtrucks' → popup
+- hotspot 'Netwerk bij Ingang / Poort / Fouillering' → popup
+- hotspot 'Netwerk bij Stadionomloop / Catering / Rookzone' → popup
+- hotspot 'Netwerk bij Tribune / Zitplaatsen' → popup
+- hotspot 'Netwerk bij Speelveld / Arbitrage' → popup
+- hotspot 'Netwerk bij Uitgang & Looproutes' → popup
+- hotspot 'Netwerk bij Fanshop' → popup
+- hotspot 'Netwerk bij Stadionbreed / Cluborganisatie' → popup
+- popup window 'Causaal netwerk · Van reis tot nazorg'
 - popup window 'Causaal netwerk · Roken in het stadion'
 - popup window 'Causaal netwerk · Ongewenst gedrag (positief)'
 - popup window 'Causaal netwerk · Ongewenst gedrag (negatief)'

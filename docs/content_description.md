@@ -3,13 +3,23 @@
 > **Bron van waarheid** voor de inhoud van dit magazine. Aanwijzingen, conventies en CriticMarkup: zie de skill pptx-interactive-magazine, sectie «content_description.md».
 > Wijzig eerst dit bestand. Het magazine wordt alleen op aanwijzing opnieuw gegenereerd. Bij verschillen met de HTML: navragen.
 
-**Versie:** v23 · 03-12-2026 · bestand `grass-e-magazine-v23.zip` (pakt uit als map `docs/`, start met `index.html`)
+**Versie:** v26 · 04-12-2026 · bestand `grass-e-magazine-v26.zip` (pakt uit als map `docs/`, start met `index.html`)
+
+## Werkpunt p15 vervalt (03-12-2026)
+{>>Gevolgen bij doorvoeren, ter controle:
+- **Hernummering:** p16–p34 worden p15–p33 (magazine telt 33 pagina's). Alle sprongen (`data-goto`), hotspots op p01 (bijv. «→ pagina 30» wordt «→ pagina 29»), verwijzingen «→ pNN» op p34 (Bronnen) en de paginakoppen in dit bestand schuiven mee. Bestandsnamen `pages/NN-*.html` en kruisverwijzingen in de tekst («zie p21» enz.) ook.
+- **Over het onderzoek:** hoofdstuk Monitoring alleen nog op p13 en p14; de tab op p15 vervalt.
+- **p14:** wordt de laatste pagina van Monitoring; «volgende» gaat direct naar Rookvrij.
+- **Vraag:** paginanummers in dit bestand meteen hernummeren bij doorvoeren, of de oude nummers houden tot de definitieve versie?<<}
 
 ## Versies
 Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) volgen dezelfde nummering.
 
 | Versie | Datum | Belangrijkste wijzigingen |
 |---|---|---|
+| v26 | 04-12-2026 | p09 explorer: hub-knopen geel met pulserende ring en beter zichtbaar als ze niet geselecteerd zijn |
+| v25 | 04-12-2026 | p09 explorer in de popup: standaard donkere modus, «Hubs: Locatie», alle locaties aangevinkt; een pin markeert de gekozen plek |
+| v24 | 03-12-2026 | p09 opnieuw ingericht: stadionkaart met twaalf pins en het uitgebreide causale netwerk (los pakket `causaal-netwerk/`, offline, magazinestijl) in een popup; de twee WP1-netwerken als knoppen in «Over het onderzoek» |
 | v23 | 03-12-2026 | p01 knop «ⓘ Over dit e-magazine» naast de kicker; p09 nieuwe lead; p13/p14 «Demo dashboard →»; p30 als praatplaat: quote boven «Uitkomst», Fan Cam-voorbeeld weg, knop «Vul het canvas zelf in» onder het canvas, nieuwe noot; p31 (i) per canvasonderdeel en per supporterstype; p34 ECA (2020); Over het onderzoek: monitoring (opzet, status) en canvas (doel) |
 | v22 | 03-12-2026 | p01 link en popup «Over dit e-magazine»; p03 bouwstenen als accordeon met iconen, «Waarom een schets?» als één zin; p05 knoppen dam/rivier weg, doorlink naar fan-interactie (p27); p12 kicker en menutitel «Gastvrijheidsbeleving in stadions»; p10 popup «Eén boodschap, de hele reis» (losse asset reis-campagne.html) |
 | v21 | 03-12-2026 | p13: knop «Wat heeft de veiligheidsorganisatie eraan?» weg, «stewards» linkt naar p21; p13/p14: live demo als popup, meer ruimte tussen de blokken |
@@ -118,7 +128,7 @@ Bron: kritische ethische reflectie op GRASS (document onderzoeksteam; auteur bev
 | E2 | p13, blok «Proactief handelen» | {~~«Bijvoorbeeld via een steward, de omroep of een LED-boodschap.»~>«Het dashboard signaleert, mensen beslissen: een steward, de omroep of een LED-boodschap.»~~} |
 | E3 | p13, slogan | {--«Het publiek is een sensor.»--} verwijderd |
 | E4 | p14, (i) Privacy by design | {++«Meet de groep, niet het individu. … geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»++} *(«hoeft»: bewaren kan technisch wel; ontwerpkeuze)* |
-| E5 | p15, voetregel | {++«Het dashboard toont de stemming per vak, geen oordeel over de mensen in dat vak.»++} |
+| E5 | {~~p15~>demo-dashboard (popup p13/p14)~~}, voetregel | {++«Het dashboard toont de stemming per vak, geen oordeel over de mensen in dat vak.»++} |
 | E6 | p03, (i) bij de definitie | {++«Je kunt veiligheid op twee manieren zien: veiligheid ván risico's, door beheersing, en veiligheid óm samen een goede wedstrijd te maken, door er zelf vorm aan te geven. Positieve veiligheid hoort bij de tweede.»++} |
 | E7 | p05, popup «Gastvrijheid als instrument» | {++Kop «De prijs van veiligheid» · «Collectieve maatregelen leggen de last van een kleine groep bij iedereen; gerichte maatregelen vragen dat je personen herkent. Positieve veiligheid richt zich vooral op wat je aan de voorkant kunt bereiken: de meerderheid draagt de norm die de minderheid corrigeert, en meten op groepsniveau laat zien of dat werkt. Het neemt de noodzaak van repressieve maatregelen niet weg, maar kan de omvang ervan wel beperken.»++} |
 | E8 | p05, popup, deel «De dam» | {++«Weerstand groeit vooral waar inspraak ontbreekt. Wie supporters zeggenschap geeft, neemt een deel van die weerstand weg.»++} |
@@ -138,7 +148,7 @@ Bron: kritische ethische reflectie op GRASS (document onderzoeksteam; auteur bev
 |---|---|---|---|
 | Causale netwerken | p09 | Diagnose WP1; hulpmiddel; focusgroep stewards opgezet | Michael de Louwere, Danny Plass-Oude Bos, Brenda Groen |
 | Guest journey | p11–12 | Uitgewerkt; enquête in plan van aanpak | Tessa Maassen, Brenda Groen |
-| Monitoring | p13–15 | Technische haalbaarheid getoetst | Evander van Wolfswinkel, Dongying Wang, Wouter Teeuw |
+| Monitoring | {~~p13–15~>p13–14~~} | Technische haalbaarheid getoetst | Evander van Wolfswinkel, Dongying Wang, Wouter Teeuw |
 | Rookvrij stadion | p16–20 | Enquête afgerond; video's gemaakt, effect niet gemeten | Studenten Smart Solutions; begeleiding Justin Meerenburgh, Danny Plass-Oude Bos; namen studenten |
 | Stewards en melden | p21–22 | Focusgroep opgezet; meldconcepten nog niet in gebruik | Michael de Louwere |
 | Interieur | p23–26 | Ontwerpconcepten | Brenda Groen, Justin Meerenburgh |
@@ -189,7 +199,7 @@ Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van v
 - p12 · Wat maakt of breekt de beleving? — *Hoe*
 - p13 · Monitoring: sfeer meetbaar maken — *Wat · Monitoring*
 - p14 · Audio monitoring: hoe werkt het? — *Wat · Monitoring*
-- p15 · Live sentimentdashboard — *Wat · Monitoring*
+- {--p15 · Live sentimentdashboard — *Wat · Monitoring*--} {>>p15 vervalt als pagina; het dashboard blijft alleen bereikbaar via de popups op p13 en p14. De pagina's erna schuiven één nummer op (p16 → p15 … p34 → p33).<<}
 - p16 · Samen naar een rookvrij stadion — *Wat · Rookvrij*
 - p17 · Bewustzijnsvideo: roken — *Wat · Rookvrij*
 - p18 · Hoe denken supporters over roken en het rookverbod? — *Wat · Rookvrij*
@@ -739,7 +749,7 @@ Klik op een stap; het paneel toont:
 
 **Kernboodschap:** Een causaal netwerk is gereedschap: het helpt aangrijpingspunten te vinden, een gedeeld beeld te maken en aannames bespreekbaar te maken. Het is een hulpmiddel, geen bewezen model.
 
-**Verhaal:** Tweede pagina van «Hoe». Links: wat een causaal netwerk is en waarvoor je het gebruikt (drie functies), met de kanttekening «hulpmiddel, geen bewezen model». Rechts: de twee GRASS-netwerken als kaarten met doorkijkjes. Elke kaart opent het interactieve netwerk in een grote popup. Onderaan de volgende stap: de pijlen rond stewards toetsen (→ p21).
+**Verhaal:** Tweede pagina van «Hoe». Links: wat een causaal netwerk is en waarvoor je het gebruikt (drie functies), met de kanttekening «hulpmiddel, geen bewezen model». Rechts (v24): de stadionkaart met het uitgebreide netwerk; de twee WP1-netwerken staan onder «Over het onderzoek». Voorheen: de twee GRASS-netwerken als kaarten met doorkijkjes. Elke kaart opent het interactieve netwerk in een grote popup. Onderaan de volgende stap: de pijlen rond stewards toetsen (→ p21).
 
 #### Inhoud (letterlijk)
 - «Hoe» · «Causaal netwerk»
@@ -749,22 +759,19 @@ Klik op een stap; het paneel toont:
 - 02 «Een gedeeld beeld maken» · «Club, stewards, KNVB en supporters praten over dezelfde plaat.»
 - 03 «Aannames bespreekbaar maken» · «Elke pijl is een bewering om te bespreken of te toetsen.»
 - «Hulpmiddel, geen bewezen model. De netwerken wijzen aan waar je kunt ingrijpen, niet wat het meeste oplevert.»
-- Kaart 1 · «Netwerk 1 · praatplaat» · «Roken in het stadion» · «Acht groepen oorzaken komen samen in één kern, met gevolgen voor imago, kosten en handhaving.»
-  - «Zichtbare regels en een goede rookplek zijn goed te beïnvloeden, verslaving nauwelijks.»
-  - «Bij weerstand tegen ‘betutteling’ telt vooral de toon waarop je iemand aanspreekt.»
-  - Knop «Bekijk het netwerk →»
-- Kaart 2 · «Netwerk 2 · positief en negatief» · «Ongewenst gedrag» · «Van uitgangssituatie via de wedstrijd naar resultaat, in een positieve en een negatieve versie.»
-  - «De beleving op de tribune is het knooppunt waar de meeste pijlen samenkomen.»
-  - «Een steward werkt niet los van regels, supporterscoördinator en organisatie.»
-  - «Alcohol speelt al vóór de wedstrijd mee, dus buiten het stadion.»
-  - Knoppen «Positief →» · «Negatief →»
+- Rechts: stadionkaart (`media/stadion-locaties.jpg`) met twaalf pins, één per plek: 1 Online / social media / ticketing · 2 Openbaar vervoer · 3 Pendelbus & opstapplek · 4 Parkeerterrein & aanlooproute · 5 Stadionomgeving / foodtrucks · 6 Ingang / poort / fouillering · 7 Stadionomloop / catering / rookzone · 8 Tribune / zitplaatsen · 9 Speelveld / arbitrage · 10 Uitgang & looproutes · 11 Fanshop · 12 Stadionbreed / cluborganisatie *(v24)*
+- «Het netwerk · plek en moment» · «Alles hangt samen, van reis tot nazorg» *(v24)*
+- «Het netwerk verbindt wat er gebeurt met wat je kunt doen, per plek in en rond het stadion en per fase van het wedstrijdbezoek. Zo zie je welke oorzaken achter een incident zitten en welke interventies daar aangrijpen.» *(v24)*
+- «Hoe lees je het?» · «Interventie» · «Positief effect» · «Incident of oorzaak» · «Neutraal» · «Oorzaak → gevolg» · «Hypothese» · «Onbedoeld neveneffect» *(v24)*
+- Knop «Verken het netwerk →» *(v24)*
 - «Volgende stap: de pijlen rond stewards toetsen in een focusgroep. Stewards →»
 
 #### Interactie en verborgen inhoud
 - **(i) bij 02:** «Het netwerk over roken is in toegankelijke taal opgesteld en gebruikt als praatplaat in focusgroepen en interviews (WP1-diagnose, rookvrij stadion).»
 - **(i) bij de kanttekening:** «De onderzoekers noemen de indeling zelf rudimentair. De meeste pijlen werken twee kanten op en hebben geen gewicht of bron; een deel berust op aannames, zoals de groei van evenementen naar Amerikaans voorbeeld. De positieve en negatieve versie zijn spiegelbeelden: één model met een plus- en minkant per knooppunt werd te groot om mee te werken.»
+- **Pins op de stadionkaart** (tooltip «nr · plek») en de knop «Verken het netwerk →» openen popup `p09-kg` (xl) met de volledige explorer `causaal-netwerk/index.html` (zoeken, filters, layouts, kaarten, relaties, kaarten toevoegen, Excel in- en uitlezen). Standaard bij openen in de popup *(v25)*: donkere modus, layout «Hubs: Locatie» (stadionkaart als achtergrond), alle locaties aangevinkt in het filter. Een pin selecteert en markeert de hub van die plek (`#locatie=…`, banner «Geselecteerd: …», de rest gedimd); de knop opent zonder selectie (`#magazine`). Los geopend (zonder #) gelden de standaardinstellingen van v8. Hub-knopen (plekken) zijn geel met het aantal kaarten en een pulserende ring, zodat zichtbaar is waar je kunt klikken; bij een selectie blijven de andere hubs goed zichtbaar (licht gedimd), de geselecteerde hub krijgt een witte rand. *(v26)*
+- **Over het onderzoek:** kopje «De netwerken uit werkpakket 1» met knoppen «Roken in het stadion →», «Ongewenst gedrag · positief →» en «Ongewenst gedrag · negatief →» (popups hieronder). *(v24)*
 - **Popups (formaat xl)** `p09-roken`, `p09-pos`, `p09-neg`: interactieve netwerkviewer (`netwerken/index.html#roken`, `#ongewenst-gedrag/positief`, `#ongewenst-gedrag/negatief`). De viewer laadt pas bij openen en stopt bij sluiten. In de viewer: tabbladen per netwerk, wissel positief/negatief, zoeken, zoomen, klik op een knooppunt voor «wordt beïnvloed door» en «beïnvloedt». In het zijpaneel: «Hulpmiddel, geen bewezen model. Elke pijl is een bewering om te bespreken, te toetsen of te weerleggen.»
-- **Schetsjes** op de kaarten zijn decoratief (geen data).
 
 #### Links (uit)
 - «Stewards →» → p21
@@ -772,6 +779,8 @@ Klik op een stap; het paneel toont:
 #### Media
 - `netwerken/index.html` (viewer), `netwerken/data/roken.json|.js`, `netwerken/data/ongewenst-gedrag.json|.js`. De `.js`-varianten laden de data ook bij openen via dubbelklik (file://); de `.json` blijven de bron. b.sh kopieert de map naar de dist.
 - Netwerk «ongewenst gedrag» vertaald naar het Nederlands (alle zones, groepen, knooppunten en het pijllabel «De club beïnvloedt alles»). «Liaison officer» is vertaald als «supporterscoördinator».
+
+- `causaal-netwerk/` (v24): explorer op basis van `causaal_netwerk-v8.html` met ingebouwde data v5 (`causaal_netwerk_input_v5.xlsx`). Offline gemaakt: D3, SheetJS, gecompileerde Tailwind en de lettertypen staan in `causaal-netwerk/lib` en `fonts`. Magazinestijl: Montserrat-koppen, warme grijstinten, accent en knoopkleuren van het magazine (interventie blauw, positief groen, negatief rood). Titel «GRASS Causaal netwerk». Automatisch inlezen van een .xlsx werkt alleen via een webserver (bijv. GitHub Pages); bij dubbelklik laadt de ingebouwde data. Achtergrond voor de layout «Hubs: Locatie»: `causaal-netwerk/stadion-locaties-grijs.jpg`.
 
 #### Theorie & bronnen
 - WP1-diagnose ongewenst gedrag (versie voor de clubs en extern rapport): causaal netwerk positief/negatief, «rudimentair», «gereedschap om tot ideeën te komen voor interventies», deels gebaseerd op interviews met (oud-)veiligheidscoördinatoren, deels aannames. Causaal netwerk 12-07-2025.
@@ -788,11 +797,15 @@ Klik op een stap; het paneel toont:
 - Popup «Kerngedachte». Dit citaat is de conclusie van de WP1-diagnose rookvrij stadion. {++Voorstel: opnemen op p16 (Rookvrij), als popup of slotzin.++}
 
 #### Open punten
+- [ ] Wie hebben het uitgebreide netwerk (explorer v8) gemaakt? Nodig voor «Wie» in «Over het onderzoek».
+- [ ] Tabblad «Volledigheidscontrole» in de Excel noemt lege fasen (aankondiging, ticketverkoop, nazorg) en alle interventies staan op «Nog te beoordelen»; op verzoek staat er geen statusvermelding op de pagina.
+- [ ] De twee WP1-netwerken zitten ook in het nieuwe netwerk (bron «WP1 Diagnose»); bewust dubbel.
 - [ ] Is de focusgroep met stewards al gehouden? Zo ja: uitkomsten gebruiken om de pijlen rond stewards te toetsen en de «volgende stap» bij te werken.
 - [ ] Negatief netwerk, groep Pers: knooppunt «Steeds hameren op het imago van de club (boeren / joden / arbeiders)» letterlijk vertaald uit de bron. Gevoelige formulering in een publiek magazine: zo houden, of neutraler maken («stereotypen over de club»)?
 - [ ] Doorkijkjes «verslaving nauwelijks te beïnvloeden» en «toon van aanspreken» zijn een interpretatie van het netwerk, geen uitkomst van het onderzoek: akkoord?
 
 #### Wijzigingslog
+- 2026-12-03 · v24 · Rechterkant opnieuw: twee netwerkkaarten vervangen door de stadionkaart met twaalf pins en de explorer «Van reis tot nazorg» in een popup; de twee WP1-netwerken verhuisd naar «Over het onderzoek».
 - 2026-12-01 · Pagina heringericht: kernboodschap «gereedschap», drie functies, kanttekening met (i), twee netwerkkaarten met doorkijkjes, interactieve viewer in popup (Nederlands), nieuwe les uit de WP1-diagnose, volgende stap naar p21 *(doorgevoerd in de HTML)*
 
 ### p10 · Campagne
@@ -1077,7 +1090,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 #### Links (uit)
 - «Hoe werkt het? →» → p14
-- «Demo dashboard →» → popup met de live demo (p15, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
+- «Demo dashboard →» → popup met de live demo ({~~p15~>losse asset `media/demo-dashboard.html`~~}, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
 - woord «stewards» in de inleiding → p21 *(v21; vervangt de knop «Wat heeft de veiligheidsorganisatie eraan? →», die is verwijderd)*
 
 #### Media
@@ -1106,7 +1119,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 **Kernboodschap:** Van geluid naar inzicht in vier stappen; het systeem analyseert het geluid van de massa, niet wat mensen zeggen.
 
-**Verhaal:** Legt de techniek uit: opnemen per tribune, spectrogram, classificatie met een neuraal netwerk en weergave op een dashboard. «Privacy by design» maakt duidelijk dat er geen spraakherkenning is. Leidt naar de live demo (p15).
+**Verhaal:** Legt de techniek uit: opnemen per tribune, spectrogram, classificatie met een neuraal netwerk en weergave op een dashboard. «Privacy by design» maakt duidelijk dat er geen spraakherkenning is. Leidt naar de {~~live demo (p15)~>demo in de popup «Demo dashboard →»~~}{++ en sluit het hoofdstuk Monitoring af; daarna volgt Rookvrij++}.
 
 #### Inhoud (letterlijk)
 - «Wat · Monitoring» · «Van geluid naar inzicht»
@@ -1141,7 +1154,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
   - «Privacy by design: geluid, geen gesprekken ⓘ»: «Meet de groep, niet het individu. Het systeem analyseert het geluid van de massa, niet wat mensen zeggen: geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»
 
 #### Links (uit)
-- «Demo dashboard →» → popup met de live demo (p15) *(v21)*
+- «Demo dashboard →» → popup met de live demo ({~~p15~>losse asset `media/demo-dashboard.html`~~}) *(v21)*
 
 #### Media
 - `stadion-microfoons.png` · alt: «Stadion met microfoons per tribune»
@@ -1157,11 +1170,13 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 ### p15 · Live sentimentdashboard
 
-`pages/15-live-dashboard.html` · Menutitel: «Live dashboard (demo)» · Status: review
+`pages/15-live-dashboard.html` · Menutitel: «Live dashboard (demo)» · Status: {~~review~>vervalt als pagina~~}
+
+{>>p15 vervalt als pagina in het magazine (geen menu-item, geen eigen paginanummer, niet bereikbaar met ←/→). De inhoud hieronder blijft de bron voor het demo-dashboard in de popups «Demo dashboard →» op p13 en p14: het wordt een losse asset `media/demo-dashboard.html` (zelfde widget, zonder bovenbalk en zonder «Over het onderzoek»-tab). De voetregel met «Gesimuleerde data» en E5 blijft in die asset staan.<<}
 
 **Kernboodschap:** Een gesimuleerd dashboard laat zien hoe sentiment per vak en events (goal, spanning) live zichtbaar worden.
 
-**Verhaal:** Maakt monitoring tastbaar: bezoekers spelen zelf met vakken, events en de tijdlijn. De melding bij oplopende spanning («steward, omroep of LED-boodschap») laat zien hoe gastvrij bijsturen werkt. Sluit het hoofdstuk Monitoring af; daarna volgt Rookvrij (p16).
+**Verhaal:** Maakt monitoring tastbaar: bezoekers spelen zelf met vakken, events en de tijdlijn. De melding bij oplopende spanning («steward, omroep of LED-boodschap») laat zien hoe gastvrij bijsturen werkt. {--Sluit het hoofdstuk Monitoring af; daarna volgt Rookvrij (p16).--}
 
 #### Inhoud (letterlijk)
 - «Wat · Monitoring · Interactieve demo Live sentimentdashboard»
