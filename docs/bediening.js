@@ -1433,7 +1433,7 @@
     rd.style.setProperty('--ro', (0.35 + 0.65 * k).toFixed(3));
     rd.style.setProperty('--rdim', (0.15 + 0.35 * k).toFixed(3));
     rd.setAttribute('aria-valuenow', Math.round(k * 100));
-    bRiv.classList.toggle('on', k > .5); bDam.classList.toggle('on', k <= .5);
+    if (bRiv) { bRiv.classList.toggle('on', k > .5); bDam.classList.toggle('on', k <= .5); }
   }
   function tween(to, ms) {
     cancelAnimationFrame(anim); var from = x, t0 = performance.now();
@@ -1450,8 +1450,8 @@
   rd.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { cancelAnimationFrame(anim); set(x + (e.key === 'ArrowLeft' ? -40 : 40)); e.preventDefault(); e.stopPropagation(); }
   });
-  bDam.addEventListener('click', function () { tween(A, 1400); });
-  bRiv.addEventListener('click', function () { tween(B, 1400); });
+  if (bDam) bDam.addEventListener('click', function () { tween(A, 1400); });
+  if (bRiv) bRiv.addEventListener('click', function () { tween(B, 1400); });
   set(A);
   // replay the morph each time the page is entered
   var pg = rd.closest('.mz-page'), was = false;

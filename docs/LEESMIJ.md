@@ -49,6 +49,7 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - hotspot 'Meldinstrument' → jump to page 22
 - hotspot 'Gewenst gedrag' → jump to page 3
 - popup window 'Project GRASS'
+- popup window 'Over dit e-magazine'
 - 1 hover tooltip(s)
 - 2 jump link(s) to: 2, 18
 - 1 custom interactive element
@@ -60,16 +61,11 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - 1 custom interactive element
 
 **3. Positieve veiligheid**
-- popup window 'Bouwsteen 01 · Verbondenheid & gemeenschapszin'
-- popup window 'Bouwsteen 02 · Zorg & een gastvrije omgeving'
-- popup window 'Bouwsteen 03 · Participatie & zelfregulering'
-- popup window 'Bouwsteen 04 · Vertrouwen & procedurele rechtvaardigheid'
-- popup window 'Bouwsteen 05 · Focus op gewenst gedrag & herstel'
-- popup window 'Waarom een schets?'
 - popup window 'Positieve veiligheid en beleid'
 - 1 hover tooltip(s)
-- 6 jump link(s) to: 5, 6, 8
-- 3 custom interactive element
+- 5 jump link(s) to: 5, 6, 8
+- 1 accordion (5 sections)
+- 2 custom interactive element
 
 **4. Waarom voetbal zo heftig is**
 - 2 hover tooltip(s)
@@ -79,7 +75,7 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 **5. De rivier en de dam**
 - popup window 'Gastvrijheid als instrument voor veiligheid'
 - 6 hover tooltip(s)
-- 1 jump link(s) to: 21
+- 2 jump link(s) to: 21, 27
 - 1 custom interactive element
 
 **6. De kracht van de groep**
@@ -108,6 +104,7 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - 2 custom interactive element
 
 **10. Campagne**
+- popup window 'Eén boodschap, samen · de reis van de supporter en de campagne'
 - 1 hover tooltip(s)
 - 1 jump link(s) to: 7
 
@@ -117,7 +114,7 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - 6 jump link(s) to: 11, 12, 13, 18, 33, 34
 - 1 custom interactive element
 
-**12. Stadionbeleving: killers, versterkers & Inviting, Care, Comfort**
+**12. Gastvrijheidsbeleving in stadions: killers, versterkers & Inviting, Care, Comfort**
 - popup window 'Belevingskiller: Nonchalante medewerkers'
 - popup window 'Belevingskiller: Viezigheid en rommel'
 - popup window 'Belevingskiller: Oncomfortabele omgeving'
@@ -141,16 +138,18 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - 1 custom interactive element
 
 **13. Monitoring: sfeer meetbaar maken**
+- popup window 'Live sentimentdashboard · interactieve demo'
 - popup window 'Over het onderzoek · Monitoring'
 - 6 hover tooltip(s)
-- 5 jump link(s) to: 14, 15, 21, 33, 34
+- 4 jump link(s) to: 14, 21, 33, 34
 - 2 custom interactive element
 
 **14. Audio monitoring: hoe werkt het?**
+- popup window 'Live sentimentdashboard · interactieve demo'
 - popup window 'Over het onderzoek · Monitoring'
 - read-more drawer 'Onder de motorkap'
 - 5 hover tooltip(s)
-- 3 jump link(s) to: 15, 33, 34
+- 2 jump link(s) to: 33, 34
 - 1 custom interactive element
 
 **15. Live dashboard (demo)**

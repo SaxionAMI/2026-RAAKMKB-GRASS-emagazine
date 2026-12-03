@@ -3,13 +3,15 @@
 > **Bron van waarheid** voor de inhoud van dit magazine. Aanwijzingen, conventies en CriticMarkup: zie de skill pptx-interactive-magazine, sectie «content_description.md».
 > Wijzig eerst dit bestand. Het magazine wordt alleen op aanwijzing opnieuw gegenereerd. Bij verschillen met de HTML: navragen.
 
-**Versie:** v20 · 02-12-2026 · bestand `grass-e-magazine-v20.zip` (pakt uit als map `docs/`, start met `index.html`)
+**Versie:** v22 · 03-12-2026 · bestand `grass-e-magazine-v22.zip` (pakt uit als map `docs/`, start met `index.html`)
 
 ## Versies
 Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) volgen dezelfde nummering.
 
 | Versie | Datum | Belangrijkste wijzigingen |
 |---|---|---|
+| v22 | 03-12-2026 | p01 link en popup «Over dit e-magazine»; p03 bouwstenen als accordeon met iconen, «Waarom een schets?» als één zin; p05 knoppen dam/rivier weg, doorlink naar fan-interactie (p27); p12 kicker en menutitel «Gastvrijheidsbeleving in stadions»; p10 popup «Eén boodschap, de hele reis» (losse asset reis-campagne.html) |
+| v21 | 03-12-2026 | p13: knop «Wat heeft de veiligheidsorganisatie eraan?» weg, «stewards» linkt naar p21; p13/p14: live demo als popup, meer ruimte tussen de blokken |
 | v20 | 02-12-2026 | Home-knop (stadionicoon + titel) in de bovenbalk, ronde stadionknop per pagina verwijderd; «Over het onderzoek» als tab aan de rechterzijkant; «Les uit de praktijk» als zichtbaar blok waar ruimte is (p11, p22), anders als label in de bestaande tekst (p09, p13, p20, p27) |
 | v19 | 02-12-2026 | p16 handhaving en rookfaciliteiten in de bouwstenen (vervangt het oude citaat van p09); p10 inleiding met proactieve communicatie; p22 kicker «Wat · Melden»; «Over het onderzoek» met studenten en begeleiders; p12 Care-zin zonder bron verwijderd, bronnen Pijls e.a. (2019, 2023); p34 De Boer e.a. (2013), Pijls e.a. (2019, 2023) |
 | v18 | 02-12-2026 | Wolsink e.a. (2023) op p05, p06, p21, p34; doel p02 herschreven; foto Peter Dubois; p01 tooltip campagne; p13 (i) bij «Open ML-pipeline»; p30 «beoordeeld» i.p.v. «getoetst» en uitleg Nieuw/Kansrijk; p14 knop «Open repository ↗» |
@@ -111,7 +113,7 @@ Bron: kritische ethische reflectie op GRASS (document onderzoeksteam; auteur bev
 
 | # | Pagina | Besluit en tekst |
 |---|---|---|
-| E1 | p13, lead | {~~«Naast de evaluatie achteraf geeft dat signalen tijdens de wedstrijd: vroeg en gastvrij bijsturen, en leren van wat goed gaat.»~>«…: op groepsniveau, niet herleidbaar tot personen. Zo zie je of gastvrije interventies werken, en krijgen stewards tijdens de wedstrijd een signaal om vroeg en gastvrij bij te sturen.»~~} |
+| E1 | p13, lead | {~~«Naast de evaluatie achteraf geeft dat signalen tijdens de wedstrijd: vroeg en gastvrij bijsturen, en leren van wat goed gaat.»~>«…: op groepsniveau, niet herleidbaar tot personen. Zo zie je of gastvrije interventies werken, en krijgen [stewards](→ p21) tijdens de wedstrijd een signaal om vroeg en gastvrij bij te sturen.»~~} |
 | E2 | p13, blok «Proactief handelen» | {~~«Bijvoorbeeld via een steward, de omroep of een LED-boodschap.»~>«Het dashboard signaleert, mensen beslissen: een steward, de omroep of een LED-boodschap.»~~} |
 | E3 | p13, slogan | {--«Het publiek is een sensor.»--} verwijderd |
 | E4 | p14, (i) Privacy by design | {++«Meet de groep, niet het individu. … geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»++} *(«hoeft»: bewaren kan technisch wel; ontwerpkeuze)* |
@@ -223,6 +225,7 @@ Het miniatuurstadion als interactieve inhoudsopgave.
 - «E-magazine · Project GRASS»
 - «Positieve Veiligheid»
 - «Hoe nodig je mensen uit tot gewenst gedrag?»
+- Link «Over dit e-magazine» (onder «Start het magazine» en de video) → popup «Over dit e-magazine»: «Voor iedereen die werkt aan een veilige en gastvrije wedstrijddag: van veiligheidscoördinator tot clubmedewerker en beleidsmaker. Dit magazine laat zien wat Positieve Veiligheid betekent en hoe je supporters uitnodigt tot gewenst gedrag, met concrete voorbeelden van drie clubs.» *(v22, voorstel 2)*
 - «Start het magazine →» · «Fan-interactie» · «Communicatie» · «Rookvrij» · «Interieur» · «Guest journey» · «Interventiecanvas» · «Stewardtraining» · «Audio» · «Monitoring» · «Rivier & dam» · «Melden» · «Gewenst gedrag» · «Rookenquête»
 
 #### Interactie en verborgen inhoud
@@ -334,9 +337,9 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - «Wat is positieve veiligheid?»
 - «Positieve veiligheid is het actief creëren van een gastvrije stadionervaring waarbij supporters niet worden benaderd als een risico dat beheerst moet worden, maar als actieve partners in het realiseren van daadwerkelijke veiligheid en sfeer.»
 - «De 5 bouwstenen»
-- «01 Verbondenheid» · «02 Zorg & omgeving» · «03 Zelfregulering» · «04 Rechtvaardigheid» · «05 Gewenst gedrag» · 
+- Icoon + titel per bouwsteen, zonder nummer: [schakels] «Verbondenheid» · [hart] «Zorg & omgeving» · [handen samen] «Zelfregulering» · [weegschaal] «Rechtvaardigheid» · [duim omhoog] «Gewenst gedrag» *(v22)*
 - «⇆» · «De schets» · «Het beeld»
-- «Waarom een schets? Zet een stap terug en bekijk het geheel →»
+- «Waarom een schets? Ontwerp eerst de gewenste situatie, en zie hoe alles samenhangt.» *(v22)*
 
 - Zichtbaar op elke bouwsteen-kaart (groter, 5 naast elkaar of 2 rijen):
   - «01 Verbondenheid» · «Gedeelde clubidentiteit als kracht»
@@ -346,7 +349,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
   - «05 Gewenst gedrag» · «Stimuleren en belonen, met oog voor herstel»
 
 #### Interactie en verborgen inhoud
-**Vijf bouwsteen-kaarten**: elke kaart opent een popup met uitleg en een link. **Voor/na-schuif** «De schets» ↔ «Het beeld» (sleep of ←/→). **Knop** «Waarom een schets?» opent een popup.
+**Vijf bouwstenen als accordeon**: klik op een bouwsteen en de uitleg en de link klappen open onder de titel (één tegelijk open). De teksten hieronder blijven gelijk; «Popup» wordt «Accordeon-inhoud». *(v22)* **Voor/na-schuif** «De schets» ↔ «Het beeld» (sleep of ←/→). 
 - **Popup** «Bouwsteen 01 · Verbondenheid & gemeenschapszin» (via «01 Verbondenheid»):
   - «Positieve veiligheid vertrekt vanuit geborgenheid en betrokkenheid binnen een gemeenschap. In het stadion is de gedeelde clubidentiteit een grote kracht: behandel supporters niet als anonieme risicogroep, maar versterk het gezamenlijke wij-gevoel.»
   - «→ De kracht van de groep»
@@ -362,7 +365,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - **Popup** «Bouwsteen 05 · Focus op gewenst gedrag & herstel» (via «05 Gewenst gedrag»):
   - «Verschuif de aandacht van alleen verbieden en straffen naar het zichtbaar stimuleren en belonen van gewenst gedrag, met oog voor herstelgesprekken of positieve alternatieven als het toch misgaat.»
   - «→ Ontwerpen voor gewenst gedrag»
-- **Popup** «Waarom een schets?» (via «Waarom een schets? Zet een stap terug en bekijk het geheel →»):
+- 
   - «Positieve veiligheid begint niet bij één maatregel, maar bij overzicht. Een schets dwingt je een stap terug te zetten: hoe hangen gastvrijheid, communicatie, monitoring en gedrag in het stadion met elkaar samen?»
   - «Het uitgewerkte beeld is één invulling van dat geheel. De schets is een uitnodiging: pak pen en papier en schets je eigen stadion . Waar stroomt gewenst gedrag vanzelf, als een rivier? En waar ontstaat een dam?»
   - «Naar de rivier en de dam →»
@@ -464,7 +467,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - Hint: 
 
 #### Interactie en verborgen inhoud
-- **Schuif rivier ↔ dam**: start op de dam en beweegt bij binnenkomst naar de rivier (zoals de morph in de pitch). Slepen of ←/→; niet voorbij de dam. Knoppen «De dam» / «De rivier».
+- **Schuif rivier ↔ dam**: start op de dam en beweegt bij binnenkomst naar de rivier (zoals de morph in de pitch). Slepen of ←/→; niet voorbij de dam. 
 - **Tooltips (ⓘ) per bullet:**
   - «Subtiele signalen, vroeg»: «Veranderingen in sfeer en gedrag gaan vaak vooraf aan escalaties. Wie subtiele signalen monitort, kan vroeg en licht bijsturen.»
   - «Leren van elke verandering»: «Monitor positieve én negatieve veranderingen. Alleen zo leer je wat werkt, en wat escalaties voorkomt.»
@@ -479,7 +482,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
   - «De prijs van veiligheid» · «Collectieve maatregelen leggen de last van een kleine groep bij iedereen; gerichte maatregelen vragen dat je personen herkent. Positieve veiligheid richt zich vooral op wat je aan de voorkant kunt bereiken: de meerderheid draagt de norm die de minderheid corrigeert, en meten op groepsniveau laat zien of dat werkt. Het neemt de noodzaak van repressieve maatregelen niet weg, maar kan de omvang ervan wel beperken.» *(E7, al in de HTML)*
   - Onder «De prijs van veiligheid»: «Gastvrijheid als minder doen werkt niet: onderzoek naar het voetbalgeweld na corona laat zien dat met minder maatregelen ook de alertheid verdween (Wolsink e.a., 2023). Positieve veiligheid vraagt juist structurele inspanning: gastvrijheid als actief ontwerp.» *(v18)*
 #### Links (uit)
-- Geen.
+- «Positief gedrag bekrachtigen met fan-interactie →» → p27 (onderaan, als doorlink) *(v22)*
 
 #### Media
 - `rivier.jpg`, `dam.jpg` · CVD_GRASS-pitch.pptx, dia 2–3 · alt: «Getekende rivier die vrij door het landschap stroomt» / «Getekende stuwdam waartegen het water opbeukt»
@@ -810,6 +813,7 @@ Klik op een stap; het paneel toont:
 - Link: «Welke fase spreekt elk middel aan? Twee routes naar gedrag →»
 
 #### Interactie en verborgen inhoud
+- **Knop** «▶ Eén boodschap, de hele reis» → popup (xl) «Eén boodschap, samen · de reis van de supporter en de campagne»: interactieve 3D-animatie die de guest journey en de campagne samenbrengt (losse asset `media/reis-campagne.html`, aangeleverd als positieve-veiligheid-reis-v7.html; laadt bij openen, stopt bij sluiten; werkt offline). *(v22)*
 - (i) bij de bron: «Het 4C-model voor geïntegreerde marketingcommunicatie: consistentie, coherentie, continuïteit en complementariteit. Bron: Pickton, D., & Broderick, A. (2001). Integrated Marketing Communications. Financial Times Prentice Hall.»
 - Geen klik-widget meer (het oude 4C-cirkeldiagram is vervangen door kaarten).
 
@@ -917,23 +921,23 @@ Klik op een stap; het paneel toont:
 
 ### p12 · Wat maakt of breekt de beleving?
 
-`pages/12-gj-beleving.html` · Menutitel: «Stadionbeleving: killers, versterkers & Inviting, Care, Comfort» · Status: review
+`pages/12-gj-beleving.html` · Menutitel: «Gastvrijheidsbeleving in stadions: killers, versterkers & Inviting, Care, Comfort» *(v22)* · Status: review
 
 **Kernboodschap:** Belevingsversterkers en het vermijden van belevingskillers bepalen of supporters zich welkom (Inviting), verzorgd (Care) en op hun gemak (Comfort) voelen.
 
 **Verhaal:** Sluit «Hoe» af met de bouwstenen van gastvrijheid: eerst de versterkers, dan de killers. De mindmap ordent concrete elementen van het stadion naar Inviting, Care en Comfort. Daarmee is de brug gelegd naar de concrete interventies in «Wat», te beginnen met Monitoring (p13).
 
 #### Inhoud (letterlijk)
-- «Hoe» · «Stadionbeleving»
+- «Hoe» · «Gastvrijheidsbeleving in stadions» *(v22)*
 - «Wat maakt of breekt de beleving?»
 - «Gastvrijheid is wat de bezoeker ervaart. Onderzoek van Ruth Pijls (Saxion) laat zien dat die ervaring uit drie pijlers bestaat: Inviting, Care en Comfort. Daarmee wordt gastvrijheid ook meetbaar. Versterkers voeden de pijlers, killers breken ze af.»
 - Korte uitleg op de kaarten — versterkers: «Een klein, wisselend gebaar» · «Noem de gast bij naam» · «Inrichting die prikkelt of ontspant» · «Zeg wat wél kan» · «Geur, geluid, licht en smaak» · «Het verhaal van de club» · «Een glimlach werkt» · «Maak van wachten beleving» · «Iets om over te vertellen» · «Even weg van de dagelijkse zorgen»; killers: «Negeren, geen oogcontact» · «Het signaal dat niemand oplet» · «Sfeerloos, tl-licht» · «Zeker als het onnodig voelt» · «Zoeken naar route en informatie» · «Verboden vóór het welkom»
 - Uitleg per pijler (tekstvak mindmap, na klik):
   - «Inviting · je welkom voelen. Openheid, vrijheid en uitgenodigd worden: hoe uitnodigend komt de club over? Een transparante, open entree verhoogt de ervaren gastvrijheid.»
-  - «Care · je verzorgd voelen. Ontzorgd, begrepen en erkend: merken dat er moeite voor je wordt gedaan. Ook veiligheid hoort erbij: te weinig maatregelen lijkt uitnodigend, maar verlaagt het gevoel van zorg en comfort.»
+  - «Care · je verzorgd voelen. Ontzorgd, begrepen en erkend: merken dat er moeite voor je wordt gedaan. Ook veiligheid hoort erbij.» *(v19: zin zonder bron verwijderd)*
   - «Comfort · je op je gemak voelen. Ontspannen en comfortabel. Comfortabel zitten verhoogt het gevoel van comfort, en daarmee de ervaren gastvrijheid.»
 - «✦ Belevingsversterkers» · «⚡ Belevingskillers»
-- «Stadionbeleving 20 elementen»
+- «Gastvrijheids­beleving 20 elementen» *(v22)* {>>ook de tab «2 Stadionbeleving» op p11 en p12 → «2 Gastvrijheidsbeleving»?<<}
 - «Inviting 8» · «Care 4» · «Comfort 8» · «Sfeervolle entree» · «Gezellige muziek»
 - «Aankleding (in de clubkleuren)»
 - «Duidelijke wegwijzering»
@@ -1070,7 +1074,8 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 #### Links (uit)
 - «Hoe werkt het? →» → p14
-- «Live dashboard →» → p15
+- «Live dashboard →» → popup met de live demo (p15, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
+- woord «stewards» in de inleiding → p21 *(v21; vervangt de knop «Wat heeft de veiligheidsorganisatie eraan? →», die is verwijderd)*
 
 #### Media
 - Geen.
@@ -1088,6 +1093,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 #### Wijzigingslog
 - 2026-12-01: inleiding over de drie pijlers, korte uitleg op alle kaarten, definities per pijler in de mindmap. *(doorgevoerd in de HTML)*
+- 2026-12-03 · Knop «Wat heeft de veiligheidsorganisatie eraan? →» verwijderd; «stewards» in de inleiding linkt naar p21; «Live dashboard →» opent de demo als popup; meer ruimte tussen inleiding, cyclus/stappen en «Waarde voor» (cyclus kleiner, blokken lager) *(v21)*
 - 2026-11-30 · Links naar p14 en p15 toegevoegd *(doorgevoerd in de HTML)*
 
 
@@ -1132,7 +1138,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
   - «Privacy by design: geluid, geen gesprekken ⓘ»: «Meet de groep, niet het individu. Het systeem analyseert het geluid van de massa, niet wat mensen zeggen: geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»
 
 #### Links (uit)
-- «Live demo →» → p15
+- «Live demo →» → popup met de live demo (p15) *(v21)*
 
 #### Media
 - `stadion-microfoons.png` · alt: «Stadion met microfoons per tribune»
@@ -1262,6 +1268,7 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 
 #### Wijzigingslog
 - 2026-12-01: tekst «Bewustzijnsvideo’s van de anti-rookcampagne: hoe de boodschap op de tribune is gerealiseerd, en de campagne in 90 minuten.»; plaatshouder vervangen door twee videokaarten «Realisatie op de tribune» en «90 minuten» (beide https://youtu.be/cMYfBvofXT8). *(doorgevoerd in de HTML)*
+- 2026-12-03 · «Live demo →» opent de demo als popup; meer ruimte tussen de pijplijnstappen en de blokken «Kenmerken» / «Onder de motorkap» *(v21)*
 - 2026-12-01 · Knop «Open repository ↗» naast «Training & open framework», link naar https://github.com/SaxionAMI/2025-RAAKMKB-GRASS (nieuw venster) *(doorgevoerd in de HTML)*
 
 #### Rookvrij Juichen: video's en take-aways (1-12, doorgevoerd in de HTML)

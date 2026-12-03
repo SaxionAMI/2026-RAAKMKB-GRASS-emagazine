@@ -1902,3 +1902,22 @@ a.vid-yt { cursor: pointer; }
 .mz-dialog .dm-wrap { position: relative; flex: 1; width: 100%; min-height: 500px; overflow: hidden; border-radius: 12px; background: #1d1a17; }
 .mz-dialog .dm-frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
 .gr-demo .ond-tab, .gr-demo .mz-layer .ond-tab { display: none !important; }
+
+/* ---- p03: bouwstenen als accordeon met iconen ---- */
+.bs-acc { display: grid; gap: 7px; }
+.bs-acc .mz-acc-item { background: #fff; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.06); overflow: hidden; }
+.bs-acc .bs-h { display: grid; grid-template-columns: 38px 190px 1fr 18px; align-items: center; gap: 0 14px; width: 100%; padding: 8px 16px 8px 10px; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: var(--mz-ink); position: relative; }
+.bs-acc .bs-ic { width: 38px; height: 38px; border-radius: 11px; background: var(--mz-accent); display: grid; place-items: center; }
+.bs-acc .bs-ic svg { width: 24px; height: 24px; fill: none; stroke: var(--mz-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bs-acc .bs-h span { font: 800 18px/1.2 var(--mz-font-display); }
+.bs-acc .bs-h em { font-style: normal; font-size: 14.5px; line-height: 1.3; color: var(--mz-muted); }
+.bs-acc .bs-b .mz-acc-inner { padding: 0 20px 0 62px; }
+.bs-acc .mz-acc-item.mz-open .bs-b .mz-acc-inner { padding-bottom: 10px; }
+.bs-acc .bs-h:hover { color: var(--mz-ink); }
+.bs-acc .bs-h:hover span { text-decoration: underline; text-decoration-color: var(--mz-accent); text-decoration-thickness: 3px; }
+.mz-page .bs-acc .bs-b p.body { font-size: 15.5px; line-height: 1.45; margin: 0 0 4px; }
+.mz-page .schets-note { position: absolute; font-size: 18px; line-height: 1.4; color: var(--mz-muted); margin: 0; }
+.mz-page .schets-note b { color: var(--mz-ink); }
+
+.mz-page .p01-over { display: inline-block; margin-top: 14px; color: #fff; font: 700 16px var(--mz-font-display); cursor: pointer; border-bottom: 2px solid var(--mz-accent); }
+.mz-page .p01-over:hover { color: var(--mz-accent); }
