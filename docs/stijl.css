@@ -1921,3 +1921,9 @@ a.vid-yt { cursor: pointer; }
 
 .mz-page .p01-over { display: inline-block; margin-top: 14px; color: #fff; font: 700 16px var(--mz-font-display); cursor: pointer; border-bottom: 2px solid var(--mz-accent); }
 .mz-page .p01-over:hover { color: var(--mz-accent); }
+/* v23 */
+.cv-go { display: flex; justify-content: flex-end; }
+.page-01 .p01-over { position: absolute; left: 560px; top: 44px; margin: 0; background: rgba(20,16,12,.35); border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; padding: 6px 14px; font: 700 14px var(--mz-font-display); color: #fff; cursor: pointer; }
+.page-01 .p01-over:hover { border-color: var(--mz-accent); color: var(--mz-accent); }
+.cv-i { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 6px; border-radius: 50%; border: 0; background: var(--mz-accent); color: var(--night); font: 800 12px/1 var(--mz-font-display); font-style: italic; cursor: help; vertical-align: 2px; padding: 0; }
+.cv-i.sm { width: 17px; height: 17px; font-size: 10px; margin-left: 4px; vertical-align: 1px; }

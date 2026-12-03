@@ -52,7 +52,7 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Over dit e-magazine'
 - 1 hover tooltip(s)
 - 2 jump link(s) to: 2, 18
-- 1 custom interactive element
+- 2 custom interactive element
 
 **2. Over GRASS: waarom dit project**
 - popup window 'Project GRASS'
@@ -274,14 +274,15 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Implementatieniveau & opmerkingen'
 - popup window 'Inspiratie: 14 interventies uit het onderzoek'
 - popup window 'Over het onderzoek · Interventiecanvas'
-- lightbox gallery 'p16-g' (2 images)
+- lightbox gallery 'p16-g' (1 images)
 - 3 jump link(s) to: 31, 33, 34
 - 1 custom interactive element
 
 **31. Evaluatiecanvas invullen**
 - popup window 'Over het onderzoek · Interventiecanvas'
+- 16 hover tooltip(s)
 - 3 jump link(s) to: 30, 33, 34
-- 1 custom interactive element
+- 17 custom interactive element
 
 **32. Partners**
 - 5 hover tooltip(s)
@@ -291,7 +292,7 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - 3 jump link(s) to: 32, 33, 34
 
 **34. Projecten, publicaties en auteurs**
-- 27 jump link(s) to: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 30, 32, 33, 34
+- 28 jump link(s) to: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 30, 31, 32, 33, 34
 
 ## Niet overgenomen uit de presentatie
 

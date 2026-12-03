@@ -3,13 +3,14 @@
 > **Bron van waarheid** voor de inhoud van dit magazine. Aanwijzingen, conventies en CriticMarkup: zie de skill pptx-interactive-magazine, sectie «content_description.md».
 > Wijzig eerst dit bestand. Het magazine wordt alleen op aanwijzing opnieuw gegenereerd. Bij verschillen met de HTML: navragen.
 
-**Versie:** v22 · 03-12-2026 · bestand `grass-e-magazine-v22.zip` (pakt uit als map `docs/`, start met `index.html`)
+**Versie:** v23 · 03-12-2026 · bestand `grass-e-magazine-v23.zip` (pakt uit als map `docs/`, start met `index.html`)
 
 ## Versies
 Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) volgen dezelfde nummering.
 
 | Versie | Datum | Belangrijkste wijzigingen |
 |---|---|---|
+| v23 | 03-12-2026 | p01 knop «ⓘ Over dit e-magazine» naast de kicker; p09 nieuwe lead; p13/p14 «Demo dashboard →»; p30 als praatplaat: quote boven «Uitkomst», Fan Cam-voorbeeld weg, knop «Vul het canvas zelf in» onder het canvas, nieuwe noot; p31 (i) per canvasonderdeel en per supporterstype; p34 ECA (2020); Over het onderzoek: monitoring (opzet, status) en canvas (doel) |
 | v22 | 03-12-2026 | p01 link en popup «Over dit e-magazine»; p03 bouwstenen als accordeon met iconen, «Waarom een schets?» als één zin; p05 knoppen dam/rivier weg, doorlink naar fan-interactie (p27); p12 kicker en menutitel «Gastvrijheidsbeleving in stadions»; p10 popup «Eén boodschap, de hele reis» (losse asset reis-campagne.html) |
 | v21 | 03-12-2026 | p13: knop «Wat heeft de veiligheidsorganisatie eraan?» weg, «stewards» linkt naar p21; p13/p14: live demo als popup, meer ruimte tussen de blokken |
 | v20 | 02-12-2026 | Home-knop (stadionicoon + titel) in de bovenbalk, ronde stadionknop per pagina verwijderd; «Over het onderzoek» als tab aan de rechterzijkant; «Les uit de praktijk» als zichtbaar blok waar ruimte is (p11, p22), anders als label in de bestaande tekst (p09, p13, p20, p27) |
@@ -131,11 +132,13 @@ Bron: kritische ethische reflectie op GRASS (document onderzoeksteam; auteur bev
 **Conflict in de bronnen:** Project description.md noemt sentimentmonitoring en persuasieve technologie kernmethoden; de reflectie stelt dat techniek de eigen verantwoordelijkheid omzeilt. E1, E2 en E4 positioneren monitoring als meet- en signaleringsinstrument.
 
 ### Over het onderzoek: inhoud per hoofdstuk *(doorgevoerd in de HTML, v16)*
+- Monitoring · Opzet: «Verkend met audio van veiligheidscamera's, met dank aan Go Ahead Eagles en Beekman Elektro.» · Status: «Technische haalbaarheid getoetst.» *(03-12)*
+- «Een praatplaat ontwikkelen waarmee club, KNVB en partners interventies samen bespreken, en achterhalen waar de barrières en de kansen liggen.» *(voorstel 03-12)*
 | Hoofdstuk | Pagina's | Status (zoals in de popup) | Wie (zoals in de popup) |
 |---|---|---|---|
 | Causale netwerken | p09 | Diagnose WP1; hulpmiddel; focusgroep stewards opgezet | Michael de Louwere, Danny Plass-Oude Bos, Brenda Groen |
 | Guest journey | p11–12 | Uitgewerkt; enquête in plan van aanpak | Tessa Maassen, Brenda Groen |
-| Monitoring | p13–15 | Prototype, getoond in demo's; nog niet live ingezet | Evander van Wolfswinkel, Dongying Wang, Wouter Teeuw |
+| Monitoring | p13–15 | Technische haalbaarheid getoetst | Evander van Wolfswinkel, Dongying Wang, Wouter Teeuw |
 | Rookvrij stadion | p16–20 | Enquête afgerond; video's gemaakt, effect niet gemeten | Studenten Smart Solutions; begeleiding Justin Meerenburgh, Danny Plass-Oude Bos; namen studenten |
 | Stewards en melden | p21–22 | Focusgroep opgezet; meldconcepten nog niet in gebruik | Michael de Louwere |
 | Interieur | p23–26 | Ontwerpconcepten | Brenda Groen, Justin Meerenburgh |
@@ -225,7 +228,7 @@ Het miniatuurstadion als interactieve inhoudsopgave.
 - «E-magazine · Project GRASS»
 - «Positieve Veiligheid»
 - «Hoe nodig je mensen uit tot gewenst gedrag?»
-- Link «Over dit e-magazine» (onder «Start het magazine» en de video) → popup «Over dit e-magazine»: «Voor iedereen die werkt aan een veilige en gastvrije wedstrijddag: van veiligheidscoördinator tot clubmedewerker en beleidsmaker. Dit magazine laat zien wat Positieve Veiligheid betekent en hoe je supporters uitnodigt tot gewenst gedrag, met concrete voorbeelden van drie clubs.» *(v22, voorstel 2)*
+- Knop «ⓘ Over dit e-magazine» linksboven, direct naast de kicker «E-magazine · Project GRASS» (kleine ghost-knop, zelfde stijl als de kicker) → popup «Over dit e-magazine»: «Voor iedereen die werkt aan een veilige en gastvrije wedstrijddag: van veiligheidscoördinator tot clubmedewerker en beleidsmaker. Dit magazine laat zien wat Positieve Veiligheid betekent en hoe je supporters uitnodigt tot gewenst gedrag, met concrete voorbeelden van drie clubs.» *(v22, voorstel 2)*
 - «Start het magazine →» · «Fan-interactie» · «Communicatie» · «Rookvrij» · «Interieur» · «Guest journey» · «Interventiecanvas» · «Stewardtraining» · «Audio» · «Monitoring» · «Rivier & dam» · «Melden» · «Gewenst gedrag» · «Rookenquête»
 
 #### Interactie en verborgen inhoud
@@ -741,7 +744,7 @@ Klik op een stap; het paneel toont:
 #### Inhoud (letterlijk)
 - «Hoe» · «Causaal netwerk»
 - «Causaal netwerk»
-- «Een causaal netwerk laat zien welke factoren elkaar beïnvloeden en via welke route een uitkomst ontstaat. GRASS gebruikt het als gereedschap om ideeën voor interventies te vinden.»
+- «Een causaal netwerk laat zien welke factoren elkaar beïnvloeden en via welke route een uitkomst ontstaat. Door een causaal netwerk te maken, wordt inzichtelijk wat de effecten van specifieke interventies (kunnen) zijn, en waar interventies nodig zijn. Met een causaal netwerk leg je ervaringen vast en maak je ze bespreekbaar.»
 - 01 «Aangrijpingspunten vinden» · «Zie waar je kunt ingrijpen en wat dat verderop oplevert.»
 - 02 «Een gedeeld beeld maken» · «Club, stewards, KNVB en supporters praten over dezelfde plaat.»
 - 03 «Aannames bespreekbaar maken» · «Elke pijl is een bewering om te bespreken of te toetsen.»
@@ -1074,7 +1077,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 #### Links (uit)
 - «Hoe werkt het? →» → p14
-- «Live dashboard →» → popup met de live demo (p15, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
+- «Demo dashboard →» → popup met de live demo (p15, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
 - woord «stewards» in de inleiding → p21 *(v21; vervangt de knop «Wat heeft de veiligheidsorganisatie eraan? →», die is verwijderd)*
 
 #### Media
@@ -1108,7 +1111,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 #### Inhoud (letterlijk)
 - «Wat · Monitoring» · «Van geluid naar inzicht»
 - «Audio monitoring: hoe werkt het?»
-- «Live demo →» · «1 Audio opnemen»
+- «Demo dashboard →» · «1 Audio opnemen»
 - «Microfoons per tribune streamen het omgevingsgeluid live naar een centrale GPU-server.»
 - «2 Spectrogram»
 - «Elke seconde audio wordt een log-mel spectrogram: een ‘foto’ van het geluid.»
@@ -1138,7 +1141,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
   - «Privacy by design: geluid, geen gesprekken ⓘ»: «Meet de groep, niet het individu. Het systeem analyseert het geluid van de massa, niet wat mensen zeggen: geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»
 
 #### Links (uit)
-- «Live demo →» → popup met de live demo (p15) *(v21)*
+- «Demo dashboard →» → popup met de live demo (p15) *(v21)*
 
 #### Media
 - `stadion-microfoons.png` · alt: «Stadion met microfoons per tribune»
@@ -2011,21 +2014,20 @@ Zelf interventies ontwerpen en evalueren.
 
 `pages/30-canvas.html` · Menutitel: «Canvas positieve veiligheid» · Status: concept
 
-**Kernboodschap:** Met het evaluatiecanvas beoordelen clubs audiovisuele interventies gestructureerd voordat ze worden ingezet.
+**Kernboodschap:** Het canvas is een gespreksmiddel, een praatplaat: club, KNVB en partners bespreken er samen een interventie mee, en zien waar de barrières en de kansen liggen.
 
-**Verhaal:** Opent «Aan de slag»: wat het canvas is en de uitkomst van 14 getoetste interventies, die als inspiratie dienen; de onderzoeksopzet staat in de popup «Over het onderzoek». Elk vak van het canvas heeft een popup. Leidt naar het zelf invullen (p31).
+**Verhaal:** Opent «Aan de slag»: wat het canvas is en de uitkomst van 14 besproken interventies, die als inspiratie dienen; de onderzoeksopzet staat in de popup «Over het onderzoek». Elk vak van het canvas heeft een popup. Leidt naar het zelf invullen (p31).
 
 #### Inhoud (letterlijk)
 - «Aan de slag» · «Evaluatiecanvas»
 - «Canvas positieve veiligheid»
-- «Met het evaluatiecanvas beoordelen clubs audiovisuele interventies gestructureerd op regelgeving, supporterscultuur, haalbaarheid en bijdrage aan positieve veiligheid.»
+- «Met het evaluatiecanvas beoordelen clubs interventies gestructureerd op regelgeving, supporterscultuur, haalbaarheid en bijdrage aan positieve veiligheid.»
 - Knop «Over het onderzoek» → popup met: «NASSS-methode: opbouw geleend uit de zorg» · «Interviews: KNVB, Heracles Almelo, Sorama» · «Observaties tijdens wedstrijden» · «Literatuur: theoretische onderbouwing»
 - «Uitkomst · 14 interventies beoordeeld» *(v18)*
 - «Interventies buiten de directe wedstrijdcontext , zoals vóór de wedstrijd of in de rust, lijken de meeste kans van slagen te hebben. Interventies die het spel raken, zoals refcam-beelden, werden kritischer bekeken.»
 - «Inspiratie: 14 interventies» · «Vul het canvas zelf in →»
 - «Maak een bewuste keuze voor interventies: bezint eer ge begint.»
-- «Ingevuld voorbeeld: Fan Cam Groen: direct toepasbaar. Wordt al toegepast bij de wedstrijden van Chelsea vrouwen.»
-- «Let op: het canvas is aangescherpt met feedback van stakeholders, maar nog niet getest binnen een club. Het rapport adviseert een pilot van een volledig seizoen.»
+- «Gebruik het canvas als praatplaat: bespreek een interventie samen met club, KNVB en partners, en maak zichtbaar waar de barrières en de kansen liggen. Het canvas is aangescherpt met feedback van stakeholders; het rapport adviseert het een seizoen lang te gebruiken.»
 
 #### Interactie en verborgen inhoud
 **Canvas** met 8 klikbare vakken (popups) en tooltips; interventielijst; knop «Vul het canvas zelf in →».
@@ -2061,7 +2063,7 @@ Zelf interventies ontwerpen en evalueren.
   - «De NASSS-methode (Non-adoption, Abandonment, Scale-up, Spread and Sustainability) komt uit de zorg en beoordeelt hoe innovaties landen in complexe organisaties: gebruikers, technologie, organisatie en context. Het model is niet volledig toegepast, maar diende als inspiratie voor de opbouw van het canvas.»
   - [media] `nasss-toolkit.jpg` · «NASSS-toolkit met zeven domeinen»
 - **Popup** «Interventielijst (Tabel 1)» (via «Inspiratie: 14 interventies»):
-  - «Veertien audiovisuele interventies, aangedragen door de GRASS-onderzoekers en beoordeeld met het canvas; ze zijn nog niet in de praktijk getest. Nieuw: wordt nog nergens in de praktijk toegepast. Kansrijk: als haalbaar beoordeeld na bespreking met de KNVB, onderzoekers en de veiligheidscoördinatoren van de clubs. Deze interventies zijn relatief eenvoudig in te voeren, botsen minder snel met regelgeving en passen bij fanbeleving.» *(v18)*
+  - «Veertien audiovisuele interventies, aangedragen door de GRASS-onderzoekers en besproken met het canvas. Nieuw: wordt nog nergens in de praktijk toegepast. Kansrijk: als haalbaar beoordeeld na bespreking met de KNVB, onderzoekers en de veiligheidscoördinatoren van de clubs. Deze interventies zijn relatief eenvoudig in te voeren, botsen minder snel met regelgeving en passen bij fanbeleving.» *(v18)*
   - «Alle 14»
   - «Nieuw»
   - «Kansrijk»
@@ -2159,6 +2161,23 @@ Zelf interventies ontwerpen en evalueren.
 
 #### Interactie en verborgen inhoud
 **Invul-canvas** (eigen widget): titelveld, keuzeopties per vak, stoplicht; knoppen «Laad voorbeeld: Fan Cam» en «Leegmaken». Opties en voorbeeldtekst staan in custom.js.
+- **(i) per onderdeel van het canvas** (achter de vaktitel; tooltip). Teksten naar Kaptein (2026), §3.3 en §3.4:
+  - «Doel / gewenst effect» (i): «Waar draagt de interventie aan bij: marketing (loyaliteit, delen van content), veiligheid (minder escalatie, naleving van regels, sociale controle) of ervaring (betrokkenheid, positieve support)? Vaak is het een combinatie. Interventies sturen niet altijd direct op veiligheid, maar via beleving en betrokkenheid.»
+  - «Timing & type wedstrijd» (i): «Wanneer zet je de interventie in: vóór, tijdens, in de rust of na de wedstrijd? Tijdens de wedstrijd is volgens de KNVB weinig ruimte; ervoor, in de rust en erna meer. Het type wedstrijd telt ook: wat werkt bij laag risico, past niet altijd bij hoog risico.»
+  - «Supporters & cultuur» (i): «Op welke supporters richt de interventie zich? Supporters zijn geen homogene groep: de één zoekt sfeer en clubbinding, de ander entertainment of de totale ervaring. Past de interventie bij de cultuur en identiteit van de club?»
+  - (i) per supporterstype (naar ECA, 2020, *Fan of the Future*; aandeel onder voetbalvolgers tussen haakjes, alleen in de bronvermelding, niet als boodschap):
+    - «Football fanatics»: «Volgen het hele voetbal, met sterke emotionele betrokkenheid. Voetbal geeft hun een gevoel van gemeenschap.» (11%)
+    - «Club loyalist»: «Langdurig en sterk betrokken bij de eigen club. De club is een deel van wie ze zijn.» (14%)
+    - «Icon imitators»: «Volgen vooral individuele spelers, met wie ze zich identificeren; spelen vaak zelf.» (11%)
+    - «Fomo followers»: «Volgen voetbal om erover mee te kunnen praten; licht betrokken bij de sport zelf.» (27%)
+    - «Main eventers»: «Komen af op de grote momenten. Minder bezig met de uitslag, meer met het evenement.» (19%)
+    - «Tag alongs»: «Het minst betrokken; komen mee door vrienden of familie, of door het nationale team.» (19%)
+  - «Technologie» (i): «Welke techniek is nodig, en is die er al? Denk aan wifi, schermen of de clubapp. De complexiteit (moeilijk, gemiddeld, makkelijk) is een praktische inschatting, geen meting.»
+  - «Organisatie & stakeholders» (i): «Welke afdelingen en partijen zijn betrokken? Een interventie gaat vaak langs marketing, communicatie, veiligheid, stadionorganisatie en directie, en elk kijkt er anders naar. Draagvlak bepaalt mee of het lukt.»
+  - «Regelgeving & context» (i): «Kan de interventie invloed hebben op de wedstrijd, en is afstemming met de KNVB nodig? Audiovisuele interventies mogen het spel niet beïnvloeden. Twijfel je, vraag het de KNVB vooraf.»
+  - «Implementatieniveau» (i): «Hoe ver is de interventie al? Van concept of idee tot standaardpraktijk. Een interventie hoeft niet nieuw te zijn om waardevol te zijn: wat elders al werkt, kun je meenemen.»
+  - «Stoplicht» (i): «Je eindoordeel in één oogopslag: rood is niet haalbaar, oranje haalbaar met aanpassingen, groen direct toepasbaar.»
+  - «Todo / opmerkingen» en «Toelichting» (i): «Onderbouw je oordeel. Bij oranje: welke aanpassingen zijn nodig? Bij groen: hoe en wanneer voer je het uit? Bij rood: waarom niet?»
 
 #### Links (uit)
 - «← Achtergrond» → p30
@@ -2168,6 +2187,7 @@ Zelf interventies ontwerpen en evalueren.
 
 #### Theorie & bronnen
 - Kaptein (2026), voorbeeld «Fan Cam»
+- Supporterstypen: European Club Association (2020). *Fan of the Future: Defining modern football fandom*. ECA. (De zes typen staan in het canvas zonder uitleg; het verantwoordingsrapport verwijst naar het ECA-rapport maar neemt de definities niet over. Definities opgezocht via het web, 03-12.)
 
 #### Open punten
 - [ ] Kan de lezer het ingevulde canvas opslaan of printen? Gewenst?
@@ -2322,6 +2342,8 @@ Kaarten; e-maillinks (mailto) bij alle twaalf.
 - «Projecten, publicaties en auteurs»
 - Kolom «Uit GRASS»: Kaptein (2026) → canvas · Maassen (2026) → guest journey · Overeem e.a. (2026) → video · GRASS (2025) WP1-diagnose ongewenst gedrag → causaal netwerk · GRASS (2025) WP1-diagnose rookvrij stadion → rookvrij · GRASS (2025) Onderzoek naar ongewenst gedrag: stewards → stewards *(v16)*
 - Kolom «Literatuur en beleid» (alfabetisch, elk met link naar de pagina): Balm (2021) · Brehm (1966) · Card & Dahl (2011) · Cialdini e.a. (1976) · De Boer, Heylen & Teeuw (2014) · De la Mar (2019) · Hollnagel (2014) · Mehrabian (1971) · Pickton & Broderick (2001) · Pijls e.a. (2017) · Raad van Europa (2016) · Stott e.a. (2007) · Stott, Hoggett & Pearson (2012) · Wann (2006) · Wolsink e.a. (2023) *(v16; Wolsink v18)*
+
+- Kolom «Literatuur en beleid»: «European Club Association (2020). *Fan of the Future: Defining modern football fandom*. ECA.» → p31
 
 #### Interactie en verborgen inhoud
 Lijst met links naar p05, p12, p13, p30.

@@ -1906,3 +1906,5 @@ document.addEventListener('click', function (e) {
   /* in de demo-popup: geen eigen tab «Over het onderzoek» */
   window.addEventListener('message', function (e) { if (e.data && e.data.grDemo) document.body.classList.add('gr-demo'); });
 })();
+/* v23: (i) in canvas labels must not toggle the checkbox */
+(function(){document.querySelectorAll('.cv-i').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();});});})();
