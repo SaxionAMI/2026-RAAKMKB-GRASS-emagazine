@@ -1895,3 +1895,10 @@ a.vid-yt { cursor: pointer; }
 .dark .les-inl svg { fill: var(--mz-ink); stroke: var(--mz-ink); }
 
 .kicker .les-inl { text-transform: none; letter-spacing: .02em; margin-left: 14px; }
+
+/* ---- p13/p14: live demo (p15) in popup ---- */
+.mz-page a.inl-link { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--mz-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.mz-page a.inl-link:hover { color: var(--mz-accent); }
+.mz-dialog .dm-wrap { position: relative; flex: 1; width: 100%; min-height: 500px; overflow: hidden; border-radius: 12px; background: #1d1a17; }
+.mz-dialog .dm-frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
+.gr-demo .ond-tab, .gr-demo .mz-layer .ond-tab { display: none !important; }

@@ -1880,3 +1880,29 @@ document.addEventListener('click', function (e) {
   }
   if (!init()) { var n = 0, iv = setInterval(function () { if (init() || ++n > 50) clearInterval(iv); }, 100); }
 })();
+
+/* Live demo (p15) als popup op p13/p14: laden bij openen, schalen naar de popup, stoppen bij sluiten */
+(function () {
+  if (document.querySelector('iframe.dm-frame')) {
+    function fit(f) {
+      var w = f.parentNode, s = Math.min(w.clientWidth / 1920, w.clientHeight / 1080);
+      f.style.transform = 'scale(' + s + ')';
+      f.style.left = Math.max(0, (w.clientWidth - 1920 * s) / 2) + 'px';
+      f.style.top = Math.max(0, (w.clientHeight - 1080 * s) / 2) + 'px';
+    }
+    function sync() {
+      document.querySelectorAll('iframe.dm-frame').forEach(function (f) {
+        var open = !!f.closest('.mz-dialog');
+        if (open && !f.getAttribute('src')) {
+          f.onload = function () { try { f.contentWindow.postMessage({ mz: 'enter', cues: false }, '*'); f.contentWindow.postMessage({ grDemo: 1 }, '*'); } catch (e) {} };
+          f.setAttribute('src', f.getAttribute('data-src'));
+          requestAnimationFrame(function () { fit(f); });
+        } else if (!open && f.getAttribute('src')) { var c = f.cloneNode(false); c.removeAttribute('src'); c.removeAttribute('style'); f.replaceWith(c); }
+      });
+    }
+    new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { document.querySelectorAll('.mz-dialog iframe.dm-frame').forEach(fit); });
+  }
+  /* in de demo-popup: geen eigen tab «Over het onderzoek» */
+  window.addEventListener('message', function (e) { if (e.data && e.data.grDemo) document.body.classList.add('gr-demo'); });
+})();
