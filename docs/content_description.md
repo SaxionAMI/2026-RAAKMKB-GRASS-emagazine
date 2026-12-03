@@ -3,13 +3,15 @@
 > **Bron van waarheid** voor de inhoud van dit magazine. Aanwijzingen, conventies en CriticMarkup: zie de skill pptx-interactive-magazine, sectie «content_description.md».
 > Wijzig eerst dit bestand. Het magazine wordt alleen op aanwijzing opnieuw gegenereerd. Bij verschillen met de HTML: navragen.
 
-**Versie:** v18 · 02-12-2026 · bestand `grass-e-magazine-v18.zip` (pakt uit als map `docs/`, start met `index.html`)
+**Versie:** v20 · 02-12-2026 · bestand `grass-e-magazine-v20.zip` (pakt uit als map `docs/`, start met `index.html`)
 
 ## Versies
 Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) volgen dezelfde nummering.
 
 | Versie | Datum | Belangrijkste wijzigingen |
 |---|---|---|
+| v20 | 02-12-2026 | Home-knop (stadionicoon + titel) in de bovenbalk, ronde stadionknop per pagina verwijderd; «Over het onderzoek» als tab aan de rechterzijkant; «Les uit de praktijk» als zichtbaar blok waar ruimte is (p11, p22), anders als label in de bestaande tekst (p09, p13, p20, p27) |
+| v19 | 02-12-2026 | p16 handhaving en rookfaciliteiten in de bouwstenen (vervangt het oude citaat van p09); p10 inleiding met proactieve communicatie; p22 kicker «Wat · Melden»; «Over het onderzoek» met studenten en begeleiders; p12 Care-zin zonder bron verwijderd, bronnen Pijls e.a. (2019, 2023); p34 De Boer e.a. (2013), Pijls e.a. (2019, 2023) |
 | v18 | 02-12-2026 | Wolsink e.a. (2023) op p05, p06, p21, p34; doel p02 herschreven; foto Peter Dubois; p01 tooltip campagne; p13 (i) bij «Open ML-pipeline»; p30 «beoordeeld» i.p.v. «getoetst» en uitleg Nieuw/Kansrijk; p14 knop «Open repository ↗» |
 | v17 | 01-12-2026 | Uitvoer als map `docs/` met startbestand `index.html` (geschikt voor GitHub Pages); pagina's verwijzen naar `index.html` |
 | v16 | 01-12-2026 | Vaste knop «Over het onderzoek» linksonder met één popup per hoofdstuk (vaste kopjes); oude losse onderzoekspopups (p17, p18, p20, p30) opgenomen; p34 «Bronnen» als verzamelpagina; ethische verfijningen (E1–E12, behalve E9 en E11); onderzoekers met rollen en e-mail; p09 causaal netwerk met viewer; p22 vier meldconcepten |
@@ -37,7 +39,9 @@ Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) vol
 | Toon: kansen | Het magazine laat kansen zien, voor clubs én voor wie de veiligheid verzorgt (veiligheidsbedrijven, stewards, politie). Positieve veiligheid **vult handhaving en vakmanschap aan, vervangt ze niet**. Vermijd formuleringen die lezen als kritiek op beveiligers of stewards. |
 | Doorkijkjes naar interesse | Geen aparte routes per rol. Elke pagina nodigt uit om door te klikken naar interesse, met 1–3 doorkijkjes als vraag («Benieuwd hoe je sfeer meet? →», «Past dit in beleid? →», «Het onderzoek erachter →»). Zo vindt de coördinator de praktijk, de beleidsmaker de context, de onderzoeker de bronnen en de techpartner de techniek. |
 | Lessen uit de praktijk | Knop «Les uit de praktijk» (lampje-icoon, rechtsonder; de les verschijnt als tooltip) op een beperkt aantal pagina's, niet overal. Respectvol: geen clubnamen, wij-vorm, geformuleerd als les met wat helpt (niet als schuld), algemeen («bij meerdere clubs»), en vóór publicatie voorleggen aan de betrokken clubs. Bron: tabel «Barrières / Advies» uit het projectoverzicht. |
-| Over het onderzoek | Vaste knop «Over het onderzoek» (boekje-icoon, **linksonder**, tegenhanger van «Les uit de praktijk» rechtsonder) op elke pagina met eigen GRASS-onderzoek. Eén popup per hoofdstuk met vaste kopjes: Doel · Opzet · Wat het opleverde · Status · Wie · Bronnen, en de links «Onderzoekers →» (p33) en «Alle bronnen →» (p34). Lege kopjes vallen weg. Bron van de inhoud: `tools/onderzoek.py` (CHAPTERS); opnieuw draaien vervangt de blokken. |
+| Over het onderzoek | Tab «Over het onderzoek» aan de **rechterzijkant** (verticaal, boekje-icoon; v20; eerder een knop linksonder) op elke pagina met eigen GRASS-onderzoek. Eén popup per hoofdstuk met vaste kopjes: Doel · Opzet · Wat het opleverde · Status · Wie · Bronnen, en de links «Onderzoekers →» (p33) en «Alle bronnen →» (p34). Lege kopjes vallen weg. Bron van de inhoud: `tools/onderzoek.py` (CHAPTERS); opnieuw draaien vervangt de blokken. |
+| Les uit de praktijk | v20: zichtbaar donker blok met lampje en kop «Les uit de praktijk» waar ruimte is (p11, p22); anders een klein label «Les uit de praktijk» met tooltip direct achter de bijbehorende tekst (p09 kanttekening, p13 inleiding, p20 kop «Conclusies», p27 hoofdtekst). |
+| Home-knop | v20: stadionicoon (`icoon-stadion-2.svg`, ovaal) + titel samen als knop in de bovenbalk naast «Menu»; klik = startscherm. Vervangt de ronde stadionknop rechtsboven op elke pagina. |
 | Drie lagen verdieping | (i)-tooltip = één begrip of bron in de tekst · «Achtergrond»-popup = theorie van anderen (bv. p05 reactantie, p06 Stott) · «Over het onderzoek» = wat GRASS zelf deed. |
 | Bronnen | Onderaan elke popup in dezelfde stijl; p34 verzamelt alles («Uit GRASS» en «Literatuur en beleid»), met per bron een link naar de pagina waar die gebruikt wordt. |
 | Build-keuzes | canvas · folder · menu · flip · auto · pulse · lively · refresh · both |
@@ -145,7 +149,7 @@ Opgeruimd: tekstlink «Over het onderzoek» (p18), knop en popup «Over het onde
 - [ ] Interieur: ontwerpers van de drie clubconcepten; bronvermelding posters (jaar).
 - [ ] Fan-interactie: bron (rapport/demo) en jaar; «getest binnen het Sorama-ecosysteem» akkoord voor publicatie?
 - [ ] Causale netwerken en stewards: jaartal WP1-documenten (nu 2025).
-- [ ] p34: Pijls-Hoekstra e.a. (2021) en De Boer e.a. (2013) ontbreken nog; gegevens aanvullen of weglaten.
+- [x] p34: De Boer e.a. (2013) en Pijls e.a. (2019, 2023) toegevoegd (v19).
 
 ### Bron Wolsink e.a. (2023) · *(doorgevoerd in de HTML, v18; p06 in de popup)*
 Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie.
@@ -227,7 +231,7 @@ Het miniatuurstadion als interactieve inhoudsopgave.
   - «Interventiecanvas»: «Interventiecanvas → pagina 28»
   - «Stewardtraining»: «Stewardtraining: stewards als gastheren → pagina 19»
   - «Fan-interactie»: «Scorebord: audio-gamificatie → pagina 26»
-  - «Communicatie»: «Spandoek ‘Gastvrij’: één heldere boodschap → pagina 8»
+  - «Communicatie»: «Campagne maakt de norm zichtbaar → pagina 10» *(v18)*
   - «Audio opnemen»: «Microfoons per tribune: hoe werkt het? → pagina 12»
   - «Monitoring»: «Monitoring: sfeer meetbaar maken → pagina 11»
   - «Rookvrij stadion»: «Tribune: samen naar een rookvrij stadion → pagina 14»
@@ -267,7 +271,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 
 `pages/02-over-grass.html` · Menutitel: «Over GRASS: waarom dit project» · Status: review
 
-**Kernboodschap:** GRASS zoekt interventies die positief gedrag stimuleren en belonen, omdat harde handhaving weerstand oproept.
+**Kernboodschap:** GRASS ontwikkelt met de clubs interventies die uitnodigen tot gewenst gedrag, naast handhaving, omdat alleen handhaving weerstand kan oproepen.
 
 **Verhaal:** Opent het «Waarom»: de afkorting, het probleem (harde handhaving → weerstand → minder beleving en bezoekers) en het doel. De spiraal laat zien hoe een negatieve spiraal van controle kan omslaan in een positieve spiraal. Het blok «Meer weten?» nodigt uit verder te lezen en verwijst naar de visie (p03), de aanpak (p08), het canvas (p30) en naar de mensen achter het project (p32–p34). Leidt naar de definitie (p03).
 
@@ -275,7 +279,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - «Waarom» · «Over het project» · «Waar staat GRASS voor?» · «G Gastvrij» · «R Respectvol» · «A gedrAg» · «S Supporters» · «S Stadions» · «De uitdaging»
 - «Voetbalclubs willen een levendige, gastvrije sfeer én een veilig stadion. Handhaving blijft nodig. Maar ligt de nadruk alleen daarop, dan roept dat bij supporters soms extra weerstand op. Dat gaat ten koste van de veiligheidsbeleving en het plezier van andere bezoekers, en leidt tot dalende toeschouwersaantallen.»
 - «Het doel»
-- «Bijdragen aan een positieve voetbalcultuur, gastvrij en veilig: interventies vinden en inzetten die positief gedrag van supporters stimuleren en belonen, naast handhaving.»
+- «Bijdragen aan een positieve voetbalcultuur, gastvrij en veilig: samen met de clubs interventies ontwikkelen die supporters uitnodigen tot gewenst gedrag, naast handhaving, en die klaarmaken voor de praktijk.» *(v18)*
 - «Looptijd» · «1 september 2024 – 31 december 2026»
 - «Nu vaak Negatieve spiraal»
 - «Beperkende maatregelen» · «Vrijheid voelt beperkt» · «Weerstand bij supporters» · «Spanning en incidenten»
@@ -473,7 +477,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
   - «De dam: reactief en restrictief» · «Maatregelen die de ervaren vrijheid beperken, roepen weerstand op; in de psychologie heet dit *reactantie* (Brehm, 1966). Dat ligt niet aan wie handhaaft: het is een mechanisme. Zo ontstaat een negatieve spiraal: meer weerstand vraagt om strengere maatregelen. Escalaties worden doorgaans goed gemonitord, maar dan grijp je altijd laat in. En wie alleen escalaties registreert, leert niet wat ze had kunnen voorkomen.»
   - «De rivier: proactief en positief» · «Veranderingen in sfeer en gedrag gaan vaak vooraf aan escalaties. Door die subtiele signalen te monitoren, kun je vroeg en licht bijsturen. Monitor daarbij positieve én negatieve veranderingen: alleen zo leer je wat werkt. Heldere communicatie maakt gewenst gedrag vanzelfsprekend en verkleint de kans op strenge, restrictieve maatregelen achteraf.»
   - «De prijs van veiligheid» · «Collectieve maatregelen leggen de last van een kleine groep bij iedereen; gerichte maatregelen vragen dat je personen herkent. Positieve veiligheid richt zich vooral op wat je aan de voorkant kunt bereiken: de meerderheid draagt de norm die de minderheid corrigeert, en meten op groepsniveau laat zien of dat werkt. Het neemt de noodzaak van repressieve maatregelen niet weg, maar kan de omvang ervan wel beperken.» *(E7, al in de HTML)*
-  - {++Onder «De prijs van veiligheid»: «Gastvrijheid als minder doen werkt niet: onderzoek naar het voetbalgeweld na corona laat zien dat met minder maatregelen ook de alertheid verdween (Wolsink e.a., 2023). Positieve veiligheid vraagt juist structurele inspanning: gastvrijheid als actief ontwerp.»++}
+  - Onder «De prijs van veiligheid»: «Gastvrijheid als minder doen werkt niet: onderzoek naar het voetbalgeweld na corona laat zien dat met minder maatregelen ook de alertheid verdween (Wolsink e.a., 2023). Positieve veiligheid vraagt juist structurele inspanning: gastvrijheid als actief ontwerp.» *(v18)*
 #### Links (uit)
 - Geen.
 
@@ -484,7 +488,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - Reactantie · Brehm, J. W. (1966). *A theory of psychological reactance*. Academic Press.
 - Leren van wat goed gaat (Safety-II) · uitgewerkt op p13.
 - Nudging, «goed gedrag vanzelfsprekend maken» · Positive Safety.md, pijler 1.
-- {++Gastvrijheid is niet «minder doen» (popup) · Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie.++}
+- Gastvrijheid is niet «minder doen» (popup) · Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie. *(v18)*
 
 #### Open punten
 - [ ] Punt 1: Brehm (1966) staat al in de popup «Achtergrond»; volledige bronvermelding onderaan die popup toevoegen.
@@ -540,7 +544,7 @@ Slider `#p03-rd` (custom.js «p03: river & dam», A = 576, B = 1152, clamp = B) 
     - De groep: «Fans spreken elkaar aan; relschoppers raken geïsoleerd.» | «Fans die eerst niets deden, raken betrokken bij het conflict.»
     - Uitkomst: «Geen grote rellen, terwijl er wél hooligans waren.» | «Twee nachten rellen.»
   - «Hoe supporters zich als groep gedragen, hangt dus af van hoe ze behandeld worden. In de wetenschap heet dit het *Elaborated Social Identity Model* (ESIM).»
-  - {++«Ook Nederlands onderzoek in opdracht van de politie concludeert dat een aanpak die op personen is gericht nooit genoeg is, omdat groepsprocessen een belangrijke rol spelen (Wolsink e.a., 2023, p. 63).»++} {>>Alternatief: als (i) achter «…hoe ze behandeld worden». Voorkeur popup: dan staat de Nederlandse bron naast Euro 2004.<<}
+  - «Ook Nederlands onderzoek in opdracht van de politie concludeert dat een aanpak die op personen is gericht nooit genoeg is, omdat groepsprocessen een belangrijke rol spelen (Wolsink e.a., 2023, p. 63).» *(v18)*
   - Bronnen onderaan (zie Theorie & bronnen).
 
 #### Links (uit)
@@ -551,7 +555,7 @@ Slider `#p03-rd` (custom.js «p03: river & dam», A = 576, B = 1152, clamp = B) 
 
 #### Theorie & bronnen
 - ESIM / Euro 2004 (popup) · Stott, C., Adang, O., Livingstone, A., & Schreiber, M. (2007). Variability in the collective behaviour of England fans at Euro2004. *European Journal of Social Psychology, 37*(1), 75–100. https://doi.org/10.1002/ejsp.338 (PSP: laag profiel, informatiegestuurd, proportioneel en gericht vs. GNR: hoog profiel, reactief, algemeen gericht, ca. p. 78–79; zelfcorrectie in Lissabon en escalatie in Albufeira, ca. p. 83–84; fans ervaren PSP als faciliterend, ca. p. 86; GNR-optreden ervaren als onterecht en ongericht, ca. p. 88). Aanvullend: Stott et al. (2008), *Psychology, Public Policy, and Law, 14*(2), 115–141, https://doi.org/10.1037/a0013419. Clubvoetbal: Stott, Hoggett & Pearson (2012), *British Journal of Criminology, 52*(2), 381–399, https://doi.org/10.1093/bjc/azr076.
-- {++Groepsprocessen in Nederland (popup) · Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie. p. 63.++}
+- Groepsprocessen in Nederland (popup) · Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie. p. 63. *(v18)*
 - Magazine_V1.pptx, dia 7 (oorspronkelijke pagina «Gastvrijheid als veiligheid»)
 - Positive Safety.md (kerngedachte; «het overgrote deel»; buurman-effect; wij-fenomeen)
 - Voorstel «De kracht van de groep» (2026-11-30)
@@ -1062,7 +1066,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
   - «Veiligheid Spanning vroeg zien»: «Stewards en coördinator zien spanning vroeg»
   - «Clubs & fans Fanbeleving meten»: «Fanbeleving meten, gastvrijheid verbeteren (en marketing)»
   - «KNVB & beleid Onderbouwd beleid»: «Onderbouwd en gastvrij handhavingsbeleid»
-  - «Onderzoek & onderwijs Open ML-pipeline»: «Open, reproduceerbare ML-pipeline»
+  - «Onderzoek & onderwijs Open ML-pipeline»: tooltip vervangen door (i) achter «Open ML-pipeline»: «ML staat voor machine learning: een model leert van gelabelde voorbeelden. Een pipeline is een vaste reeks stappen, van audio-opname tot label. Open betekent dat de code openbaar is, zodat anderen hem kunnen gebruiken en verbeteren (github.com/SaxionAMI/2025-RAAKMKB-GRASS).» *(v18)*
 
 #### Links (uit)
 - «Hoe werkt het? →» → p14
@@ -1457,7 +1461,7 @@ Stewards als gastheer en als ogen en oren in het stadion.
 
 #### Interactie en verborgen inhoud
 Geen interactie behalve de link «Meld wat er gebeurt →».
-- {++(i) bij «Weerstand voorkomen»: «Ook politieonderzoek ziet dat ongetrainde stewards moeite hebben om adequaat op te treden (Wolsink e.a., 2023, p. 29). Training maakt het verschil.»++}
+- (i) bij «Weerstand voorkomen»: «Ook politieonderzoek ziet dat ongetrainde stewards moeite hebben om adequaat op te treden (Wolsink e.a., 2023, p. 29). Training maakt het verschil.» *(v18)*
 
 #### Links (uit)
 - «Meld wat er gebeurt →» → p22
@@ -1468,7 +1472,7 @@ Geen interactie behalve de link «Meld wat er gebeurt →».
 #### Theorie & bronnen
 - Positive Safety.md (traditioneel tegenover positief: «politieagentje spelen», gastheren)
 - Pijls et al. (2017) via de mindmap op p12 (vriendelijke, benaderbare stewards)
-- {++Ongetrainde stewards · Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie. p. 29.++}
+- Ongetrainde stewards · Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie. p. 29. *(v18)*
 
 #### Open punten
 - [ ] PLACEHOLDER: opzet en resultaten van de stewardtraining.
@@ -2009,7 +2013,7 @@ Zelf interventies ontwerpen en evalueren.
 - «Canvas positieve veiligheid»
 - «Met het evaluatiecanvas beoordelen clubs audiovisuele interventies gestructureerd op regelgeving, supporterscultuur, haalbaarheid en bijdrage aan positieve veiligheid.»
 - Knop «Over het onderzoek» → popup met: «NASSS-methode: opbouw geleend uit de zorg» · «Interviews: KNVB, Heracles Almelo, Sorama» · «Observaties tijdens wedstrijden» · «Literatuur: theoretische onderbouwing»
-- «Uitkomst · 14 interventies getoetst»
+- «Uitkomst · 14 interventies beoordeeld» *(v18)*
 - «Interventies buiten de directe wedstrijdcontext , zoals vóór de wedstrijd of in de rust, lijken de meeste kans van slagen te hebben. Interventies die het spel raken, zoals refcam-beelden, werden kritischer bekeken.»
 - «Inspiratie: 14 interventies» · «Vul het canvas zelf in →»
 - «Maak een bewuste keuze voor interventies: bezint eer ge begint.»
@@ -2049,7 +2053,8 @@ Zelf interventies ontwerpen en evalueren.
 - **Popup** «NASSS-methode» (via «NASSS-methode Opbouw, geleend uit de zorg»):
   - «De NASSS-methode (Non-adoption, Abandonment, Scale-up, Spread and Sustainability) komt uit de zorg en beoordeelt hoe innovaties landen in complexe organisaties: gebruikers, technologie, organisatie en context. Het model is niet volledig toegepast, maar diende als inspiratie voor de opbouw van het canvas.»
   - [media] `nasss-toolkit.jpg` · «NASSS-toolkit met zeven domeinen»
-- **Popup** «Interventielijst (Tabel 1)» (via «Interventielijst»):
+- **Popup** «Interventielijst (Tabel 1)» (via «Inspiratie: 14 interventies»):
+  - «Veertien audiovisuele interventies, aangedragen door de GRASS-onderzoekers en beoordeeld met het canvas; ze zijn nog niet in de praktijk getest. Nieuw: wordt nog nergens in de praktijk toegepast. Kansrijk: als haalbaar beoordeeld na bespreking met de KNVB, onderzoekers en de veiligheidscoördinatoren van de clubs. Deze interventies zijn relatief eenvoudig in te voeren, botsen minder snel met regelgeving en passen bij fanbeleving.» *(v18)*
   - «Alle 14»
   - «Nieuw»
   - «Kansrijk»
@@ -2308,10 +2313,8 @@ Kaarten; e-maillinks (mailto) bij alle twaalf.
 #### Inhoud (letterlijk)
 - «Wie» · «Projecten en publicaties»
 - «Projecten, publicaties en auteurs»
-- «Projecten en publicaties uit GRASS»
-- «Kaptein, C. (2026). Ontwikkeling van een evaluatiecanvas voor audiovisuele interventies in voetbalstadions [verantwoordingsrapport]. Afstudeeronderzoek Integrale Veiligheidskunde, Saxion Hogeschool. → canvas»
-- «Auteur(s) (jaar). Titel publicatie of project . Uitgever / link. aan te vullen»
-- {++Kolom «Literatuur en beleid», alfabetisch na Stott e.a. (2012): «Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). <i>Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak</i>. Bureau Beke, in opdracht van de Nationale Politie. → p05»++} {>>Links naar p05; p06 en p21 gebruiken de bron ook.<<}
+- Kolom «Uit GRASS»: Kaptein (2026) → canvas · Maassen (2026) → guest journey · Overeem e.a. (2026) → video · GRASS (2025) WP1-diagnose ongewenst gedrag → causaal netwerk · GRASS (2025) WP1-diagnose rookvrij stadion → rookvrij · GRASS (2025) Onderzoek naar ongewenst gedrag: stewards → stewards *(v16)*
+- Kolom «Literatuur en beleid» (alfabetisch, elk met link naar de pagina): Balm (2021) · Brehm (1966) · Card & Dahl (2011) · Cialdini e.a. (1976) · De Boer, Heylen & Teeuw (2014) · De la Mar (2019) · Hollnagel (2014) · Mehrabian (1971) · Pickton & Broderick (2001) · Pijls e.a. (2017) · Raad van Europa (2016) · Stott e.a. (2007) · Stott, Hoggett & Pearson (2012) · Wann (2006) · Wolsink e.a. (2023) *(v16; Wolsink v18)*
 
 #### Interactie en verborgen inhoud
 Lijst met links naar p05, p12, p13, p30.
@@ -2347,3 +2350,18 @@ Lijst met links naar p05, p12, p13, p30.
 - p30 kicker: {~~«Uitkomst · 14 interventies getoetst»~>«Uitkomst · 14 interventies beoordeeld»~~}
 - p30 popup «Inspiratie: 14 interventies», boven de filter: {++«Veertien audiovisuele interventies, aangedragen door de GRASS-onderzoekers en beoordeeld met het canvas; ze zijn nog niet in de praktijk getest. Nieuw: wordt nog nergens in de praktijk toegepast. Kansrijk: als haalbaar beoordeeld na bespreking met de KNVB, onderzoekers en de veiligheidscoördinatoren van de clubs. Deze interventies zijn relatief eenvoudig in te voeren, botsen minder snel met regelgeving en passen bij fanbeleving.»++} (bron: Kaptein, 2026, Tabel 1 en §4; toelichting gebruiker)
 - p33: nieuwe pasfoto Peter Dubois (`media/peter-dubois.jpg`).
+
+## Wijzigingen v19 (02-12) · *(doorgevoerd in de HTML)*
+- p16 bouwsteen 1: {~~«Afstemming op landelijke regels garandeert één eenduidige boodschap … en voorkomt vooraf al verwarring.»~>«Afstemming op landelijke regels en dezelfde, gastvrije handhaving garanderen één eenduidige boodschap … en voorkomen vooraf al verwarring.»~~}
+- p16 bouwsteen 4: {++«Goede rookfaciliteiten buiten het stadion laten zien waar het wél mag.»++} (vervangt het citaat «Kerngedachte» dat op p09 verviel)
+- p10 inleiding: {++«: wees vooraf helder over de regels én over hoe je ze handhaaft»++} (pijler «Proactieve communicatie»; aanname: akkoord, geen antwoord)
+- p22 kicker: {~~«Wat · Stewards»~>«Wat · Melden»~~}
+- p12 Care (mindmap): {--«te weinig maatregelen lijkt uitnodigend, maar verlaagt het gevoel van zorg en comfort»--} (geen bron gevonden; aanname). Bronnen (i): {~~«vervolgonderzoek naar entreeontwerp en zitcomfort (Pijls-Hoekstra e.a.)»~>Pijls e.a. (2019), *Applied Ergonomics, 81*, 102902 · Pijls e.a. (2023), *Journal of Environmental Psychology, 90*, 102106~~}
+- p34: {++De Boer, Teeuw & Heylen (2013) · Pijls e.a. (2019) · Pijls e.a. (2023)++}
+- «Over het onderzoek»: studenten en begeleiders uit het deelnemersoverzicht (monitoring, guest journey, rookvrij, stewards, interieur, fan-interactie, canvas); Tessa Maassen en Cas Kaptein als student.
+
+**Open**
+- [ ] Spelling: magazine «Luka Evelo», «Romée Jacobs», «Rico Kroef» tegenover deelnemersoverzicht «Luka Everlo», «Romeé Jacobs», «Rico Verhoef». Nu ongewijzigd.
+- [ ] Zijn de drie club-meldconcepten (p22) gemaakt door de studentengroep «Stewards melding app» (Sil Benning e.a.)? Nu zo vermeld bij «Stewards en melden».
+- [ ] TODO · Los project: Pello Schildwacht, Timo de Wilde, Isabella Junte en Roos Schoonbeek (Integrale Veiligheidskunde, begeleiding Ben van Oeveren, start 13-2-2025): scenarioanalyse, actorenanalyse, interventies en implementatieplan; in kaart brengen van alle actoren en hun invloed op crowd safety. Advies: «Er liggen vele kansen over de hele klantbeleving voor het verbeteren van positieve veiligheid.» Nog een plek in het magazine bepalen (niet onder «Causale netwerken»). Bevestigd: dit is het eindrapport FOCUS IV, Schoonbeek e.a. (2025), *Gastvrij en Respectvol gedrAg van Supporters in Stadions* (zie open punt p34; titel en jaar nog bevestigen).
+- [ ] Care-zin p12: terugzetten als er een bron is.

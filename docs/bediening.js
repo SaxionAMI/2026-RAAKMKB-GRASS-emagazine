@@ -1740,7 +1740,7 @@
   if (map && !map._g) {
     map._g = 1;
     var svg = map.querySelector('.gb-lines'), NS = 'http://www.w3.org/2000/svg', lines = [];
-    var DEF = { inviting: '<b>Inviting · je welkom voelen.</b> Openheid, vrijheid en uitgenodigd worden: hoe uitnodigend komt de club over? Een transparante, open entree verhoogt de ervaren gastvrijheid.', care: '<b>Care · je verzorgd voelen.</b> Ontzorgd, begrepen en erkend: merken dat er moeite voor je wordt gedaan. Ook veiligheid hoort erbij: te weinig maatregelen lijkt uitnodigend, maar verlaagt het gevoel van zorg en comfort.', comfort: '<b>Comfort · je op je gemak voelen.</b> Ontspannen en comfortabel. Comfortabel zitten verhoogt het gevoel van comfort, en daarmee de ervaren gastvrijheid.' };
+    var DEF = { inviting: '<b>Inviting · je welkom voelen.</b> Openheid, vrijheid en uitgenodigd worden: hoe uitnodigend komt de club over? Een transparante, open entree verhoogt de ervaren gastvrijheid.', care: '<b>Care · je verzorgd voelen.</b> Ontzorgd, begrepen en erkend: merken dat er moeite voor je wordt gedaan. Ook veiligheid hoort erbij.', comfort: '<b>Comfort · je op je gemak voelen.</b> Ontspannen en comfortabel. Comfortabel zitten verhoogt het gevoel van comfort, en daarmee de ervaren gastvrijheid.' };
     function c(el) { return [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2, el.offsetWidth / 2]; }
     function line(x1, y1, x2, y2, k) { var l = document.createElementNS(NS, 'line'); l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2); l.setAttribute('data-p', k); svg.appendChild(l); lines.push(l); }
     function draw() {
@@ -1861,4 +1861,22 @@ document.addEventListener('click', function (e) {
   }
   if (!document.querySelector('iframe.cn-frame')) return;
   new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+})();
+
+/* Home-knop: stadionicoon + titel in de bovenbalk; klik = naar het startscherm */
+(function () {
+  var SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 4.4 22 15.2"><g stroke="none"><g transform="translate(0 0.5)"><g transform="translate(12 11) scale(1 0.58) rotate(-45) translate(-12 -12)"><ellipse cx="12" cy="12" rx="11.4" ry="8.4" fill="#A99F93"/></g></g><g transform="translate(0 1.0)"><g transform="translate(12 11) scale(1 0.58) rotate(-45) translate(-12 -12)"><ellipse cx="12" cy="12" rx="11.4" ry="8.4" fill="#A99F93"/></g></g><g transform="translate(0 1.5)"><g transform="translate(12 11) scale(1 0.58) rotate(-45) translate(-12 -12)"><ellipse cx="12" cy="12" rx="11.4" ry="8.4" fill="#A99F93"/></g></g><g transform="translate(0 2.0)"><g transform="translate(12 11) scale(1 0.58) rotate(-45) translate(-12 -12)"><ellipse cx="12" cy="12" rx="11.4" ry="8.4" fill="#A99F93"/></g></g><g transform="translate(12 11) scale(1 0.58) rotate(-45) translate(-12 -12)"> <ellipse cx="12" cy="12" rx="11.4" ry="8.4" fill="#D9534A"/><ellipse cx="12" cy="12" rx="9.9" ry="6.9" fill="#2E9C74"/> <rect x="5.0" y="7.500000000000001" width="14.0" height="9.0" rx="2.2" fill="#2b2522"/> <rect x="5.7" y="8.200000000000001" width="12.6" height="7.6000000000000005" rx="1.2" fill="#F5F0E8"/> <rect x="6.3" y="8.8" width="11.4" height="6.4" rx=".3" fill="#6A9A5E"/> <path d="M12 9.100000000000001V14.9" stroke="#F5F0E8" stroke-width=".4"/> <circle cx="12" cy="12" r="1.1" fill="none" stroke="#F5F0E8" stroke-width=".4"/> <rect x="6.6" y="10.3" width="1.6" height="3.4" fill="none" stroke="#F5F0E8" stroke-width=".4"/> <rect x="15.799999999999999" y="10.3" width="1.6" height="3.4" fill="none" stroke="#F5F0E8" stroke-width=".4"/></g></g></svg>';
+  function init() {
+    var t = document.querySelector('.mz-topbar .mz-title');
+    if (!t || t.dataset.home) return !!t;
+    t.dataset.home = '1';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mz-home'; b.title = 'Naar het startscherm'; b.setAttribute('aria-label', 'Naar het startscherm');
+    b.innerHTML = '<span class="mz-home-ic">' + SVG + '</span><span class="mz-home-t"></span>';
+    b.querySelector('.mz-home-t').textContent = t.textContent;
+    b.addEventListener('click', function () { if (window.MZ && window.MZ.go) window.MZ.go(0); });
+    t.textContent = ''; t.appendChild(b);
+    return true;
+  }
+  if (!init()) { var n = 0, iv = setInterval(function () { if (init() || ++n > 50) clearInterval(iv); }, 100); }
 })();

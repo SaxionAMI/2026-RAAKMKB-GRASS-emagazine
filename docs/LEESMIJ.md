@@ -55,8 +55,8 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 
 **2. Over GRASS: waarom dit project**
 - popup window 'Project GRASS'
-- 2 hover tooltip(s)
-- 9 jump link(s) to: 1, 3, 8, 30, 32, 33, 34
+- 1 hover tooltip(s)
+- 8 jump link(s) to: 3, 8, 30, 32, 33, 34
 - 1 custom interactive element
 
 **3. Positieve veiligheid**
@@ -67,36 +67,35 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Bouwsteen 05 · Focus op gewenst gedrag & herstel'
 - popup window 'Waarom een schets?'
 - popup window 'Positieve veiligheid en beleid'
-- 2 hover tooltip(s)
-- 7 jump link(s) to: 1, 5, 6, 8
+- 1 hover tooltip(s)
+- 6 jump link(s) to: 5, 6, 8
 - 3 custom interactive element
 
 **4. Waarom voetbal zo heftig is**
-- 3 hover tooltip(s)
-- 2 jump link(s) to: 1, 6
+- 2 hover tooltip(s)
+- 1 jump link(s) to: 6
 - 1 custom interactive element
 
 **5. De rivier en de dam**
 - popup window 'Gastvrijheid als instrument voor veiligheid'
-- 7 hover tooltip(s)
-- 2 jump link(s) to: 1, 21
+- 6 hover tooltip(s)
+- 1 jump link(s) to: 21
 - 1 custom interactive element
 
 **6. De kracht van de groep**
 - popup window 'Zelfde fans, ander optreden'
-- 2 hover tooltip(s)
-- 2 jump link(s) to: 1, 7
+- 1 hover tooltip(s)
+- 1 jump link(s) to: 7
 - 3 flip card
 - 1 custom interactive element
 
 **7. Hoe ontstaat en verandert gedrag?**
-- 2 hover tooltip(s)
-- 19 jump link(s) to: 1, 5, 6, 8, 10, 11, 12, 13, 16, 17, 21, 23, 27
+- 1 hover tooltip(s)
+- 18 jump link(s) to: 5, 6, 8, 10, 11, 12, 13, 16, 17, 21, 23, 27
 
 **8. Ontwerpen voor gewenst gedrag**
 - popup window 'Fogg's Behavior Grid & 6 leerpunten'
-- 1 hover tooltip(s)
-- 11 jump link(s) to: 1, 10, 12, 13, 16, 21, 22, 23, 24, 27
+- 10 jump link(s) to: 10, 12, 13, 16, 21, 22, 23, 24, 27
 - 1 tabbed panel (4 tabs)
 
 **9. Causaal netwerk**
@@ -104,19 +103,19 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Causaal netwerk · Ongewenst gedrag (positief)'
 - popup window 'Causaal netwerk · Ongewenst gedrag (negatief)'
 - popup window 'Over het onderzoek · Causale netwerken'
-- 4 hover tooltip(s)
-- 4 jump link(s) to: 1, 21, 33, 34
+- 3 hover tooltip(s)
+- 3 jump link(s) to: 21, 33, 34
 - 2 custom interactive element
 
 **10. Campagne**
-- 2 hover tooltip(s)
-- 2 jump link(s) to: 1, 7
+- 1 hover tooltip(s)
+- 1 jump link(s) to: 7
 
 **11. Guest journey: de reis van de supporter**
 - popup window 'Over het onderzoek · Guest journey'
-- 5 hover tooltip(s)
-- 7 jump link(s) to: 1, 11, 12, 13, 18, 33, 34
-- 2 custom interactive element
+- 3 hover tooltip(s)
+- 6 jump link(s) to: 11, 12, 13, 18, 33, 34
+- 1 custom interactive element
 
 **12. Stadionbeleving: killers, versterkers & Inviting, Care, Comfort**
 - popup window 'Belevingskiller: Nonchalante medewerkers'
@@ -136,89 +135,83 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Belevingsversterker: Leereffect'
 - popup window 'Belevingsversterker: Ontsnapping'
 - popup window 'Over het onderzoek · Guest journey'
-- 2 hover tooltip(s)
-- 5 jump link(s) to: 1, 11, 12, 33, 34
+- 1 hover tooltip(s)
+- 4 jump link(s) to: 11, 12, 33, 34
 - 1 tabbed panel (2 tabs)
 - 1 custom interactive element
 
 **13. Monitoring: sfeer meetbaar maken**
 - popup window 'Over het onderzoek · Monitoring'
-- 7 hover tooltip(s)
-- 6 jump link(s) to: 1, 14, 15, 21, 33, 34
+- 6 hover tooltip(s)
+- 5 jump link(s) to: 14, 15, 21, 33, 34
 - 2 custom interactive element
 
 **14. Audio monitoring: hoe werkt het?**
 - popup window 'Over het onderzoek · Monitoring'
 - read-more drawer 'Onder de motorkap'
-- 6 hover tooltip(s)
-- 4 jump link(s) to: 1, 15, 33, 34
+- 5 hover tooltip(s)
+- 3 jump link(s) to: 15, 33, 34
 - 1 custom interactive element
 
 **15. Live dashboard (demo)**
 - popup window 'Over het onderzoek · Monitoring'
-- 1 hover tooltip(s)
-- 3 jump link(s) to: 1, 33, 34
+- 2 jump link(s) to: 33, 34
 - 2 custom interactive element
 
 **16. Samen naar een rookvrij stadion**
 - popup window 'Over het onderzoek · Rookvrij stadion'
-- 1 hover tooltip(s)
-- 4 jump link(s) to: 1, 18, 33, 34
+- 3 jump link(s) to: 18, 33, 34
 - 1 custom interactive element
 
 **17. Bewustzijnsvideo: roken**
 - popup window 'Rookvrij Juichen · Realisatie op de tribune'
 - popup window 'Rookvrij Juichen · 90 minuten (in de rust)'
 - popup window 'Over het onderzoek · Rookvrij stadion'
-- 1 hover tooltip(s)
-- 5 jump link(s) to: 1, 16, 18, 33, 34
+- 4 jump link(s) to: 16, 18, 33, 34
 - 1 custom interactive element
 
 **18. Enquête roken 1/3: deelname & mening**
 - popup window 'Over het onderzoek · Rookvrij stadion'
-- 3 hover tooltip(s)
-- 7 jump link(s) to: 1, 18, 19, 20, 33, 34
+- 2 hover tooltip(s)
+- 6 jump link(s) to: 18, 19, 20, 33, 34
 - 1 custom interactive element
 
 **19. Enquête roken 2/3: beleving & reactie**
 - popup window 'Over het onderzoek · Rookvrij stadion'
-- 1 hover tooltip(s)
-- 7 jump link(s) to: 1, 18, 19, 20, 22, 33, 34
+- 6 jump link(s) to: 18, 19, 20, 22, 33, 34
 - 1 custom interactive element
 
 **20. Enquête roken 3/3: stemmen & conclusie**
 - popup window 'Over het onderzoek · Rookvrij stadion'
-- 5 hover tooltip(s)
-- 9 jump link(s) to: 1, 16, 18, 19, 20, 33, 34
+- 4 hover tooltip(s)
+- 8 jump link(s) to: 16, 18, 19, 20, 33, 34
 - 4 flip card
 - 2 custom interactive element
 
 **21. Stewardtraining: stewards als gastheer**
 - popup window 'Over het onderzoek · Stewards en melden'
-- 2 hover tooltip(s)
-- 6 jump link(s) to: 1, 13, 22, 33, 34
+- 1 hover tooltip(s)
+- 5 jump link(s) to: 13, 22, 33, 34
 - 1 custom interactive element
 
 **22. Meld wat er gebeurt**
 - popup window 'Over het onderzoek · Stewards en melden'
-- 2 hover tooltip(s)
-- 3 jump link(s) to: 1, 33, 34
+- 2 jump link(s) to: 33, 34
 - 1 accordion (4 sections)
-- 2 custom interactive element
+- 1 custom interactive element
 
 **23. Interieur**
 - popup window 'Over het onderzoek · Interieur'
-- 1 hover tooltip(s)
-- 7 jump link(s) to: 1, 7, 24, 25, 26, 33, 34
+- 6 jump link(s) to: 7, 24, 25, 26, 33, 34
 - 1 custom interactive element
 
 **24. FC Twente · De Rode Draad**
 - popup window 'Ons antwoord is nudging'
 - popup window 'Over het onderzoek · Interieur'
 - read-more drawer 'FC Twente · De Rode Draad'
-- 11 hover tooltip(s)
+- 10 hover tooltip(s)
 - lightbox gallery 'p11-g' (13 images)
-- 4 jump link(s) to: 1, 23, 33, 34
+- 3 jump link(s) to: 23, 33, 34
 - 1 tabbed panel (4 tabs)
 - 1 custom interactive element
 
@@ -226,9 +219,9 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Ons antwoord is nudging'
 - popup window 'Over het onderzoek · Interieur'
 - read-more drawer 'Go Ahead Eagles · De Adelaarsroute'
-- 11 hover tooltip(s)
+- 10 hover tooltip(s)
 - lightbox gallery 'p12-g' (11 images)
-- 4 jump link(s) to: 1, 23, 33, 34
+- 3 jump link(s) to: 23, 33, 34
 - 1 tabbed panel (4 tabs)
 - 1 custom interactive element
 
@@ -236,17 +229,17 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Ons antwoord is nudging'
 - popup window 'Over het onderzoek · Interieur'
 - read-more drawer 'Heracles Almelo · Verbinding'
-- 11 hover tooltip(s)
+- 10 hover tooltip(s)
 - lightbox gallery 'p13-g' (12 images)
-- 4 jump link(s) to: 1, 23, 33, 34
+- 3 jump link(s) to: 23, 33, 34
 - 1 tabbed panel (4 tabs)
 - 1 custom interactive element
 
 **27. Fan-interactie: audio-gamificatie**
 - popup window 'Audio-gamificatie · demo’s'
 - popup window 'Over het onderzoek · Fan-interactie'
-- 2 hover tooltip(s)
-- 5 jump link(s) to: 1, 7, 28, 33, 34
+- 1 hover tooltip(s)
+- 4 jump link(s) to: 7, 28, 33, 34
 - 3 custom interactive element
 
 **28. Vier interventieconcepten**
@@ -256,14 +249,12 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Kanaliseren · Banner Battle'
 - popup window 'Verbinden · Anthem Builder'
 - popup window 'Over het onderzoek · Fan-interactie'
-- 1 hover tooltip(s)
-- 3 jump link(s) to: 1, 33, 34
+- 2 jump link(s) to: 33, 34
 - 4 flip card
 - 1 custom interactive element
 
 **29. Zo begin je**
-- 1 hover tooltip(s)
-- 11 jump link(s) to: 1, 6, 7, 8, 9, 10, 11, 13, 16, 21, 30
+- 10 jump link(s) to: 6, 7, 8, 9, 10, 11, 13, 16, 21, 30
 
 **30. Canvas positieve veiligheid**
 - hotspot 'Doel / gewenst effect' → popup
@@ -284,28 +275,24 @@ Bestanden: `index.html` (start, menu en navigatie), `pagina-NN.html` (één per 
 - popup window 'Implementatieniveau & opmerkingen'
 - popup window 'Inspiratie: 14 interventies uit het onderzoek'
 - popup window 'Over het onderzoek · Interventiecanvas'
-- 1 hover tooltip(s)
 - lightbox gallery 'p16-g' (2 images)
-- 4 jump link(s) to: 1, 31, 33, 34
+- 3 jump link(s) to: 31, 33, 34
 - 1 custom interactive element
 
 **31. Evaluatiecanvas invullen**
 - popup window 'Over het onderzoek · Interventiecanvas'
-- 1 hover tooltip(s)
-- 4 jump link(s) to: 1, 30, 33, 34
+- 3 jump link(s) to: 30, 33, 34
 - 1 custom interactive element
 
 **32. Partners**
-- 6 hover tooltip(s)
-- 4 jump link(s) to: 1, 32, 33, 34
+- 5 hover tooltip(s)
+- 3 jump link(s) to: 32, 33, 34
 
 **33. Onderzoekers**
-- 1 hover tooltip(s)
-- 4 jump link(s) to: 1, 32, 33, 34
+- 3 jump link(s) to: 32, 33, 34
 
 **34. Projecten, publicaties en auteurs**
-- 1 hover tooltip(s)
-- 25 jump link(s) to: 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 30, 32, 33, 34
+- 27 jump link(s) to: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 30, 32, 33, 34
 
 ## Niet overgenomen uit de presentatie
 
