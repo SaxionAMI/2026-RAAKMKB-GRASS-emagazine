@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project GRASS · Stadion Gastvrijheid Tycoon</title>
+  <style>
+    :root {
+      --bg-dark: #1E1A17;
+      --panel-cream: #FBF8F3;
+      --panel-sand: #F2ECE1;
+      --border-warm: #D6CBB9;
+      --ink: #1E1A17;
+      --ink-muted: #5C5248;
+      --inviting: #9B8EC7;
+      --care: #F29E6B;
+      --comfort: #6BA8E5;
+      --accent: #F8931D;
+      --gold: #FFCA08;
+      --good: #2E7D5B;
+      --bad: #C94038;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #233329;
+      color: var(--ink);
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==================== TOP HUD BAR ==================== */
+    #top-hud {
+      background: var(--panel-cream);
+      border-bottom: 2px solid var(--ink);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: var(--ink);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .phase-box {
+      background: var(--panel-sand);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .phase-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .clock-pill {
+      background: var(--ink);
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .btn {
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn:hover {
+      background: var(--panel-sand);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.active {
+      background: var(--ink);
+      color: var(--gold);
+    }
+
+    .btn-orange {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .btn-orange:hover {
+      background: #e58312;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--panel-cream);
+    }
+
+    .btn-dark:hover {
+      background: #352e29;
+    }
+
+    /* Central ICC Score Meter */
+    .icc-meter {
+      background: var(--panel-sand);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icc-total {
+      background: var(--ink);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 17px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .icc-bars {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pillar-mini {
+      width: 78px;
+    }
+
+    .pillar-mini-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .pillar-track {
+      height: 7px;
+      background: #DFD6C7;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 26, 23, 0.2);
+    }
+
+    .pillar-fill {
+      height: 100%;
+      width: 65%;
+      transition: width 0.25s ease;
+    }
+
+    .stat-pill {
+      background: #fff;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ==================== MAIN CANVAS VIEWPORT ==================== */
+    #viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #3E5A47 0%, #24362B 100%);
+    }
+
+    canvas#tycoon-canvas {
+      touch-action: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    canvas#tycoon-canvas.placing-mode {
+      cursor: crosshair;
+    }
+
+    canvas#tycoon-canvas.dragging {
+      cursor: grabbing;
+    }
+
+    /* Event Banner Toast */
+    #event-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(30, 26, 23, 0.94);
+      color: var(--panel-cream);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      z-index: 15;
+      max-width: 90%;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Camera Hint & Mini Legend */
+    #map-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(251, 248, 243, 0.92);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 12;
+    }
+
+    /* RCT Inspector Card (Top Right of Canvas) */
+    #inspector-card {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 280px;
+      background: var(--panel-cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      z-index: 18;
+      display: none;
+    }
+
+    #inspector-card.visible {
+      display: block;
+    }
+
+    .insp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px solid var(--border-warm);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .insp-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--panel-sand);
+      border: 1px solid var(--border-warm);
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    .insp-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .insp-close {
+      background: var(--panel-sand);
+      border: 1.5px solid var(--ink);
+      border-radius: 7px;
+      width: 24px;
+      height: 24px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .insp-thought {
+      background: #fff;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      line-height: 1.35;
+    }
+
+    .insp-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .insp-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .insp-bar-label {
+      width: 56px;
+    }
+
+    .insp-bar-track {
+      flex: 1;
+      height: 8px;
+      background: #E4DDD0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .insp-bar-val {
+      width: 28px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .insp-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* ==================== BOTTOM RCT BUILD DOCK ==================== */
+    #bottom-dock {
+      background: var(--panel-cream);
+      border-top: 2px solid var(--ink);
+      padding: 8px 14px 10px;
+      z-index: 20;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .dock-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dock-tab {
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--panel-sand);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .dock-tab.active {
+      background: var(--ink);
+      color: var(--gold);
+      border-color: var(--ink);
+    }
+
+    .dock-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+    }
+
+    .build-card {
+      background: #fff;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 11px;
+      padding: 7px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3px;
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .build-card:hover {
+      border-color: var(--ink);
+      background: #FFFDF9;
+    }
+
+    .build-card.selected {
+      border: 2px solid var(--ink);
+      background: #FFF5D6;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .build-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .price-tag {
+      background: var(--panel-sand);
+      border: 1px solid var(--border-warm);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .build-card-desc {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .build-card-pills {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .p-dot {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      color: var(--ink);
+    }
+
+    /* ==================== MODAL (ONDERZOEK & UITLEG) ==================== */
+    #research-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 26, 23, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    #research-modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--panel-cream);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--border-warm);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .pillar-explain {
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .modal-box p, .modal-box li {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .modal-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .modal-box h3 {
+      font-size: 13.5px;
+      font-weight: 900;
+      margin: 14px 0 4px;
+    }
+
+    .pillar-explain ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 6px;
+    }
+
+    .pillar-explain li {
+      font-size: 11px;
+      line-height: 1.45;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .pillar-explain li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      font-weight: 900;
+    }
+
+    .pillar-explain li.in-game::before {
+      content: '🎮';
+      left: -2px;
+      font-size: 9px;
+    }
+
+    .modal-note {
+      background: #fff;
+      border: 1.5px dashed var(--border-warm);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 10px;
+    }
+
+    .modal-src {
+      font-size: 10.5px !important;
+      color: var(--ink-muted) !important;
+      margin-top: 12px;
+    }
+
+    .lbl-short { display: none; }
+
+    .dock-items { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+
+    /* ==================== LAAG VENSTER (popup op laptop) ==================== */
+    @media (max-height: 640px) {
+      .brand-badge, .phase-sub, #map-controls { display: none; }
+      .build-card-desc { display: none; }
+      #top-hud { padding: 5px 10px; gap: 6px; }
+    }
+
+    /* ==================== ZEER KLEIN (spelblok op telefoon) ==================== */
+    @media (max-height: 460px) {
+      #event-banner { display: none; }
+      .icc-bars, .stat-pill[title^="Bezoekers"] { display: none; }
+      .lbl-long { display: none; }
+      .lbl-short { display: inline; }
+      .dock-items { grid-auto-flow: column; grid-auto-columns: 140px; grid-template-columns: none; overflow-x: auto; }
+      .build-card-pills { display: none; }
+      #inspector-card { top: auto; bottom: 6px; right: 6px; width: 190px; padding: 7px; }
+    }
+
+    /* ==================== COMPACT (mobiel spelblok, smalle popup) ==================== */
+    @media (max-width: 720px) {
+      #top-hud { padding: 5px 8px; gap: 5px; }
+      .brand-badge, .phase-sub, #map-controls { display: none; }
+      .phase-box { padding: 3px 7px; gap: 6px; }
+      .phase-title { font-size: 11px; }
+      .btn { font-size: 11px; padding: 4px 7px; }
+      .icc-meter { padding: 3px 7px; gap: 6px; }
+      .icc-total { font-size: 14px; min-width: 40px; padding: 3px 6px; }
+      .pillar-mini { width: 54px; }
+      .pillar-mini-top { font-size: 9px; }
+      .stat-pill { font-size: 11px; padding: 3px 6px; }
+      .lbl-long { display: none; }
+      .lbl-short { display: inline; }
+      #event-banner { top: 6px; font-size: 10.5px; padding: 5px 9px; width: 94%; max-width: none; }
+      #inspector-card { top: auto; bottom: 8px; right: 8px; width: 210px; padding: 8px; }
+      .insp-thought { font-size: 10.5px; }
+      #bottom-dock { padding: 6px 8px 8px; }
+      .dock-tabs-row { margin-bottom: 5px; }
+      .dock-tab { font-size: 11px; padding: 4px 8px; }
+      #placing-status { display: none; }
+      .dock-items {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 150px;
+        grid-template-columns: none;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .build-card { padding: 5px 8px; }
+      .build-card-top { font-size: 11px; }
+      .build-card-desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== TOP REGIEBALK (HUD) ==================== -->
+    <header id="top-hud">
+      <div class="hud-group">
+        <span class="brand-badge">Project GRASS</span>
+        <div class="phase-box">
+          <div>
+            <div class="phase-title" id="hud-phase-title">Fase 1: Reis &amp; Aankomst</div>
+            <div class="phase-sub" id="hud-phase-weights">Weging: Inviting 50% · Care 20% · Comfort 30%</div>
+          </div>
+          <span class="clock-pill" id="hud-clock">13:30</span>
+        </div>
+
+        <div class="hud-group" style="gap: 4px;">
+          <button type="button" class="btn" id="btn-pause" title="Pauze">⏸</button>
+          <button type="button" class="btn active" id="btn-speed-1" title="Normale snelheid">1×</button>
+          <button type="button" class="btn" id="btn-speed-2" title="Dubbele snelheid">2×</button>
+          <button type="button" class="btn btn-orange" id="btn-next-phase"><span class="lbl-long">Volgende fase </span>⏭</button>
+        </div>
+      </div>
+
+      <!-- Centrale Stadionbeleving-meter -->
+      <div class="icc-meter">
+        <div>
+          <div style="font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--ink-muted);">Stadionbeleving</div>
+          <div class="icc-total" id="hud-icc-total">7,4</div>
+        </div>
+        <div class="icc-bars">
+          <div class="pillar-mini">
+            <div class="pillar-mini-top">
+              <span>Inviting</span>
+              <span id="hud-val-inv">7,5</span>
+            </div>
+            <div class="pillar-track">
+              <div class="pillar-fill" id="hud-bar-inv" style="background: var(--inviting);"></div>
+            </div>
+          </div>
+          <div class="pillar-mini">
+            <div class="pillar-mini-top">
+              <span>Care</span>
+              <span id="hud-val-car">7,2</span>
+            </div>
+            <div class="pillar-track">
+              <div class="pillar-fill" id="hud-bar-car" style="background: var(--care);"></div>
+            </div>
+          </div>
+          <div class="pillar-mini">
+            <div class="pillar-mini-top">
+              <span>Comfort</span>
+              <span id="hud-val-com">7,4</span>
+            </div>
+            <div class="pillar-track">
+              <div class="pillar-fill" id="hud-bar-com" style="background: var(--comfort);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget, Bezoekers & Acties -->
+      <div class="hud-group">
+        <div class="stat-pill" title="Beschikbaar regiebudget">
+          <span>💶</span>
+          <span id="hud-budget">€ 1.450</span>
+        </div>
+        <div class="stat-pill" title="Bezoekers in het stadiongebied">
+          <span>👥</span>
+          <span id="hud-peeps">0</span>
+        </div>
+        <button type="button" class="btn btn-orange" id="btn-trigger-event">⚡<span class="lbl-long"> Gebeurtenis</span></button>
+        <button type="button" class="btn btn-dark" id="btn-open-modal">📖<span class="lbl-long"> Onderzoek &amp; Uitleg</span></button>
+      </div>
+    </header>
+
+    <!-- ==================== ISOMETRISCH SPEELVELD ==================== -->
+    <main id="viewport">
+      <canvas id="tycoon-canvas"></canvas>
+
+      <!-- Live Event & Coach Ticker -->
+      <div id="event-banner">
+        <span>🏟️</span>
+        <span id="event-banner-text">Welkom in de regiekamer! Klik op bezoekers voor gedachtenwolkjes of plaats versterkers bij de toegangspoorten.</span>
+      </div>
+
+      <!-- RCT Inspector Card -->
+      <aside id="inspector-card" aria-live="polite">
+        <div class="insp-header">
+          <div>
+            <span class="insp-badge" id="insp-type">Bezoeker</span>
+            <div class="insp-title" id="insp-name">Sanne &amp; Daan (Gezin)</div>
+          </div>
+          <button type="button" class="insp-close" id="btn-close-insp" title="Sluiten">✕</button>
+        </div>
+        <div class="insp-thought" id="insp-thought">"Wat een sfeervolle ontvangst bij het stadion!"</div>
+        <div class="insp-bars" id="insp-bars"></div>
+        <div class="insp-meta" id="insp-meta">Bestemming: Stadiontribune Vak B</div>
+      </aside>
+
+      <!-- Camera & Legenda -->
+      <div id="map-controls">
+        <span>🖱️ Sleep om kaart te verschuiven · Klik op bezoeker of object om te inspecteren</span>
+        <button type="button" class="btn" id="btn-center-cam" style="padding: 2px 7px; font-size: 10.5px;">🎯 Centreer</button>
+      </div>
+    </main>
+
+    <!-- ==================== ONDERSTE RCT-BOUWDOCK ==================== -->
+    <footer id="bottom-dock">
+      <div class="dock-tabs-row">
+        <div class="dock-tabs">
+          <button type="button" class="dock-tab active" data-tab="elements"><span class="lbl-long">1. Bouwstenen (Elementen)</span><span class="lbl-short">Bouwstenen</span></button>
+          <button type="button" class="dock-tab" data-tab="enhancers"><span class="lbl-long">2. Belevingsversterkers (Boosters)</span><span class="lbl-short">Versterkers</span></button>
+          <button type="button" class="dock-tab" data-tab="staff"><span class="lbl-long">3. Personeel &amp; Patrouille-zones</span><span class="lbl-short">Personeel</span></button>
+        </div>
+        <div class="dock-tools">
+          <span id="placing-status" style="font-size: 11px; font-weight: 700; color: var(--ink-muted);">Inspectie-modus actief</span>
+          <button type="button" class="btn" id="btn-tool-demolish" title="Verwijder zelfgeplaatst object (deel van het budget retour)">🗑️<span class="lbl-long"> Verwijder</span></button>
+          <button type="button" class="btn" id="btn-tool-cancel" style="display: none;">✕ Annuleer</button>
+        </div>
+      </div>
+      <div class="dock-items" id="dock-items"></div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: ONDERZOEK & UITLEG ==================== -->
+  <div id="research-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;">Hogeschool Saxion · Project GRASS</div>
+          <h2 style="font-size: 19px; font-weight: 900;">Positieve Veiligheid &amp; Gastvrijheidsbeleving</h2>
+        </div>
+        <button type="button" class="insp-close" id="btn-close-modal">✕</button>
+      </div>
+
+      <p>
+        <strong>Over dit spel.</strong> Dit spel vertaalt gastvrijheidsonderzoek naar stadionveiligheid. Volgens dr. Ruth Pijls (Saxion) is gastvrijheid geen eigenschap van een gebouw, maar wat de bezoeker ervaart, langs drie pijlers van de <em>Experience of Hospitality</em>-schaal: <strong>Inviting</strong> (welkom en toegankelijk), <strong>Care</strong> (gezien en gesteund) en <strong>Comfort</strong> (op je gemak). Veiligheidsmaatregelen zoals fouillering en huisregels zijn nodig, maar kunnen als <em>belevingskiller</em> werken. Met <em>belevingsversterkers</em> en proactief personeel verzacht je die frictie in alle vijf fasen van de guest journey.
+      </p>
+
+      <h3>De 20 stadionelementen per pijler <span style="font-weight: 600; color: var(--ink-muted);">(🎮 = speel je in dit spel)</span></h3>
+      <div class="modal-grid">
+        <div class="pillar-explain" style="background: rgba(155, 142, 199, 0.25);">
+          <strong style="font-size: 13px;">Inviting (Uitnodigend) · 8</strong>
+          <ul>
+            <li class="in-game">Sfeervolle entree</li>
+            <li class="in-game">Gezellige muziek</li>
+            <li>Aankleding in de clubkleuren</li>
+            <li class="in-game">Duidelijke wegwijzering</li>
+            <li class="in-game">Vriendelijke &amp; zichtbare stewards</li>
+            <li>Aangename geur (van eten)</li>
+            <li class="in-game">Visuals van de club (clubgevoel)</li>
+            <li class="in-game">Ontvangst door gastvrouw/gastheer</li>
+          </ul>
+        </div>
+        <div class="pillar-explain" style="background: rgba(242, 158, 107, 0.25);">
+          <strong style="font-size: 13px;">Care (Zorgzaamheid) · 4</strong>
+          <ul>
+            <li class="in-game">Aandacht voor hulpbehoevende bezoekers</li>
+            <li class="in-game">Stewards die proactief hulp bieden</li>
+            <li>Duidelijke communicatie over onveilige situaties</li>
+            <li>Personeel is makkelijk benaderbaar</li>
+          </ul>
+        </div>
+        <div class="pillar-explain" style="background: rgba(107, 168, 229, 0.25);">
+          <strong style="font-size: 13px;">Comfort (Gemak) · 8</strong>
+          <ul>
+            <li>Goede bereikbaarheid</li>
+            <li class="in-game">Duidelijke route-aanwijzingen</li>
+            <li class="in-game">Snel scannen van tickets</li>
+            <li class="in-game">Voldoende en schone toiletten</li>
+            <li>Comfortabele zitplekken</li>
+            <li>Goed zicht op de wedstrijd</li>
+            <li class="in-game">Voldoende cateringplekken</li>
+            <li class="in-game">Geen lange wachtrijen</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Hoe pas je Positieve Veiligheid toe in dit spel?</h3>
+      <ul>
+        <li><strong>Noodzakelijke killers verzachten:</strong> de <em>Toegangspoorten &amp; Fouillering</em> kun je niet weghalen. Plaats een <em>Extra Ticketscanner</em> op de controlelijn om de rij te splitsen, en zet <em>Entertainment &amp; Muziek</em> of <em>Positieve Communicatie</em> bij de wachtrij om wachten om te zetten in voorpret.</li>
+        <li><strong>Regels eerst ombuigen:</strong> het strenge verbodsbord bij de inloop kost Inviting. Zet er <em>Positieve Communicatie</em> naast (zeg wat wél kan) of haal het weg.</li>
+        <li><strong>Emotionele besmetting voorkomen:</strong> wie lang wacht, verdwaalt of langs zwerfafval loopt, krijgt een rood gedachtenwolkje en steekt omstanders aan. Zet <em>Schoonmakers</em>, <em>Stewards</em> en <em>Wegwijzers</em> in op de knelpunten.</li>
+        <li><strong>Weging per fase:</strong> elke fase legt de nadruk op een andere pijler: Inviting bij aankomst, Comfort in de omloop en de rust, Care bij de uitstroom.</li>
+      </ul>
+
+      <div class="modal-note">
+        <p><strong>Let op:</strong> de weging per fase en de effecten van objecten zijn spelaannames ter illustratie, geen meetresultaten. Het belevingsonderzoek per pijler en per fase is beschreven in een plan van aanpak (Maassen, 2026).</p>
+      </div>
+
+      <p class="modal-src">
+        <strong>Bronnen:</strong> Pijls, R., Groen, B. H., Galetzka, M., &amp; Pruyn, A. T. H. (2017). Measuring the experience of hospitality: Scale development and validation. <em>International Journal of Hospitality Management, 67</em>, 125–133 · Pijls, R., Galetzka, M., Groen, B. H., &amp; Pruyn, A. T. H. (2019). Comfortable seating. <em>Applied Ergonomics, 81</em>, 102902 · Pijls, R., Galetzka, M., Groen, B. H., &amp; Pruyn, A. T. H. (2023). Come in please: a virtual reality study on entrance design factors influencing the experience of hospitality. <em>Journal of Environmental Psychology, 90</em>, 102106 · Maassen, T. (2026). <em>Uitwerking guest journey</em> en plan van aanpak. Saxion, project GRASS · De la Mar (2019). <em>Het geheim van gastvrijheid</em>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATIE, FASEN & BOUWCALOGUS (RUTH PIJLS & PROJECT GRASS)
+    // =========================================================================
+    const PHASES = [
+      {
+        id: 1,
+        name: 'Fase 1: Reis & Aankomst',
+        timeStart: 13 * 60 + 30,
+        weights: { inviting: 50, care: 20, comfort: 30 },
+        spawnInterval: 1.55,
+        targetMode: 'toStand',
+        litterRate: 0.15,
+        tip: 'Fase 1 (Aankomst): Inviting weegt 50%! Plaats een Sfeervolle Entreeboog, Wegwijzers en een Gastvrouw bij de inloop.'
+      },
+      {
+        id: 2,
+        name: 'Fase 2: Entree & Controle',
+        timeStart: 14 * 60 + 0,
+        weights: { inviting: 45, care: 35, comfort: 20 },
+        spawnInterval: 1.05,
+        targetMode: 'toStand',
+        litterRate: 0.25,
+        tip: 'Fase 2 (Entree & Controle): Piekdrukte bij de fouillering! Voeg een Extra Ticketscanner toe en plaats Muziek of Positieve Communicatie naast de rij.'
+      },
+      {
+        id: 3,
+        name: 'Fase 3: Omloop & Voorbereiding',
+        timeStart: 14 * 60 + 25,
+        weights: { inviting: 25, care: 20, comfort: 55 },
+        spawnInterval: 1.35,
+        targetMode: 'concourse',
+        litterRate: 0.45,
+        tip: 'Fase 3 (Omloop): Comfort weegt 55%! Bezoekers zoeken catering, toiletten en hun vak. Zet Schoonmakers en Catering in.'
+      },
+      {
+        id: 4,
+        name: 'Fase 4: Wedstrijd & Rust',
+        timeStart: 15 * 60 + 15,
+        weights: { inviting: 15, care: 30, comfort: 55 },
+        spawnInterval: 1.25,
+        targetMode: 'halftime',
+        litterRate: 0.75,
+        tip: 'Fase 4 (Rust): Piekdrukte bij toiletten & catering en meer zwerfafval! Zorg voor schone toiletten en actieve schoonmakers.'
+      },
+      {
+        id: 5,
+        name: 'Fase 5: Uitstroom & Thuisreis',
+        timeStart: 16 * 60 + 15,
+        weights: { inviting: 15, care: 50, comfort: 35 },
+        spawnInterval: 1.2,
+        targetMode: 'exit',
+        litterRate: 0.35,
+        tip: 'Fase 5 (Uitstroom): Care weegt 50%! Begeleid de uitstroom met Proactieve Stewards en heldere route-aanwijzingen.'
+      }
+    ];
+
+    const CATALOG = {
+      elements: [
+        {
+          id: 'scanner',
+          category: 'elements',
+          name: 'Extra Ticketscanner',
+          cost: 250,
+          icon: '🛂',
+          color: '#6BA8E5',
+          placementRule: 'gateRow',
+          desc: 'Opent een extra doorgang op de controlelijn (rij y=6) en verhoogt de doorstroom direct.',
+          pills: [{ label: '+Comfort', bg: '#6BA8E5' }, { label: '+Inviting', bg: '#9B8EC7' }]
+        },
+        {
+          id: 'signpost',
+          category: 'elements',
+          name: 'Duidelijke Wegwijzer',
+          cost: 100,
+          icon: '🪧',
+          color: '#9B8EC7',
+          placementRule: 'walkOrGrass',
+          radius: 3.4,
+          desc: 'Voorkomt dat bezoekers verdwalen of twijfelen op kruispunten.',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }, { label: '+Comfort', bg: '#6BA8E5' }]
+        },
+        {
+          id: 'arch',
+          category: 'elements',
+          name: 'Sfeervolle Entreeboog',
+          cost: 200,
+          icon: '🏟️',
+          color: '#9B8EC7',
+          placementRule: 'path',
+          radius: 2.6,
+          desc: 'Uitnodigende clubboog over het pad: geeft een directe Inviting-bonus aan passanten.',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }]
+        },
+        {
+          id: 'toilet',
+          category: 'elements',
+          name: 'Schone Toiletten',
+          cost: 300,
+          icon: '🚻',
+          color: '#6BA8E5',
+          placementRule: 'grassNearPath',
+          radius: 3.5,
+          desc: 'Voorziet in sanitaire behoefte en voorkomt frustratie in de rust.',
+          pills: [{ label: '+Comfort', bg: '#6BA8E5' }]
+        },
+        {
+          id: 'catering',
+          category: 'elements',
+          name: 'Cateringkraam',
+          cost: 250,
+          icon: '🍔',
+          color: '#6BA8E5',
+          placementRule: 'grassNearPath',
+          radius: 3.5,
+          desc: 'Gezellige uitgifte van hapjes & warme drankjes; verhoogt Comfort en sfeer.',
+          pills: [{ label: '+Comfort', bg: '#6BA8E5' }, { label: '+Care', bg: '#F29E6B' }]
+        }
+      ],
+      enhancers: [
+        {
+          id: 'music',
+          category: 'enhancers',
+          name: 'Entertainment & Muziek',
+          cost: 150,
+          icon: '🎵',
+          color: '#9B8EC7',
+          placementRule: 'grassNearPath',
+          radius: 3.8,
+          desc: 'Verandert wachten bij de toegangspoort in voorpret en verzacht rijen.',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }, { label: '+Comfort', bg: '#6BA8E5' }]
+        },
+        {
+          id: 'poscomm',
+          category: 'enhancers',
+          name: 'Positieve Communicatie',
+          cost: 100,
+          icon: '💬',
+          color: '#F29E6B',
+          placementRule: 'walkOrGrass',
+          radius: 3.6,
+          desc: 'Vervangt strenge verboden door wat wél kan ("Kleine tas? Loop direct door!").',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }, { label: '+Care', bg: '#F29E6B' }]
+        },
+        {
+          id: 'storytelling',
+          category: 'enhancers',
+          name: 'Storytelling Scherm',
+          cost: 150,
+          icon: '📺',
+          color: '#9B8EC7',
+          placementRule: 'grassNearPath',
+          radius: 3.6,
+          desc: 'Toont clubhistorie en visuals langs het looppad; wekt trots en ontspanning.',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }, { label: '+Comfort', bg: '#6BA8E5' }]
+        },
+        {
+          id: 'mascot',
+          category: 'enhancers',
+          name: 'Mascotte & Humor',
+          cost: 175,
+          icon: '🦁',
+          color: '#FFCA08',
+          placementRule: 'path',
+          radius: 3.5,
+          desc: 'Brengt groepen aan het lachen en heft negatieve groepsstemming direct op.',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }, { label: '+Care', bg: '#F29E6B' }]
+        }
+      ],
+      staff: [
+        {
+          id: 'host',
+          category: 'staff',
+          name: 'Gastvrouw / Gastheer',
+          cost: 120,
+          icon: '🙋',
+          color: '#9B8EC7',
+          placementRule: 'path',
+          radius: 3.4,
+          desc: 'Begroet gasten met oogcontact en een glimlach; verhoogt Inviting in zijn patrouillezone.',
+          pills: [{ label: '+Inviting', bg: '#9B8EC7' }]
+        },
+        {
+          id: 'steward',
+          category: 'staff',
+          name: 'Proactieve Steward',
+          cost: 140,
+          icon: '🦺',
+          color: '#F29E6B',
+          placementRule: 'path',
+          radius: 3.6,
+          desc: 'Helpt zoekende en hulpbehoevende bezoekers direct; verhoogt Care en rust.',
+          pills: [{ label: '+Care', bg: '#F29E6B' }]
+        },
+        {
+          id: 'cleaner',
+          category: 'staff',
+          name: 'Schoonmaker',
+          cost: 110,
+          icon: '🧹',
+          color: '#6BA8E5',
+          placementRule: 'path',
+          radius: 4.5,
+          desc: 'Loopt actief naar zwerfafval op de tegels en ruimt het op zodat Comfort hoog blijft.',
+          pills: [{ label: '+Comfort', bg: '#6BA8E5' }]
+        }
+      ]
+    };
+
+    const VISITOR_GROUPS = [
+      {
+        type: 'Gezin',
+        badge: '👨‍👩‍👧 Gezin',
+        bodyColor: '#4A7FB5',
+        hatColor: '#FFCA08',
+        speed: 0.85,
+        names: ['Familie De Vries', 'Sanne & Daan', 'Gezin Bakker', 'Lisa & Luuk', 'Familie Janssen']
+      },
+      {
+        type: 'Supporters',
+        badge: '🧣 Fanatieke Supporters',
+        bodyColor: '#E86F2C',
+        hatColor: '#1E1A17',
+        speed: 1.05,
+        names: ['Vriendengroep Vak P', 'Bram & Koen', 'Supporters Noord', 'Timo & Sem', 'Ruben & Joris']
+      },
+      {
+        type: 'Hulpbehoevend',
+        badge: '♿ Hulpbehoevend',
+        bodyColor: '#8675B8',
+        hatColor: '#FFFFFF',
+        speed: 0.72,
+        names: ['Meneer Hendriks', 'Mevrouw Van Dijk', 'Opa Willem', 'Sophie (rolstoel)', 'Meneer Peters']
+      },
+      {
+        type: 'Laatkomers',
+        badge: '⏱️ Laatkomers',
+        bodyColor: '#C94842',
+        hatColor: '#F8931D',
+        speed: 1.32,
+        names: ['Kevin (haast)', 'Niels & Bas', 'Sara (laatkomer)', 'Jeroen & Mark', 'Daan (sprint)']
+      }
+    ];
+
+    const EVENTS = [
+      {
+        title: '🚆 Extra supporterstrein aangekomen!',
+        desc: 'Een grote groep supporters stroomt tegelijk het voorplein op. Let op de wachtrijen bij de poorten!',
+        action: (state) => {
+          for (let i = 0; i < 10; i++) {
+            spawnVisitor(state, i % 2 === 0 ? 'Supporters' : 'Laatkomers');
+          }
+        }
+      },
+      {
+        title: '🌧️ Plotselinge regenbui boven het stadion!',
+        desc: 'Bezoekers zoeken snel beschutting en comfort. Overdekte voorzieningen en stewards maken nu het verschil.',
+        action: (state) => {
+          state.rainTimer = 18;
+          state.visitors.forEach(v => {
+            v.comfort = clamp(v.comfort - 0.8, 1, 10);
+            v.thought = 'Brr, wat een regenbui! Snel naar binnen.';
+            v.thoughtMood = 'warn';
+            v.thoughtTimer = 6;
+          });
+        }
+      },
+      {
+        title: '🛡️ Verscherpte veiligheidscontrole bij de poort',
+        desc: 'De fouillering duurt tijdelijk iets langer. Zet Muziek, Positieve Communicatie of een Extra Scanner in!',
+        action: (state) => {
+          state.strictSecurityTimer = 22;
+          state.visitors.forEach(v => {
+            if (v.y <= 7) {
+              v.thought = 'Strenge controle vandaag... hopelijk duurt het niet lang.';
+              v.thoughtMood = 'warn';
+              v.thoughtTimer = 6;
+            }
+          });
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. ISOMETRISCHE KAART & SPELSTATUS (14x14 TEGELS)
+    // =========================================================================
+    const GRID_SIZE = 14;
+    const TILE_W = 68;
+    const TILE_H = 34;
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function formatNL(num) {
+      return num.toFixed(1).replace('.', ',');
+    }
+
+    // Bouw het vaste stadionplein (0 = gras, 1 = stenen pad, 2 = controlelijn/poort, 3 = tribune-ingang)
+    function createInitialMap() {
+      const grid = [];
+      for (let y = 0; y < GRID_SIZE; y++) {
+        const row = [];
+        for (let x = 0; x < GRID_SIZE; x++) {
+          let type = 0; // gras
+          // Hoofdas entree (y = 0..5, x = 5..8)
+          if (y <= 5 && x >= 5 && x <= 8) type = 1;
+          // Controlelijn (y = 6, x = 3..10: dranghekken & poorten)
+          if (y === 6 && x >= 3 && x <= 10) type = 2;
+          // Omloopplein achter de controle (y = 7..11, x = 3..10)
+          if (y >= 7 && y <= 11 && x >= 3 && x <= 10) type = 1;
+          // Zijpaden naar voorzieningen
+          if ((y === 9 || y === 10) && (x === 2 || x === 11)) type = 1;
+          // Tribune-ingangen bovenaan (y = 12..13, x = 4..9)
+          if (y >= 12 && x >= 4 && x <= 9) type = 3;
+          row.push(type);
+        }
+        grid.push(row);
+      }
+      return grid;
+    }
+
+    const state = {
+      grid: createInitialMap(),
+      phaseIdx: 0,
+      simMinutes: PHASES[0].timeStart,
+      speed: 1, // 0 = pauze, 1 = 1x, 2 = 2x
+      budget: 1450,
+      visitors: [],
+      buildings: [],
+      staff: [],
+      litter: [],
+      floatingTexts: [],
+      activeTab: 'elements',
+      selectedCatalogItem: null,
+      demolishMode: false,
+      hoverTile: null,
+      inspectedEntity: null, // { kind: 'visitor' | 'building' | 'staff', ref }
+      spawnTimer: 0,
+      litterTimer: 0,
+      rainTimer: 0,
+      strictSecurityTimer: 0,
+      camX: 0,
+      camY: 0,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      dragMoved: false,
+      scores: { inviting: 7.4, care: 7.2, comfort: 7.4, weighted: 7.4 },
+      zoom: 1
+    };
+
+    // Logische afmetingen van het speelveld (CSS-px gedeeld door zoom)
+    function viewSize() {
+      const dpr = window.devicePixelRatio || 1;
+      return {
+        W: canvas.width / dpr / state.zoom,
+        H: canvas.height / dpr / state.zoom
+      };
+    }
+
+    // Plaats standaard de 2 noodzakelijke basispoorten op rij y=6 (x=5 en x=8) + dranghekken op overige y=6
+    function initStartingObjects() {
+      state.buildings = [
+        {
+          uid: 'gate-base-1',
+          id: 'base_gate',
+          category: 'elements',
+          name: 'Toegangspoort & Fouillering A',
+          icon: '🛡️',
+          color: '#E86F2C',
+          x: 5,
+          y: 6,
+          radius: 1.5,
+          locked: true,
+          queueCount: 0,
+          cooldown: 0,
+          desc: 'Noodzakelijke veiligheidscontrole. Verwerk snelheid hangt af van omliggende scanners en versterkers.'
+        },
+        {
+          uid: 'gate-base-2',
+          id: 'base_gate',
+          category: 'elements',
+          name: 'Toegangspoort & Fouillering B',
+          icon: '🛡️',
+          color: '#E86F2C',
+          x: 8,
+          y: 6,
+          radius: 1.5,
+          locked: true,
+          queueCount: 0,
+          cooldown: 0,
+          desc: 'Noodzakelijke veiligheidscontrole. Plaats een Extra Ticketscanner op de dranghekken om rijen te splitsen.'
+        },
+        {
+          uid: 'base-rules-sign',
+          id: 'rules_board',
+          category: 'killers',
+          name: 'Streng Verbodsbord (Huisregels)',
+          icon: '⛔',
+          color: '#C94038',
+          x: 4,
+          y: 5,
+          radius: 2.2,
+          locked: false,
+          desc: 'Killer: Opsomming van verboden wekt weerstand bij aankomst. Vervang of compenseer met Positieve Communicatie!'
+        }
+      ];
+
+      // Start met 1 steward bij de tribune en wat zwerfafval op het plein
+      state.staff = [
+        {
+          uid: 'staff-init-1',
+          id: 'steward',
+          name: 'Proactieve Steward',
+          icon: '🦺',
+          color: '#F29E6B',
+          homeX: 6,
+          homeY: 9,
+          x: 6.5,
+          y: 9.5,
+          radius: 3.6,
+          desc: 'Begeleidt bezoekers op het omloopplein en verhoogt Care.'
+        }
+      ];
+
+      state.litter = [
+        { x: 4.4, y: 8.3 },
+        { x: 8.7, y: 10.2 }
+      ];
+
+      // Spawn meteen 16 bezoekers verspreid over de route zodat de game direct bruist van leven!
+      const initialPositions = [
+        { x: 6.2, y: 1.2 }, { x: 7.4, y: 2.1 }, { x: 5.5, y: 3.0 }, { x: 6.8, y: 3.8 },
+        { x: 5.3, y: 4.8 }, { x: 8.2, y: 4.9 }, { x: 5.4, y: 5.5 }, { x: 8.3, y: 5.4 },
+        { x: 6.0, y: 7.5 }, { x: 7.6, y: 8.1 }, { x: 4.8, y: 8.9 }, { x: 8.5, y: 9.2 },
+        { x: 6.4, y: 10.4 }, { x: 7.5, y: 11.1 }, { x: 5.6, y: 11.5 }, { x: 8.1, y: 11.7 }
+      ];
+      initialPositions.forEach((pos, idx) => {
+        const grp = VISITOR_GROUPS[idx % VISITOR_GROUPS.length];
+        const v = createVisitorObject(grp, pos.x, pos.y);
+        if (pos.y > 6) v.passedGate = true;
+        state.visitors.push(v);
+      });
+    }
+
+    // =========================================================================
+    // 3. ISOMETRISCHE COÖRDINATEN CONVERSIE (100% NAUWKEURIG)
+    // =========================================================================
+    function gridToScreen(gx, gy, canvasW, canvasH) {
+      // gx: 0 (voorplein onderaan) -> 13 (tribune bovenaan)
+      // We draaien de isometrie zo dat (0,0) linksonder/middenonder ligt en (13,13) bovenaan ligt
+      const isoX = (gx - gy) * (TILE_W / 2);
+      const isoY = -(gx + gy) * (TILE_H / 2);
+      const originX = canvasW * 0.5 + state.camX;
+      const originY = canvasH * 0.5 + 7 * TILE_H + 20 + state.camY;
+      return {
+        x: originX + isoX,
+        y: originY + isoY
+      };
+    }
+
+    function screenToGrid(sx, sy, canvasW, canvasH) {
+      const originX = canvasW * 0.5 + state.camX;
+      const originY = canvasH * 0.5 + 7 * TILE_H + 20 + state.camY;
+      const dx = sx - originX;
+      const dy = sy - originY;
+      const gx = (dx / (TILE_W / 2) - dy / (TILE_H / 2)) / 2;
+      const gy = (-dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2;
+      return {
+        gx,
+        gy,
+        tx: Math.floor(gx),
+        ty: Math.floor(gy)
+      };
+    }
+
+    // =========================================================================
+    // 4. BEZOEKERS LOGICA, GEDACHTENWOLKJES & EMOTIONELE BESMETTING
+    // =========================================================================
+    let visitorCounter = 1;
+
+    function createVisitorObject(group, startX, startY) {
+      const name = group.names[visitorCounter % group.names.length] + ' #' + visitorCounter;
+      visitorCounter++;
+      return {
+        uid: 'v-' + visitorCounter,
+        name,
+        groupType: group.type,
+        badge: group.badge,
+        bodyColor: group.bodyColor,
+        hatColor: group.hatColor,
+        baseSpeed: group.speed,
+        x: startX,
+        y: startY,
+        targetX: 6.5,
+        targetY: 6.0,
+        passedGate: false,
+        visitedFacility: false,
+        lostTimer: 0,
+        waitTimer: 0,
+        inviting: 7.0 + (Math.random() - 0.5) * 0.8,
+        care: 7.0 + (Math.random() - 0.5) * 0.8,
+        comfort: 7.0 + (Math.random() - 0.5) * 0.8,
+        thought: 'Op weg naar het stadion!',
+        thoughtMood: 'neutral', // 'good' | 'neutral' | 'warn'
+        thoughtTimer: 2 + Math.random() * 3,
+        destinationLabel: 'Toegangspoort',
+        bobPhase: Math.random() * Math.PI * 2
+      };
+    }
+
+    function spawnVisitor(st, forcedType = null) {
+      if (st.visitors.length >= 65) return;
+      const group = forcedType
+        ? VISITOR_GROUPS.find(g => g.type === forcedType)
+        : VISITOR_GROUPS[Math.floor(Math.random() * VISITOR_GROUPS.length)];
+      const startX = 5.3 + Math.random() * 3.4;
+      const startY = 0.2 + Math.random() * 0.6;
+      const v = createVisitorObject(group, startX, startY);
+      st.visitors.push(v);
+    }
+
+    function setThought(v, text, mood, duration = 4.2) {
+      if (v.thought === text && v.thoughtTimer > 1.2) return;
+      v.thought = text;
+      v.thoughtMood = mood;
+      v.thoughtTimer = duration;
+    }
+
+    function pickNextTarget(v, phase) {
+      if (!v.passedGate) {
+        // Zoek dichtstbijzijnde open poort of extra scanner op rij y=6
+        const gates = state.buildings.filter(b => b.id === 'base_gate' || b.id === 'scanner');
+        let bestGate = gates[0];
+        let bestScore = Infinity;
+        gates.forEach(g => {
+          const dist = Math.hypot(g.x + 0.5 - v.x, g.y + 0.5 - v.y);
+          const loadPenalty = (g.queueCount || 0) * 1.4;
+          if (dist + loadPenalty < bestScore) {
+            bestScore = dist + loadPenalty;
+            bestGate = g;
+          }
+        });
+        if (bestGate) {
+          v.targetX = bestGate.x + 0.5;
+          v.targetY = bestGate.y + 0.5;
+          v.destinationLabel = bestGate.name;
+        }
+        return;
+      }
+
+      if (phase.targetMode === 'exit') {
+        v.targetX = 5.5 + Math.random() * 3.0;
+        v.targetY = 0.3;
+        v.destinationLabel = 'Uitgang & OV-plein';
+        return;
+      }
+
+      // Achter de poort: eventueel eerst naar toilet/catering, daarna tribune
+      const facilities = state.buildings.filter(b => b.id === 'toilet' || b.id === 'catering');
+      if (!v.visitedFacility && facilities.length > 0 && (phase.targetMode === 'halftime' || Math.random() < 0.45)) {
+        const fac = facilities[Math.floor(Math.random() * facilities.length)];
+        v.targetX = clamp(fac.x + (fac.x < 5 ? 1.4 : -0.4), 3.3, 10.6);
+        v.targetY = fac.y + 0.5;
+        v.destinationLabel = fac.name;
+        return;
+      }
+
+      v.targetX = 4.5 + Math.random() * 5.0;
+      v.targetY = 12.6;
+      v.destinationLabel = 'Stadiontribune';
+    }
+
+    function updateSimulation(dt) {
+      if (state.speed === 0) return;
+      const stepDt = dt * state.speed;
+      const phase = PHASES[state.phaseIdx];
+
+      // Klok bijwerken (1 echte seconde = 1 wedstrijdminuut)
+      state.simMinutes += stepDt * 0.9;
+      if (state.simMinutes >= phase.timeStart + 45 && state.phaseIdx < PHASES.length - 1) {
+        advancePhase();
+      }
+
+      if (state.rainTimer > 0) state.rainTimer = Math.max(0, state.rainTimer - stepDt);
+      if (state.strictSecurityTimer > 0) state.strictSecurityTimer = Math.max(0, state.strictSecurityTimer - stepDt);
+
+      // Bezoekers spawnen
+      state.spawnTimer -= stepDt;
+      if (state.spawnTimer <= 0) {
+        state.spawnTimer = phase.spawnInterval;
+        spawnVisitor(state);
+      }
+
+      // Zwerfafval genereren
+      state.litterTimer -= stepDt;
+      if (state.litterTimer <= 0) {
+        state.litterTimer = 5.5 / phase.litterRate;
+        if (state.litter.length < 14) {
+          state.litter.push({
+            x: 3.5 + Math.random() * 7.0,
+            y: 7.3 + Math.random() * 4.2
+          });
+        }
+      }
+
+      // Poort-cooldowns en wachtrij-tellers resetten
+      state.buildings.forEach(b => {
+        if (b.cooldown > 0) b.cooldown = Math.max(0, b.cooldown - stepDt);
+        b.queueCount = 0;
+      });
+
+      // Personeel patrouilleert in zijn zone
+      state.staff.forEach(stf => {
+        if (stf.id === 'cleaner' && state.litter.length > 0) {
+          // Zoek dichtstbijzijnd vuil
+          let nearest = null;
+          let minD = Infinity;
+          state.litter.forEach((lit, idx) => {
+            const d = Math.hypot(lit.x - stf.x, lit.y - stf.y);
+            if (d < minD) {
+              minD = d;
+              nearest = { lit, idx };
+            }
+          });
+          if (nearest) {
+            const dx = nearest.lit.x - stf.x;
+            const dy = nearest.lit.y - stf.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 0.35) {
+              state.litter.splice(nearest.idx, 1);
+              spawnFloatingText(stf.x, stf.y, '✨ Opgeruimd! +Comfort', '#2E7D5B');
+            } else {
+              stf.x += (dx / dist) * 1.45 * stepDt;
+              stf.y += (dy / dist) * 1.45 * stepDt;
+            }
+          }
+        } else {
+          // Rustige patrouille-cirkel rond homeX, homeY
+          const t = performance.now() * 0.001 + stf.homeX;
+          stf.x = stf.homeX + 0.5 + Math.cos(t * 0.9) * 0.55;
+          stf.y = stf.homeY + 0.5 + Math.sin(t * 0.9) * 0.55;
+        }
+      });
+
+      // Bezoekers updaten
+      for (let i = state.visitors.length - 1; i >= 0; i--) {
+        const v = state.visitors[i];
+        v.bobPhase += stepDt * 7 * v.baseSpeed;
+        if (v.thoughtTimer > 0) v.thoughtTimer -= stepDt;
+
+        pickNextTarget(v, phase);
+
+        const dx = v.targetX - v.x;
+        const dy = v.targetY - v.y;
+        const dist = Math.hypot(dx, dy);
+
+        // Check of bezoeker vlak voor de controlelijn (y=6) staat te wachten
+        let blockedAtGate = false;
+        if (!v.passedGate && v.y >= 5.2 && v.y <= 6.2) {
+          const nearbyGate = state.buildings.find(
+            b => (b.id === 'base_gate' || b.id === 'scanner') && Math.hypot(b.x + 0.5 - v.x, b.y + 0.5 - v.y) < 1.35
+          );
+          if (nearbyGate) {
+            nearbyGate.queueCount++;
+            if (nearbyGate.cooldown > 0) {
+              blockedAtGate = true;
+              v.waitTimer += stepDt;
+            } else {
+              // Bezoeker mag door de poort!
+              v.passedGate = true;
+              const baseDelay = nearbyGate.id === 'scanner' ? 0.55 : (state.strictSecurityTimer > 0 ? 1.55 : 1.05);
+              nearbyGate.cooldown = baseDelay;
+              state.budget += 12; // kleine tevredenheidsopbrengst
+              if (v.waitTimer < 1.8) {
+                v.comfort = clamp(v.comfort + 0.35, 1, 10);
+                setThought(v, 'Lekker vlot door de ticketcontrole!', 'good');
+              }
+              v.waitTimer = 0;
+            }
+          }
+        }
+
+        // Beweging
+        if (!blockedAtGate && dist > 0.15) {
+          let speedMult = 1.0;
+          if (state.rainTimer > 0) speedMult *= 0.85;
+          v.x += (dx / dist) * v.baseSpeed * speedMult * stepDt * 1.15;
+          v.y += (dy / dist) * v.baseSpeed * speedMult * stepDt * 1.15;
+        }
+
+        // Bereikt tussenbestemming (toilet / catering) of eindbestemming (tribune / uitgang)
+        if (dist <= 0.35) {
+          if (v.passedGate && v.destinationLabel !== 'Stadiontribune' && v.destinationLabel !== 'Uitgang & OV-plein') {
+            v.visitedFacility = true;
+            v.comfort = clamp(v.comfort + 0.6, 1, 10);
+            setThought(v, `Fijn geregeld bij ${v.destinationLabel}!`, 'good');
+          } else if (v.y >= 12.1 || (phase.targetMode === 'exit' && v.y <= 0.7)) {
+            state.visitors.splice(i, 1);
+            continue;
+          }
+        }
+
+        // EFFECTEN VAN BOUWSTENEN, VERSTERKERS & KILLERS IN DE BUURT
+        let hasSignpost = false;
+        let hasMusicOrStory = false;
+
+        state.buildings.forEach(b => {
+          const d = Math.hypot(b.x + 0.5 - v.x, b.y + 0.5 - v.y);
+          const rad = b.radius || 3.0;
+          if (d <= rad) {
+            if (b.id === 'arch') {
+              v.inviting = clamp(v.inviting + 0.45 * stepDt, 1, 10);
+              if (v.thoughtTimer <= 0) setThought(v, 'Wat een prachtige entreeboog!', 'good');
+            } else if (b.id === 'signpost') {
+              hasSignpost = true;
+              v.inviting = clamp(v.inviting + 0.25 * stepDt, 1, 10);
+              v.comfort = clamp(v.comfort + 0.25 * stepDt, 1, 10);
+            } else if (b.id === 'music') {
+              hasMusicOrStory = true;
+              v.inviting = clamp(v.inviting + 0.4 * stepDt, 1, 10);
+              v.comfort = clamp(v.comfort + 0.35 * stepDt, 1, 10);
+              if (blockedAtGate && v.thoughtTimer <= 0) {
+                setThought(v, 'Leuke muziek in de rij, helemaal prima!', 'good');
+              }
+            } else if (b.id === 'poscomm') {
+              hasSignpost = true;
+              v.inviting = clamp(v.inviting + 0.4 * stepDt, 1, 10);
+              v.care = clamp(v.care + 0.4 * stepDt, 1, 10);
+              if (v.thoughtTimer <= 0) {
+                setThought(v, '"Kleine tas? Loop direct door!" Wat helder!', 'good');
+              }
+            } else if (b.id === 'storytelling') {
+              hasMusicOrStory = true;
+              v.inviting = clamp(v.inviting + 0.35 * stepDt, 1, 10);
+              v.comfort = clamp(v.comfort + 0.3 * stepDt, 1, 10);
+            } else if (b.id === 'mascot') {
+              v.inviting = clamp(v.inviting + 0.55 * stepDt, 1, 10);
+              v.care = clamp(v.care + 0.45 * stepDt, 1, 10);
+              if (v.thoughtTimer <= 0) setThought(v, 'Haha, die mascotte maakt mijn dag!', 'good');
+            } else if (b.id === 'rules_board') {
+              // Killer: alleen negatief als er geen Positieve Communicatie in de buurt is
+              const compensated = state.buildings.some(o => o.id === 'poscomm' && Math.hypot(o.x - b.x, o.y - b.y) <= 4);
+              if (!compensated) {
+                v.inviting = clamp(v.inviting - 0.45 * stepDt, 1, 10);
+                if (v.thoughtTimer <= 0) setThought(v, 'Alleen maar verbodsbordjes hier...', 'warn');
+              }
+            }
+          }
+        });
+
+        // Effect van Personeel
+        state.staff.forEach(stf => {
+          const d = Math.hypot(stf.x - v.x, stf.y - v.y);
+          if (d <= stf.radius) {
+            if (stf.id === 'host') {
+              v.inviting = clamp(v.inviting + 0.5 * stepDt, 1, 10);
+              if (v.thoughtTimer <= 0) setThought(v, 'Fijn dat de gastvrouw ons welkom heet!', 'good');
+            } else if (stf.id === 'steward') {
+              v.care = clamp(v.care + 0.55 * stepDt, 1, 10);
+              v.lostTimer = 0;
+              if (v.groupType === 'Hulpbehoevend' && v.thoughtTimer <= 0) {
+                setThought(v, 'De steward helpt ons super goed!', 'good');
+              }
+            }
+          }
+        });
+
+        // Frictie door wachten zonder versterkers
+        if (blockedAtGate && v.waitTimer > 2.2 && !hasMusicOrStory) {
+          v.comfort = clamp(v.comfort - 0.45 * stepDt, 1, 10);
+          v.inviting = clamp(v.inviting - 0.25 * stepDt, 1, 10);
+          setThought(v, 'Deze wachtrij staat wel erg lang stil...', 'warn');
+        }
+
+        // Frictie door ontbrekende bewegwijzering op het omloopplein
+        if (v.passedGate && v.y > 7 && v.y < 11 && !hasSignpost && Math.random() < 0.015 * stepDt) {
+          v.comfort = clamp(v.comfort - 0.4, 1, 10);
+          setThought(v, 'Waar is mijn vak? Ik mis een wegwijzer.', 'warn');
+        }
+
+        // Frictie door zwerfafval
+        state.litter.forEach(lit => {
+          if (Math.hypot(lit.x - v.x, lit.y - v.y) < 1.15) {
+            v.comfort = clamp(v.comfort - 0.4 * stepDt, 1, 10);
+            if (v.thoughtTimer <= 0) setThought(v, 'Bah, wat een rommel op het plein!', 'warn');
+          }
+        });
+
+        // Emotionele besmetting tussen nabije bezoekers
+        if (v.thoughtMood === 'warn' && Math.random() < 0.04 * stepDt) {
+          state.visitors.forEach(other => {
+            if (other !== v && Math.hypot(other.x - v.x, other.y - v.y) < 1.1) {
+              other.comfort = clamp(other.comfort - 0.18, 1, 10);
+            }
+          });
+        }
+      }
+
+      // Floating texts updaten
+      for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+        state.floatingTexts[i].life -= stepDt;
+        state.floatingTexts[i].offsetY += 18 * stepDt;
+        if (state.floatingTexts[i].life <= 0) {
+          state.floatingTexts.splice(i, 1);
+        }
+      }
+
+      recalculateScores();
+    }
+
+    function spawnFloatingText(gx, gy, text, color) {
+      state.floatingTexts.push({ gx, gy, text, color, offsetY: 0, life: 1.8 });
+    }
+
+    function recalculateScores() {
+      const phase = PHASES[state.phaseIdx];
+      if (state.visitors.length === 0) return;
+
+      let sumI = 0, sumCa = 0, sumCo = 0;
+      state.visitors.forEach(v => {
+        sumI += v.inviting;
+        sumCa += v.care;
+        sumCo += v.comfort;
+      });
+
+      const n = state.visitors.length;
+      const avgI = sumI / n;
+      const avgCa = sumCa / n;
+      const avgCo = sumCo / n;
+      const weighted =
+        avgI * (phase.weights.inviting / 100) +
+        avgCa * (phase.weights.care / 100) +
+        avgCo * (phase.weights.comfort / 100);
+
+      state.scores = {
+        inviting: avgI,
+        care: avgCa,
+        comfort: avgCo,
+        weighted
+      };
+    }
+
+    function advancePhase() {
+      state.phaseIdx = (state.phaseIdx + 1) % PHASES.length;
+      const p = PHASES[state.phaseIdx];
+      state.simMinutes = p.timeStart;
+      state.budget += 250; // regiebudget-aanvulling per nieuwe fase
+      setBanner(p.tip);
+      updateHUD();
+    }
+
+    // =========================================================================
+    // 5. PLAATSINGSVALIDATIE & INTERACTIE OP ISOMETRISCHE TEGELS
+    // =========================================================================
+    function canPlaceAt(item, tx, ty) {
+      if (!item || tx < 0 || tx >= GRID_SIZE || ty < 0 || ty >= GRID_SIZE) return false;
+
+      // Controleer of tegel al bezet is door gebouw of personeel
+      const occupiedB = state.buildings.some(b => b.x === tx && b.y === ty);
+      const occupiedS = state.staff.some(s => s.homeX === tx && s.homeY === ty);
+      if (occupiedB || occupiedS) return false;
+
+      const tileType = state.grid[ty][tx]; // 0=gras, 1=pad, 2=controlelijn, 3=tribune
+      if (tileType === 3) return false; // Niet bovenop tribune-ingang bouwen
+
+      if (item.placementRule === 'gateRow') {
+        return tileType === 2; // Alleen op de controlelijn (y=6)
+      }
+      if (item.placementRule === 'path') {
+        return tileType === 1;
+      }
+      if (item.placementRule === 'grassNearPath') {
+        return tileType === 0;
+      }
+      if (item.placementRule === 'walkOrGrass') {
+        return tileType === 0 || tileType === 1;
+      }
+      return false;
+    }
+
+    function placeSelectedItem(tx, ty) {
+      const item = state.selectedCatalogItem;
+      if (!item) return;
+
+      if (!canPlaceAt(item, tx, ty)) {
+        setBanner(`⚠️ "${item.name}" past hier niet. Kijk naar de groene tegel-preview!`);
+        return;
+      }
+
+      if (state.budget < item.cost) {
+        setBanner(`💶 Onvoldoende budget voor ${item.name} (€${item.cost} nodig).`);
+        return;
+      }
+
+      state.budget -= item.cost;
+
+      if (item.category === 'staff') {
+        const newStaff = {
+          uid: 'stf-' + Date.now() + Math.random(),
+          id: item.id,
+          name: item.name,
+          icon: item.icon,
+          color: item.color,
+          homeX: tx,
+          homeY: ty,
+          x: tx + 0.5,
+          y: ty + 0.5,
+          radius: item.radius,
+          desc: item.desc
+        };
+        state.staff.push(newStaff);
+        spawnFloatingText(tx + 0.5, ty + 0.5, `${item.icon} ${item.name} ingezet!`, '#2E7D5B');
+      } else {
+        const newBld = {
+          uid: 'bld-' + Date.now() + Math.random(),
+          id: item.id,
+          category: item.category,
+          name: item.name,
+          icon: item.icon,
+          color: item.color,
+          x: tx,
+          y: ty,
+          radius: item.radius || 3.0,
+          locked: false,
+          queueCount: 0,
+          cooldown: 0,
+          desc: item.desc
+        };
+        state.buildings.push(newBld);
+        spawnFloatingText(tx + 0.5, ty + 0.5, `${item.icon} ${item.name} geplaatst!`, '#2E7D5B');
+      }
+
+      setBanner(`✅ ${item.name} geplaatst! Bezoekers in de omgeving reageren direct.`);
+      updateHUD();
+    }
+
+    function demolishAt(tx, ty) {
+      const bIdx = state.buildings.findIndex(b => b.x === tx && b.y === ty);
+      if (bIdx !== -1) {
+        const b = state.buildings[bIdx];
+        if (b.locked) {
+          setBanner('🛡️ De basis-toegangspoorten zijn nodig voor stadionveiligheid en kunnen niet weg.');
+          return;
+        }
+        state.buildings.splice(bIdx, 1);
+        const refund = b.id === 'rules_board' ? 0 : 75;
+        state.budget += refund;
+        spawnFloatingText(tx + 0.5, ty + 0.5, refund > 0 ? `🗑️ Verwijderd (+€${refund})` : '🗑️ Verbodsbord weggehaald!', '#1E1A17');
+        updateHUD();
+        return;
+      }
+
+      const sIdx = state.staff.findIndex(s => s.homeX === tx && s.homeY === ty);
+      if (sIdx !== -1) {
+        state.staff.splice(sIdx, 1);
+        state.budget += 60;
+        spawnFloatingText(tx + 0.5, ty + 0.5, '🗑️ Personeel teruggetrokken (+€60)', '#1E1A17');
+        updateHUD();
+      }
+    }
+
+    // =========================================================================
+    // 6. 2.5D ISOMETRISCHE RENDERING OP HTML5 CANVAS
+    // =========================================================================
+    const canvas = document.getElementById('tycoon-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const vp = document.getElementById('viewport');
+      const rect = vp.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      // Zoom zodat het hele plein (ca. 1000 x 600 px) in elk formaat past
+      state.zoom = clamp(Math.min(rect.width / 1000, rect.height / 600), 0.32, 1.25);
+    }
+
+    function drawIsoTile(tx, ty, fillTop, strokeColor) {
+      const { W, H } = viewSize();
+
+      const p0 = gridToScreen(tx, ty, W, H);
+      const p1 = gridToScreen(tx + 1, ty, W, H);
+      const p2 = gridToScreen(tx + 1, ty + 1, W, H);
+      const p3 = gridToScreen(tx, ty + 1, W, H);
+
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.closePath();
+      ctx.fillStyle = fillTop;
+      ctx.fill();
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    function drawBuildingIso(b, W, H) {
+      const center = gridToScreen(b.x + 0.5, b.y + 0.5, W, H);
+
+      // Effectradius cirkel bij inspectie
+      if (state.inspectedEntity && state.inspectedEntity.ref === b) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(center.x, center.y, (b.radius || 3) * 28, (b.radius || 3) * 14, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 202, 8, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = '#FFCA08';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (b.id === 'base_gate' || b.id === 'scanner') {
+        // Toegangspoort / Ticketscanner zuilen + boogje
+        const isExtra = b.id === 'scanner';
+        ctx.fillStyle = isExtra ? '#6BA8E5' : '#1E1A17';
+        ctx.fillRect(center.x - 16, center.y - 26, 7, 26);
+        ctx.fillRect(center.x + 9, center.y - 26, 7, 26);
+        ctx.fillStyle = isExtra ? '#FFCA08' : '#F8931D';
+        ctx.fillRect(center.x - 18, center.y - 31, 36, 7);
+        ctx.strokeStyle = '#1E1A17';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(center.x - 18, center.y - 31, 36, 7);
+
+        // Wachtrij-teller badge als er mensen wachten
+        if (b.queueCount > 1) {
+          ctx.fillStyle = b.queueCount > 3 ? '#C94038' : '#F8931D';
+          ctx.beginPath();
+          ctx.arc(center.x, center.y - 40, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(b.queueCount, center.x, center.y - 36.5);
+        }
+        return;
+      }
+
+      if (b.id === 'arch') {
+        // Grote sfeervolle entreeboog over het pad
+        ctx.strokeStyle = '#9B8EC7';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(center.x, center.y - 12, 22, Math.PI, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#1E1A17';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(center.x - 24, center.y - 14, 5, 16);
+        ctx.strokeRect(center.x + 19, center.y - 14, 5, 16);
+        ctx.fillStyle = '#FFCA08';
+        ctx.fillRect(center.x - 16, center.y - 38, 32, 11);
+        ctx.fillStyle = '#1E1A17';
+        ctx.font = 'bold 8px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('WELKOM', center.x, center.y - 30);
+        return;
+      }
+
+      // 2.5D Isometrisch gebouwtje / paal
+      const boxW = b.id === 'toilet' || b.id === 'catering' ? 34 : 20;
+      const boxH = b.id === 'toilet' || b.id === 'catering' ? 24 : 22;
+
+      // Schaduw
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y + 2, boxW * 0.65, boxW * 0.32, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gebouw blok
+      ctx.fillStyle = b.color;
+      ctx.fillRect(center.x - boxW / 2, center.y - boxH, boxW, boxH);
+      ctx.strokeStyle = '#1E1A17';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(center.x - boxW / 2, center.y - boxH, boxW, boxH);
+
+      // Dakje
+      ctx.fillStyle = '#FBF8F3';
+      ctx.fillRect(center.x - boxW / 2 - 2, center.y - boxH - 4, boxW + 4, 5);
+      ctx.strokeRect(center.x - boxW / 2 - 2, center.y - boxH - 4, boxW + 4, 5);
+
+      // Icoon erboven
+      ctx.font = '14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.icon, center.x, center.y - boxH - 8);
+    }
+
+    function drawStaffIso(stf, W, H) {
+      const center = gridToScreen(stf.x, stf.y, W, H);
+      const homeCenter = gridToScreen(stf.homeX + 0.5, stf.homeY + 0.5, W, H);
+
+      // Patrouille-zone ring
+      const isInspected = state.inspectedEntity && state.inspectedEntity.ref === stf;
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(homeCenter.x, homeCenter.y, stf.radius * 26, stf.radius * 13, 0, 0, Math.PI * 2);
+      ctx.fillStyle = isInspected ? 'rgba(242, 158, 107, 0.25)' : 'rgba(255, 255, 255, 0.08)';
+      ctx.fill();
+      ctx.strokeStyle = stf.color;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = isInspected ? 2 : 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Personeelslid figuurtje
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y + 1, 7, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = stf.color;
+      ctx.beginPath();
+      ctx.roundRect(center.x - 5, center.y - 16, 10, 14, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#1E1A17';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.fillStyle = '#F7D3BA';
+      ctx.beginPath();
+      ctx.arc(center.x, center.y - 20, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(stf.icon, center.x, center.y - 27);
+    }
+
+    function drawVisitorIso(v, W, H) {
+      const pos = gridToScreen(v.x, v.y, W, H);
+      const bob = Math.abs(Math.sin(v.bobPhase)) * 2.5;
+      const isInspected = state.inspectedEntity && state.inspectedEntity.ref === v;
+
+      // Selectie-ring onder voeten
+      if (isInspected) {
+        ctx.save();
+        ctx.strokeStyle = '#FFCA08';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(pos.x, pos.y + 1, 11, 5.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Schaduw
+      ctx.fillStyle = 'rgba(0,0,0,0.24)';
+      ctx.beginPath();
+      ctx.ellipse(pos.x, pos.y + 1, 6, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lijfje
+      ctx.fillStyle = v.bodyColor;
+      ctx.beginPath();
+      ctx.roundRect(pos.x - 4.5, pos.y - 13 - bob, 9, 12, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#1E1A17';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Hoofd
+      ctx.fillStyle = '#F5CBA7';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y - 17 - bob, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Petje / herkenningskleur
+      ctx.fillStyle = v.hatColor;
+      ctx.fillRect(pos.x - 3.5, pos.y - 21 - bob, 7, 2.5);
+
+      // Gedachtenwolkje
+      if (v.thoughtTimer > 0 && (v.thoughtMood !== 'neutral' || isInspected)) {
+        const bg = v.thoughtMood === 'good' ? '#2E7D5B' : v.thoughtMood === 'warn' ? '#C94038' : '#1E1A17';
+        ctx.font = 'bold 9.5px sans-serif';
+        const txt = v.thought.length > 34 ? v.thought.slice(0, 33) + '…' : v.thought;
+        const tw = ctx.measureText(txt).width + 12;
+        const bx = pos.x - tw / 2;
+        const by = pos.y - 39 - bob;
+
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw, 15, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#FBF8F3';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, pos.x, by + 10.5);
+      }
+    }
+
+    function render() {
+      const dpr = window.devicePixelRatio || 1;
+      const { W, H } = viewSize();
+
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(dpr * state.zoom, dpr * state.zoom);
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Teken de 14x14 isometrische tegels van achter (y=13) naar voor (y=0)
+      for (let y = GRID_SIZE - 1; y >= 0; y--) {
+        for (let x = 0; x < GRID_SIZE; x++) {
+          const t = state.grid[y][x];
+          let topColor = (x + y) % 2 === 0 ? '#6EA36E' : '#659965'; // warm gras
+          if (t === 1) topColor = (x + y) % 2 === 0 ? '#E8DEC8' : '#DFD3BA'; // stenen stadionplein
+          if (t === 2) topColor = '#D6C4A5'; // controlelijn
+          if (t === 3) topColor = '#F8931D'; // tribune-ingangen
+
+          drawIsoTile(x, y, topColor, 'rgba(30, 26, 23, 0.16)');
+
+          // Dranghekken op lege controlelijn-tegels (y=6)
+          if (t === 2 && !state.buildings.some(b => b.x === x && b.y === y)) {
+            const c = gridToScreen(x + 0.5, y + 0.5, W, H);
+            ctx.strokeStyle = '#C94038';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(c.x - 14, c.y - 4);
+            ctx.lineTo(c.x + 14, c.y - 4);
+            ctx.moveTo(c.x - 10, c.y - 9);
+            ctx.lineTo(c.x + 10, c.y - 9);
+            ctx.stroke();
+          }
+
+          // Tribune-gevel bovenaan (y=13)
+          if (y === GRID_SIZE - 1 && t === 3) {
+            const c = gridToScreen(x + 0.5, y + 0.5, W, H);
+            ctx.fillStyle = '#1E1A17';
+            ctx.fillRect(c.x - 18, c.y - 26, 36, 22);
+            ctx.fillStyle = '#FFCA08';
+            ctx.font = 'bold 8px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('VAK ' + ['A', 'B', 'C', 'D', 'E', 'F'][x - 4], c.x, c.y - 12);
+          }
+        }
+      }
+
+      // 2. Hover-preview voor plaatsen of verwijderen
+      if (state.hoverTile) {
+        const { tx, ty } = state.hoverTile;
+        if (tx >= 0 && tx < GRID_SIZE && ty >= 0 && ty < GRID_SIZE) {
+          if (state.selectedCatalogItem) {
+            const ok = canPlaceAt(state.selectedCatalogItem, tx, ty);
+            drawIsoTile(tx, ty, ok ? 'rgba(46, 125, 91, 0.55)' : 'rgba(201, 64, 56, 0.55)', ok ? '#2E7D5B' : '#C94038');
+          } else if (state.demolishMode) {
+            drawIsoTile(tx, ty, 'rgba(201, 64, 56, 0.45)', '#C94038');
+          } else {
+            drawIsoTile(tx, ty, 'rgba(255, 255, 255, 0.18)', 'rgba(255,255,255,0.4)');
+          }
+        }
+      }
+
+      // 3. Zwerfafval tekenen
+      state.litter.forEach(lit => {
+        const p = gridToScreen(lit.x, lit.y, W, H);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#C94038';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // 4. Dieptesortering van Gebouwen, Personeel en Bezoekers (van hoog x+y naar laag x+y)
+      const renderables = [];
+      state.buildings.forEach(b => renderables.push({ depth: b.x + b.y, draw: () => drawBuildingIso(b, W, H) }));
+      state.staff.forEach(s => renderables.push({ depth: s.x + s.y, draw: () => drawStaffIso(s, W, H) }));
+      state.visitors.forEach(v => renderables.push({ depth: v.x + v.y, draw: () => drawVisitorIso(v, W, H) }));
+
+      renderables.sort((a, b) => b.depth - a.depth);
+      renderables.forEach(r => r.draw());
+
+      // 5. Regeneffect indien actief
+      if (state.rainTimer > 0) {
+        ctx.strokeStyle = 'rgba(180, 215, 255, 0.55)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 65; i++) {
+          const rx = ((i * 97 + performance.now() * 0.25) % W);
+          const ry = ((i * 53 + performance.now() * 0.55) % H);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 4, ry + 11);
+          ctx.stroke();
+        }
+      }
+
+      // 6. Zwevende feedback-teksten
+      state.floatingTexts.forEach(ft => {
+        const p = gridToScreen(ft.gx, ft.gy, W, H);
+        ctx.font = 'bold 11.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(ft.text, p.x + 1, p.y - 24 - ft.offsetY + 1);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, p.x, p.y - 24 - ft.offsetY);
+      });
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 7. UI UPDATES, BOUWDOCK & INSPECTIEKAARTJE
+    // =========================================================================
+    function setBanner(text) {
+      document.getElementById('event-banner-text').textContent = text;
+    }
+
+    function updateHUD() {
+      const p = PHASES[state.phaseIdx];
+      document.getElementById('hud-phase-title').textContent = p.name;
+      document.getElementById('hud-phase-weights').textContent =
+        `Weging: Inviting ${p.weights.inviting}% · Care ${p.weights.care}% · Comfort ${p.weights.comfort}%`;
+
+      const hrs = Math.floor(state.simMinutes / 60) % 24;
+      const mins = Math.floor(state.simMinutes % 60);
+      document.getElementById('hud-clock').textContent =
+        `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+
+      document.getElementById('hud-icc-total').textContent = formatNL(state.scores.weighted);
+      document.getElementById('hud-val-inv').textContent = formatNL(state.scores.inviting);
+      document.getElementById('hud-val-car').textContent = formatNL(state.scores.care);
+      document.getElementById('hud-val-com').textContent = formatNL(state.scores.comfort);
+
+      document.getElementById('hud-bar-inv').style.width = `${((state.scores.inviting - 1) / 9) * 100}%`;
+      document.getElementById('hud-bar-car').style.width = `${((state.scores.care - 1) / 9) * 100}%`;
+      document.getElementById('hud-bar-com').style.width = `${((state.scores.comfort - 1) / 9) * 100}%`;
+
+      document.getElementById('hud-budget').textContent = `€ ${state.budget.toLocaleString('nl-NL')}`;
+      document.getElementById('hud-peeps').textContent = state.visitors.length;
+
+      updateInspectorCard();
+    }
+
+    function updateInspectorCard() {
+      const card = document.getElementById('inspector-card');
+      if (!state.inspectedEntity) {
+        card.classList.remove('visible');
+        return;
+      }
+
+      const { kind, ref } = state.inspectedEntity;
+      if (kind === 'visitor' && !state.visitors.includes(ref)) {
+        state.inspectedEntity = null;
+        card.classList.remove('visible');
+        return;
+      }
+
+      card.classList.add('visible');
+      const barsEl = document.getElementById('insp-bars');
+
+      if (kind === 'visitor') {
+        document.getElementById('insp-type').textContent = ref.badge;
+        document.getElementById('insp-name').textContent = ref.name;
+        document.getElementById('insp-thought').textContent = `"${ref.thought}"`;
+        document.getElementById('insp-meta').textContent = `Bestemming: ${ref.destinationLabel}`;
+
+        barsEl.innerHTML = [
+          { label: 'Inviting', val: ref.inviting, col: '#9B8EC7' },
+          { label: 'Care', val: ref.care, col: '#F29E6B' },
+          { label: 'Comfort', val: ref.comfort, col: '#6BA8E5' }
+        ].map(b => `
+          <div class="insp-bar-row">
+            <span class="insp-bar-label">${b.label}</span>
+            <div class="insp-bar-track">
+              <div style="width:${((b.val - 1) / 9) * 100}%; height:100%; background:${b.col};"></div>
+            </div>
+            <span class="insp-bar-val">${formatNL(b.val)}</span>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('insp-type').textContent = kind === 'staff' ? 'Personeel & Zone' : 'Stadion-object';
+        document.getElementById('insp-name').textContent = `${ref.icon} ${ref.name}`;
+        document.getElementById('insp-thought').textContent = ref.desc;
+        document.getElementById('insp-meta').textContent = `Effectstraal: ${ref.radius} tegels · Positie: (${ref.homeX ?? ref.x}, ${ref.homeY ?? ref.y})`;
+        barsEl.innerHTML = '';
+      }
+    }
+
+    function renderDock() {
+      const container = document.getElementById('dock-items');
+      const items = CATALOG[state.activeTab] || [];
+
+      container.innerHTML = items.map(item => {
+        const selected = state.selectedCatalogItem && state.selectedCatalogItem.id === item.id;
+        return `
+          <button type="button" class="build-card ${selected ? 'selected' : ''}" data-item-id="${item.id}">
+            <div class="build-card-top">
+              <span>${item.icon} ${item.name}</span>
+              <span class="price-tag">€${item.cost}</span>
+            </div>
+            <div class="build-card-desc">${item.desc}</div>
+            <div class="build-card-pills">
+              ${item.pills.map(p => `<span class="p-dot" style="background:${p.bg}45;">${p.label}</span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-item-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = items.find(i => i.id === btn.dataset.itemId);
+          if (state.selectedCatalogItem && state.selectedCatalogItem.id === found.id) {
+            clearToolSelection();
+          } else {
+            state.selectedCatalogItem = found;
+            state.demolishMode = false;
+            canvas.classList.add('placing-mode');
+            document.getElementById('placing-status').textContent = `Plaatsen: ${found.icon} ${found.name} (klik op groene tegel)`;
+            document.getElementById('btn-tool-cancel').style.display = 'inline-flex';
+            document.getElementById('btn-tool-demolish').classList.remove('active');
+            renderDock();
+          }
+        });
+      });
+    }
+
+    function clearToolSelection() {
+      state.selectedCatalogItem = null;
+      state.demolishMode = false;
+      canvas.classList.remove('placing-mode');
+      document.getElementById('placing-status').textContent = 'Inspectie-modus actief';
+      document.getElementById('btn-tool-cancel').style.display = 'none';
+      document.getElementById('btn-tool-demolish').classList.remove('active');
+      renderDock();
+    }
+
+    // =========================================================================
+    // 8. MUIS-, TOUCH- & KNOP-EVENTS
+    // =========================================================================
+    canvas.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+      state.isDragging = true;
+      state.dragMoved = false;
+      state.dragStartX = e.clientX / state.zoom - state.camX;
+      state.dragStartY = e.clientY / state.zoom - state.camY;
+      canvas.classList.add('dragging');
+    });
+
+    window.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) / state.zoom;
+      const sy = (e.clientY - rect.top) / state.zoom;
+
+      if (state.isDragging) {
+        const nextX = e.clientX / state.zoom - state.dragStartX;
+        const nextY = e.clientY / state.zoom - state.dragStartY;
+        if (!state.dragMoved && Math.hypot(nextX - state.camX, nextY - state.camY) * state.zoom < 8) {
+          return;
+        }
+        state.dragMoved = true;
+        state.camX = clamp(nextX, -320, 320);
+        state.camY = clamp(nextY, -220, 220);
+      }
+
+      const vs = viewSize();
+      state.hoverTile = screenToGrid(sx, sy, vs.W, vs.H);
+    });
+
+    window.addEventListener('pointerup', e => {
+      if (!state.isDragging) return;
+      state.isDragging = false;
+      canvas.classList.remove('dragging');
+
+      if (state.dragMoved) return;
+      if (e.target !== canvas) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) / state.zoom;
+      const sy = (e.clientY - rect.top) / state.zoom;
+      const { W, H } = viewSize();
+      const hit = screenToGrid(sx, sy, W, H);
+
+      if (state.selectedCatalogItem) {
+        placeSelectedItem(hit.tx, hit.ty);
+        return;
+      }
+
+      if (state.demolishMode) {
+        demolishAt(hit.tx, hit.ty);
+        return;
+      }
+
+      // Inspectie-klik op bezoeker, personeel of gebouw
+      let foundVisitor = null;
+      let minVDist = 18;
+      state.visitors.forEach(v => {
+        const p = gridToScreen(v.x, v.y, W, H);
+        const d = Math.hypot(p.x - sx, (p.y - 10) - sy);
+        if (d < minVDist) {
+          minVDist = d;
+          foundVisitor = v;
+        }
+      });
+
+      if (foundVisitor) {
+        state.inspectedEntity = { kind: 'visitor', ref: foundVisitor };
+        updateInspectorCard();
+        return;
+      }
+
+      const foundStaff = state.staff.find(s => Math.hypot(s.x - hit.gx, s.y - hit.gy) < 0.7);
+      if (foundStaff) {
+        state.inspectedEntity = { kind: 'staff', ref: foundStaff };
+        updateInspectorCard();
+        return;
+      }
+
+      const foundBld = state.buildings.find(b => b.x === hit.tx && b.y === hit.ty);
+      if (foundBld) {
+        state.inspectedEntity = { kind: 'building', ref: foundBld };
+        updateInspectorCard();
+      }
+    });
+
+    canvas.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      clearToolSelection();
+    });
+
+    // Dock tabbladen
+    document.querySelectorAll('.dock-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.dock-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.activeTab = tab.dataset.tab;
+        renderDock();
+      });
+    });
+
+    document.getElementById('btn-tool-demolish').addEventListener('click', () => {
+      if (state.demolishMode) {
+        clearToolSelection();
+      } else {
+        state.selectedCatalogItem = null;
+        state.demolishMode = true;
+        canvas.classList.add('placing-mode');
+        document.getElementById('btn-tool-demolish').classList.add('active');
+        document.getElementById('btn-tool-cancel').style.display = 'inline-flex';
+        document.getElementById('placing-status').textContent = 'Verwijder-modus: klik op zelfgeplaatst object';
+        renderDock();
+      }
+    });
+
+    document.getElementById('btn-tool-cancel').addEventListener('click', clearToolSelection);
+    document.getElementById('btn-close-insp').addEventListener('click', () => {
+      state.inspectedEntity = null;
+      updateInspectorCard();
+    });
+
+    // Snelheid & Fasen knoppen
+    function setSpeed(spd) {
+      state.speed = spd;
+      document.getElementById('btn-pause').classList.toggle('active', spd === 0);
+      document.getElementById('btn-speed-1').classList.toggle('active', spd === 1);
+      document.getElementById('btn-speed-2').classList.toggle('active', spd === 2);
+    }
+
+    document.getElementById('btn-pause').addEventListener('click', () => setSpeed(0));
+    document.getElementById('btn-speed-1').addEventListener('click', () => setSpeed(1));
+    document.getElementById('btn-speed-2').addEventListener('click', () => setSpeed(2));
+    document.getElementById('btn-next-phase').addEventListener('click', advancePhase);
+
+    document.getElementById('btn-trigger-event').addEventListener('click', () => {
+      const ev = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+      setBanner(`${ev.title} — ${ev.desc}`);
+      ev.action(state);
+      updateHUD();
+    });
+
+    document.getElementById('btn-center-cam').addEventListener('click', () => {
+      state.camX = 0;
+      state.camY = 0;
+    });
+
+    // Modal
+    document.getElementById('btn-open-modal').addEventListener('click', () => {
+      document.getElementById('research-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      document.getElementById('research-modal').classList.remove('open');
+    });
+    document.getElementById('research-modal').addEventListener('click', e => {
+      if (e.target.id === 'research-modal') {
+        document.getElementById('research-modal').classList.remove('open');
+      }
+    });
+
+    // =========================================================================
+    // 9. HOOFDLUS & INITIALISATIE
+    // =========================================================================
+    let lastTime = performance.now();
+    let hudAccumulator = 0;
+
+    function loop(now) {
+      const dt = Math.min(0.08, (now - lastTime) / 1000);
+      lastTime = now;
+
+      updateSimulation(dt);
+      render();
+
+      hudAccumulator += dt;
+      if (hudAccumulator >= 0.25) {
+        hudAccumulator = 0;
+        updateHUD();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (window.ResizeObserver) {
+      new ResizeObserver(resizeCanvas).observe(document.getElementById('viewport'));
+    }
+    window.onload = function () {
+      resizeCanvas();
+      initStartingObjects();
+      renderDock();
+      updateHUD();
+      setBanner(PHASES[0].tip);
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>

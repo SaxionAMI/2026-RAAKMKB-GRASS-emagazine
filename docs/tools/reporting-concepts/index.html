@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meldconcepten · project GRASS</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1e1a17; font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  nav { display: flex; gap: 8px; padding: 10px 14px; align-items: center; color: #fff; }
+  nav b { margin-right: 10px; font-size: 15px; }
+  nav button { border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: #fff; border-radius: 999px; padding: 7px 14px; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+  nav button.on { background: #FFCA08; border-color: #FFCA08; color: #1e1a17; }
+  iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+</style>
+</head>
+<body>
+<nav aria-label="Kies een meldconcept"><b>Meldconcepten</b>
+  <button data-c="heracles-almelo">Heracles Almelo</button>
+  <button data-c="go-ahead-eagles">Go Ahead Eagles</button>
+  <button data-c="fc-twente">FC Twente</button>
+  <button data-c="fans">Fans · ClubAssist</button>
+</nav>
+<iframe id="view" title="Meldconcept"></iframe>
+<script>
+  /* #<concept> opens that concept: #heracles-almelo, #go-ahead-eagles, #fc-twente, #fans */
+  var bs = document.querySelectorAll('nav button'), view = document.getElementById('view');
+  function show(c) {
+    bs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-c') === c); });
+    view.src = c + '.html';
+  }
+  bs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-c')); history.replaceState(null, '', '#' + b.getAttribute('data-c')); }); });
+  var h = location.hash.slice(1);
+  show(['heracles-almelo', 'go-ahead-eagles', 'fc-twente', 'fans'].indexOf(h) >= 0 ? h : 'heracles-almelo');
+</script>
+</body>
+</html>

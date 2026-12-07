@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live sentimentdashboard (demo) · project GRASS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mz-tool mz-motion-lively">
+<div class="tool-stage">
+<div class="mz-page page-dash mz-in">
+<div class="dbar">
+  <h2 data-in="up"><small>Wat · Monitoring · Interactieve demo</small>Live sentimentdashboard</h2>
+  <div class="dctrl" data-in="fade" data-delay="200">
+    <button id="p19-play" class="on" aria-label="Afspelen / pauzeren">❚❚ Pauze</button>
+    <button id="p19-speed" aria-label="Snelheid">Snelheid 4×</button>
+    <button id="p19-goal" aria-label="Simuleer een doelpunt">⚽ Simuleer goal</button>
+    <button id="p19-tension" aria-label="Simuleer oplopende spanning">⚠ Simuleer spanning</button>
+    <span class="clock" id="p19-clock">0:00</span>
+  </div>
+</div>
+<!-- simulated live dashboard (recreation of the GRASS demo): zones, pitch, sentiment, events, timeline -->
+<div class="dash" id="p19-dash" data-in="zoom" data-delay="100">
+  <div class="dpanel dstad">
+    <button class="zone" data-z="NW"><span>NW</span></button>
+    <button class="zone" data-z="N"><span>N</span></button>
+    <button class="zone" data-z="NE"><span>NE</span></button>
+    <button class="zone" data-z="W"><span>W</span></button>
+    <div class="pitchbox"><canvas id="p19-pitch" width="820" height="440"></canvas><div class="goalflash" id="p19-flash">GOAL</div></div>
+    <button class="zone" data-z="E"><span>E</span></button>
+    <button class="zone" data-z="SW"><span>SW</span></button>
+    <button class="zone" data-z="S"><span>S</span></button>
+    <button class="zone" data-z="SE"><span>SE</span></button>
+    <div class="advice" id="p19-advice"><i></i><div><b>Spanning loopt op in vak <span id="p19-az">S</span>.</b> Gastvrij bijsturen vóórdat harde handhaving nodig is: steward, omroep of LED-boodschap.</div></div>
+  </div>
+  <div class="dside">
+    <div class="dpanel dsent">
+      <div class="top"><div class="lab" id="p19-lab"><i></i><span>Positief</span></div><div class="pc" id="p19-pc">66%</div></div>
+      <div class="scope" id="p19-scope">Heel stadion</div>
+      <div class="srow"><span>Positief</span><div class="tr"><div class="f u-9a6b47" id="p19-fp"></div></div><span class="v" id="p19-vp">0%</span></div>
+      <div class="srow"><span>Neutraal</span><div class="tr"><div class="f u-77deae" id="p19-fn"></div></div><span class="v" id="p19-vn">0%</span></div>
+      <div class="srow"><span>Negatief</span><div class="tr"><div class="f u-0bc260" id="p19-fg"></div></div><span class="v" id="p19-vg">0%</span></div>
+    </div>
+    <div class="dpanel devents"><div class="hd"><b>Events</b><span id="p19-evn">0 gedetecteerd</span></div><div class="evlist" id="p19-ev"></div></div>
+  </div>
+  <div class="dpanel dtime">
+    <div class="strip mz-cue" id="p19-strip" aria-label="Tijdlijn: klik of sleep om te spoelen"><canvas width="1140" height="56"></canvas><div class="head" id="p19-head"></div></div>
+    <div class="ticks"><span>0:00</span><span>2:30</span><span>5:00</span></div>
+  </div>
+</div>
+<div class="simtag abs" style="left:70px; top:156px; bottom:auto"><b>Gesimuleerde data</b> · interactieve nabootsing van het GRASS-dashboard. Het dashboard toont de stemming per vak, geen oordeel over de mensen in dat vak.</div>
+
+</div>
+</div>
+<script src="controls.js"></script>
+</body>
+</html>

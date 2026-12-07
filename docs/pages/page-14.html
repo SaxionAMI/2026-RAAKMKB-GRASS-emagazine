@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Positieve Veiligheid · project GRASS – Audio monitoring: hoe werkt het?</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-mz-role="page" data-index="14" data-total="32" data-shell="../index.html" data-motion="lively" data-cues="pulse" class="mz-layout-canvas">
+<div class="mz-page page-14 dark">
+<div class="abs" style="left:96px; top:80px; width:1420px">
+  <div class="kicker" data-in="fade"><b>Wat · Monitoring</b> Van geluid naar inzicht</div>
+  <h2 class="display p18-title u-677c5e" data-in="up" data-delay="80">Audio monitoring: <span class="hl">hoe werkt het?</span></h2>
+</div>
+<button class="btn yellow abs" style="left:1520px; top:150px" data-popup="p14-demo" data-in="right" data-delay="200">Demo dashboard →</button>
+<div class="pulse-run" style="left:96px; top:286px" aria-hidden="true"></div>
+<div class="pipe" id="p18-pipe" style="left:74px; top:306px; width:1772px">
+  <div class="pstep on" data-in="up" data-delay="150" data-tip="Bestaande veiligheidscamera’s met audio, of akoestische camera’s van Sorama"><div class="vis"><img src="../photos/stadion-microfoons.png" alt="Stadion met microfoons per tribune"><canvas id="p18-rings" width="400" height="250"></canvas></div><h3><i>1</i>Audio opnemen</h3><p>Microfoons per tribune streamen het omgevingsgeluid live naar een centrale GPU-server.</p></div>
+  <div class="pstep" data-in="up" data-delay="230" data-tip="Een soort foto van het geluid"><div class="vis"><canvas id="p18-spec" width="400" height="250"></canvas></div><h3><i>2</i>Spectrogram</h3><p>Elke seconde audio wordt een log-mel spectrogram: een ‘foto’ van het geluid.</p></div>
+  <div class="pstep" data-in="up" data-delay="310" data-tip="EfficientNet-B0: beeldherkenning toegepast op geluid"><div class="vis"><div class="cls" id="p18-cls">
+    <div class="row"><span>Positief</span><div class="track"><div class="fill" data-v="82"></div></div><span class="v">82%</span></div>
+    <div class="row"><span>Neutraal</span><div class="track"><div class="fill" data-v="13"></div></div><span class="v">13%</span></div>
+    <div class="row"><span>Negatief</span><div class="track"><div class="fill" data-v="5"></div></div><span class="v">5%</span></div>
+  </div></div><h3><i>3</i>Classificeren</h3><p>Een neuraal netwerk (EfficientNet) labelt elke seconde als positief, neutraal of negatief.</p></div>
+  <div class="pstep" data-in="up" data-delay="390" data-tip="Grafana geeft de technische details"><div class="vis"><div class="minidash" id="p18-mini"><div class="n">NOORD · positief</div><div class="w">W</div><div class="mp"></div><div class="o">O</div><div class="s">ZUID · negatief</div></div></div><h3><i>4</i>Dashboard</h3><p>Live stadionweergave per tribune voor de veiligheidscoördinator, gekoppeld aan events.</p></div>
+</div>
+<div class="abs" style="left:96px; top:782px; width:860px" data-in="up" data-delay="400">
+  <div class="kicker u-be2540">Kenmerken</div>
+  <ul class="feat">
+    <li>Via bestaande camera’s of Sorama-apparatuur</li>
+    <li>Elke seconde een update, meerdere streams</li>
+    <li>Labelfunctie: het model leert bij met eigen stadiondata</li>
+    <li><span data-tip="Meet de groep, niet het individu. Het systeem analyseert het geluid van de massa, niet wat mensen zeggen: geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.">Privacy by design: geluid, geen gesprekken ⓘ</span></li>
+  </ul>
+</div>
+<div class="abs card u-a51c54" style="left:1040px; top:782px; width:790px" data-in="up" data-delay="460">
+  <div class="kicker u-5f2b86">Onder de motorkap</div>
+  <div class="flowline"><span>microfoons</span><em>→</em><span>RTSP (MediaMTX)</span><em>→</em><span>GPU-inferentie (PyTorch)</span><em>→</em><span>InfluxDB</span><em>→</em><span>dashboard</span></div>
+  <button class="btn u-337d68" data-drawer="p18-tech">Training &amp; open framework</button>&nbsp; <a class="btn ghost u-337d68" href="https://github.com/SaxionAMI/2025-RAAKMKB-GRASS" target="_blank" rel="noopener">Open repository ↗</a>
+</div>
+<div class="mz-drawer" id="p18-tech" data-title="Onder de motorkap">
+  <p class="hood"><b>Live</b><br>microfoons → RTSP (MediaMTX) → GPU-inferentie (PyTorch) → InfluxDB → dashboard</p>
+  <p class="hood"><b>Training</b><br>gelabelde crowd-audio → Dagster-pipeline → EfficientNet-B0, gevolgd in MLflow</p>
+  <p class="hood"><b>Open</b><br>Gebouwd op het Audio Ops Framework, herbruikbaar voor andere audiotoepassingen.</p>
+  <img src="../photos/spectrogram.png" alt="Voorbeeld log-mel spectrogram" style="width:100%" class="u-4a276d">
+</div>
+<div class="mz-popup" id="p14-demo" data-title="Live sentimentdashboard · interactieve demo" data-size="xl"><div class="dm-wrap"><iframe class="cn-frame" data-src="../tools/demo-dashboard/index.html#magazine" title="Live sentimentdashboard (demo)"></iframe></div></div>
+<!-- ond:start -->
+<button class="ond-tab mz-cue" style="left:1858px; top:360px" data-popup="p14-ond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Over het onderzoek</span></button>
+<div class="mz-popup" id="p14-ond" data-title="Over het onderzoek · Monitoring" data-size="m">
+  <h4 class="pop-h">Doel</h4><div class="body ond-t">Sfeer in het stadion meetbaar maken op groepsniveau: zien welke gastvrije interventies werken, en spanning vroeg signaleren.</div>
+  <h4 class="pop-h">Opzet</h4><div class="body ond-t">Een open ML-pipeline labelt audio per seconde als positief, neutraal of negatief en toont dat per tribune op een dashboard. Het model is getraind op bestaande, open-source crowd-audio en leert met een labelfunctie bij op eigen stadiondata. Verkend met audio van veiligheidscamera's, met dank aan Go Ahead Eagles en Beekman Elektro.</div>
+  <h4 class="pop-h">Wat het opleverde</h4><div class="body ond-t">Een werkende pipeline en een demodashboard, gebouwd op het Audio Ops Framework en herbruikbaar voor andere audiotoepassingen.</div>
+  <h4 class="pop-h ond-st">Status</h4><div class="body ond-t ond-st">Technische haalbaarheid getoetst.</div>
+  <h4 class="pop-h">Wie</h4><div class="body ond-t">Evander van Wolfswinkel en Dongying Wang (ML-pipeline en dashboard), met studenten Ahmed Isselkou, Jimmy Yang en Faraz Yazdanibiuki; Wouter Teeuw (lectoraat Ambient Intelligence).</div>
+  <h4 class="pop-h">Bronnen</h4><p class="pop-src">Hollnagel, E. (2014). <i>Safety-I and Safety-II: The past and future of safety management</i>. Ashgate.</p>
+  <p class="ond-links"><a href="page-31.html" data-goto="31">Onderzoekers →</a><a href="page-32.html" data-goto="32">Alle bronnen →</a></p>
+</div>
+<!-- ond:end -->
+</div>
+<script src="../controls.js"></script>
+</body>
+</html>
