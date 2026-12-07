@@ -3,20 +3,43 @@
 > **Bron van waarheid** voor de inhoud van dit magazine. Aanwijzingen, conventies en CriticMarkup: zie de skill pptx-interactive-magazine, sectie «content_description.md».
 > Wijzig eerst dit bestand. Het magazine wordt alleen op aanwijzing opnieuw gegenereerd. Bij verschillen met de HTML: navragen.
 
-**Versie:** v26 · 04-12-2026 · bestand `grass-e-magazine-v26.zip` (pakt uit als map `docs/`, start met `index.html`)
+**Versie:** v28 · 07-12-2026 · bestand `grass-e-magazine-v28.zip` (pakt uit als map `docs/`, start met `index.html`)
 
-## Werkpunt p15 vervalt (03-12-2026)
-{>>Gevolgen bij doorvoeren, ter controle:
-- **Hernummering:** p16–p34 worden p15–p33 (magazine telt 33 pagina's). Alle sprongen (`data-goto`), hotspots op p01 (bijv. «→ pagina 30» wordt «→ pagina 29»), verwijzingen «→ pNN» op p34 (Bronnen) en de paginakoppen in dit bestand schuiven mee. Bestandsnamen `pages/NN-*.html` en kruisverwijzingen in de tekst («zie p21» enz.) ook.
-- **Over het onderzoek:** hoofdstuk Monitoring alleen nog op p13 en p14; de tab op p15 vervalt.
-- **p14:** wordt de laatste pagina van Monitoring; «volgende» gaat direct naar Rookvrij.
-- **Vraag:** paginanummers in dit bestand meteen hernummeren bij doorvoeren, of de oude nummers houden tot de definitieve versie?<<}
+## Mappenstructuur en tools (v27)
+Het magazine volgt de Engelse webconventie (skills *structuring-html* en *building-interactive-magazines*). De uitgepakte map `docs/` (ook geschikt voor GitHub Pages):
+
+```
+docs/
+  index.html              start (menu en navigatie)
+  README.md               bediening, bewerken (gegenereerd)
+  content_description.md  dit bestand (op verzoek meegeleverd)
+  .nojekyll
+  pages/page-01 … page-33.html
+  style.css  controls.js  fonts/  photos/
+  tools/<slug>/           zelfstandige onderdelen, elk met index.html en README.md, zonder ../-verwijzingen
+```
+
+| Tool | Gebruikt op | Hash-modi | Bron |
+|---|---|---|---|
+| `causal-network` | p09, popup «Verken het netwerk» en pins | `#magazine`, `#locatie=<plek>` | explorer v8, data v5 |
+| `wp1-networks` | p09, «Over het onderzoek» | `#roken`, `#ongewenst-gedrag/positief`, `#ongewenst-gedrag/negatief` | `data/*.json` + `*.js` |
+| `demo-dashboard` | p13 en p14, popup «Demo dashboard →» | `#magazine` | gegenereerd uit `tool-src/demo-dashboard.html` (voorheen p15) |
+| `evaluation-canvas` | p29, link «Los openen ↗» | `#magazine` | gegenereerd uit `pages/29-canvas-invullen.html` |
+| `campaign-journey` | p10, popup «Eén boodschap, de hele reis» | – | Three.js, alles in één bestand |
+| `reporting-concepts` | p20, concepten in het telefoonscherm | `#heracles-almelo`, `#go-ahead-eagles`, `#fc-twente`, `#fans` | vier losse prototypes |
+
+- Elke tool werkt los (dubbelklik), via een link en als één bestand: `grass-tools-vNN.zip` bevat per tool een zelfstandig HTML-bestand (per meldconcept één).
+- **Eén bron:** demo-dashboard en evaluation-canvas worden bij elke bouw opnieuw gegenereerd (`scripts/make_tools.py`) uit de pagina-bron en `custom.js`; niet in `tools/` zelf bewerken.
+- Bouwen: `bash b.sh` (tools genereren → build.py → `docs/` → losse toolbestanden → zips). Scripts staan in `project/scripts/` (`onderzoek.py`, `make_tools.py`, `single_tools.py`).
+- Let op: de skill *structuring-html* adviseert interne bestanden (content_description.md) niet in `docs/` te publiceren; op verzoek wordt het toch meegeleverd. Bij publicatie via GitHub Pages wordt het dus openbaar, inclusief open vragen en opmerkingen.
 
 ## Versies
 Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) volgen dezelfde nummering.
 
 | Versie | Datum | Belangrijkste wijzigingen |
 |---|---|---|
+| v28 | 07-12-2026 | Fix p09: «Verken het netwerk →» en de pins openden de explorer niet meer na de verhuizing naar `pages/` (pad nu afgeleid van het iframe) |
+| v27 | 07-12-2026 | p15 (live dashboard) als pagina vervallen en nu de tool `demo-dashboard`; pagina's vanaf p16 één nummer omlaag (33 pagina's); nieuwe mappenstructuur (Engelse namen, `pages/`, `tools/`); zes zelfstandige tools, ook als losse bestanden; evaluatiecanvas los te openen vanaf p30 |
 | v26 | 04-12-2026 | p09 explorer: hub-knopen geel met pulserende ring en beter zichtbaar als ze niet geselecteerd zijn |
 | v25 | 04-12-2026 | p09 explorer in de popup: standaard donkere modus, «Hubs: Locatie», alle locaties aangevinkt; een pin markeert de gekozen plek |
 | v24 | 03-12-2026 | p09 opnieuw ingericht: stadionkaart met twaalf pins en het uitgebreide causale netwerk (los pakket `causaal-netwerk/`, offline, magazinestijl) in een popup; de twee WP1-netwerken als knoppen in «Over het onderzoek» |
@@ -52,18 +75,18 @@ Elke opgeleverde zip krijgt een volgnummer; de interne back-ups (backup-vNN) vol
 | Toon: kansen | Het magazine laat kansen zien, voor clubs én voor wie de veiligheid verzorgt (veiligheidsbedrijven, stewards, politie). Positieve veiligheid **vult handhaving en vakmanschap aan, vervangt ze niet**. Vermijd formuleringen die lezen als kritiek op beveiligers of stewards. |
 | Doorkijkjes naar interesse | Geen aparte routes per rol. Elke pagina nodigt uit om door te klikken naar interesse, met 1–3 doorkijkjes als vraag («Benieuwd hoe je sfeer meet? →», «Past dit in beleid? →», «Het onderzoek erachter →»). Zo vindt de coördinator de praktijk, de beleidsmaker de context, de onderzoeker de bronnen en de techpartner de techniek. |
 | Lessen uit de praktijk | Knop «Les uit de praktijk» (lampje-icoon, rechtsonder; de les verschijnt als tooltip) op een beperkt aantal pagina's, niet overal. Respectvol: geen clubnamen, wij-vorm, geformuleerd als les met wat helpt (niet als schuld), algemeen («bij meerdere clubs»), en vóór publicatie voorleggen aan de betrokken clubs. Bron: tabel «Barrières / Advies» uit het projectoverzicht. |
-| Over het onderzoek | Tab «Over het onderzoek» aan de **rechterzijkant** (verticaal, boekje-icoon; v20; eerder een knop linksonder) op elke pagina met eigen GRASS-onderzoek. Eén popup per hoofdstuk met vaste kopjes: Doel · Opzet · Wat het opleverde · Status · Wie · Bronnen, en de links «Onderzoekers →» (p33) en «Alle bronnen →» (p34). Lege kopjes vallen weg. Bron van de inhoud: `tools/onderzoek.py` (CHAPTERS); opnieuw draaien vervangt de blokken. |
-| Les uit de praktijk | v20: zichtbaar donker blok met lampje en kop «Les uit de praktijk» waar ruimte is (p11, p22); anders een klein label «Les uit de praktijk» met tooltip direct achter de bijbehorende tekst (p09 kanttekening, p13 inleiding, p20 kop «Conclusies», p27 hoofdtekst). |
+| Over het onderzoek | Tab «Over het onderzoek» aan de **rechterzijkant** (verticaal, boekje-icoon; v20; eerder een knop linksonder) op elke pagina met eigen GRASS-onderzoek. Eén popup per hoofdstuk met vaste kopjes: Doel · Opzet · Wat het opleverde · Status · Wie · Bronnen, en de links «Onderzoekers →» (p32) en «Alle bronnen →» (p33). Lege kopjes vallen weg. Bron van de inhoud: `tools/onderzoek.py` (CHAPTERS); opnieuw draaien vervangt de blokken. |
+| Les uit de praktijk | v20: zichtbaar donker blok met lampje en kop «Les uit de praktijk» waar ruimte is (p11, p21); anders een klein label «Les uit de praktijk» met tooltip direct achter de bijbehorende tekst (p09 kanttekening, p13 inleiding, p19 kop «Conclusies», p26 hoofdtekst). |
 | Home-knop | v20: stadionicoon (`icoon-stadion-2.svg`, ovaal) + titel samen als knop in de bovenbalk naast «Menu»; klik = startscherm. Vervangt de ronde stadionknop rechtsboven op elke pagina. |
 | Drie lagen verdieping | (i)-tooltip = één begrip of bron in de tekst · «Achtergrond»-popup = theorie van anderen (bv. p05 reactantie, p06 Stott) · «Over het onderzoek» = wat GRASS zelf deed. |
-| Bronnen | Onderaan elke popup in dezelfde stijl; p34 verzamelt alles («Uit GRASS» en «Literatuur en beleid»), met per bron een link naar de pagina waar die gebruikt wordt. |
+| Bronnen | Onderaan elke popup in dezelfde stijl; p33 verzamelt alles («Uit GRASS» en «Literatuur en beleid»), met per bron een link naar de pagina waar die gebruikt wordt. |
 | Build-keuzes | canvas · folder · menu · flip · auto · pulse · lively · refresh · both |
 
 ## Werkpunten voor de volgende bouw
 
-### Data-integriteit enquête (p18–20) · prioriteit
+### Data-integriteit enquête (p17–19) · prioriteit
 De cijfers moeten kloppen voordat het magazine breder wordt gedeeld; vooral onderzoekers en beleidsmakers letten hierop.
-- [x] n bij «Hoe reageert de supporter op roken?» (p19) gelijkgetrokken naar 2.149 (216 eerste ronde + 1.933 tweede ronde); door de gebruiker bevestigd.
+- [x] n bij «Hoe reageert de supporter op roken?» (p18) gelijkgetrokken naar 2.149 (216 eerste ronde + 1.933 tweede ronde); door de gebruiker bevestigd.
 - [ ] «onbekend» tegenover «bekend» bij de bekendheid met het verbod: labels controleren.
 - [ ] Excel-labels «negatief» bij positieve items: controleren tegen de ruwe data.
 - [ ] Per grafiek de n tonen en dezelfde basis gebruiken.
@@ -72,20 +95,20 @@ De cijfers moeten kloppen voordat het magazine breder wordt gedeeld; vooral onde
 - p02: {~~«Handhaving blijft nodig. Maar ligt de nadruk alleen daarop, dan roept dat bij supporters soms extra weerstand op.»~>«Handhaving blijft nodig. Maar ligt de nadruk alleen daarop, dan roept dat bij supporters soms extra weerstand op.»~~} en kop {~~«De uitdaging»~>«De uitdaging»~~}
 - p05: onder de schuif {++«Geen rivier zonder oevers: handhaving blijft nodig. Positieve veiligheid zorgt dat je haar minder vaak nodig hebt.»++}; in de popup bij «De dam» {++«Dat ligt niet aan wie handhaaft: het is een mechanisme.»++}
 - p06: {~~«Direct ingrijpen in een volle tribune is lastig: ook omstanders voelen zich geraakt en scharen zich dan tegen het gezag.»~>«Direct ingrijpen in een volle tribune is lastig: ook omstanders voelen zich geraakt en scharen zich dan tegen het gezag.»~~}
-- p20: {~~«Handhaving alleen is niet genoeg»~>«Handhaving alleen is niet genoeg»~~}
-- p21: {~~«Gastvrij aanspreken en uitleggen wat wél kan, voorkomt weerstand. Dat vraagt andere vaardigheden dan corrigeren, en die zijn te trainen.»~>«Gastvrij aanspreken en uitleggen wat wél kan, voorkomt weerstand. Dat vraagt andere vaardigheden dan corrigeren, en die zijn te trainen.»~~}
-- p21: kader {++«Kansen voor wie de veiligheid verzorgt» · «Vroeg risico's inschatten met sfeermeting (p13) · meldingen mogelijk maken (p22) · stewards trainen als gastheer. Positieve veiligheid maakt het vakmanschap van stewards en beveiligers zichtbaarder, niet overbodig.»++}
+- p19: {~~«Handhaving alleen is niet genoeg»~>«Handhaving alleen is niet genoeg»~~}
+- p20: {~~«Gastvrij aanspreken en uitleggen wat wél kan, voorkomt weerstand. Dat vraagt andere vaardigheden dan corrigeren, en die zijn te trainen.»~>«Gastvrij aanspreken en uitleggen wat wél kan, voorkomt weerstand. Dat vraagt andere vaardigheden dan corrigeren, en die zijn te trainen.»~~}
+- p20: kader {++«Kansen voor wie de veiligheid verzorgt» · «Vroeg risico's inschatten met sfeermeting (p13) · meldingen mogelijk maken (p21) · stewards trainen als gastheer. Positieve veiligheid maakt het vakmanschap van stewards en beveiligers zichtbaarder, niet overbodig.»++}
 
-### Doorkijkjes naar interesse *(deels doorgevoerd: p02, p03, p05, p21; overige nog open)*
+### Doorkijkjes naar interesse *(deels doorgevoerd: p02, p03, p05, p20; overige nog open)*
 | Pagina | Doorkijkje(s) |
 |---|---|
 | p02 | Bestaand blok «Meer weten» + {++«Past dit in beleid? →» (popup p03)++} |
-| p03 | {++«Past dit in beleid? →» (popup Saint-Denis) · «Het onderzoek erachter →» (popup p30)++} |
-| p05 | {++«Wat betekent dit voor stewards en beveiliging? →» (p21)++} |
-| p13 | {++«Hoe werkt de techniek? →» (p14) · «Wat heeft de veiligheidsorganisatie eraan? →» (p22)++} |
-| p16 | {++«Wat zeggen supporters zelf? →» (p18)++} |
-| p23 | {++«Waarom werkt inrichting? →» (p08)++} |
-| p27 | {++«Waarom een spel? →» (p07, automatische route)++} |
+| p03 | {++«Past dit in beleid? →» (popup Saint-Denis) · «Het onderzoek erachter →» (popup p29)++} |
+| p05 | {++«Wat betekent dit voor stewards en beveiliging? →» (p20)++} |
+| p13 | {++«Hoe werkt de techniek? →» (p14) · «Wat heeft de veiligheidsorganisatie eraan? →» (p21)++} |
+| p15 | {++«Wat zeggen supporters zelf? →» (p17)++} |
+| p22 | {++«Waarom werkt inrichting? →» (p08)++} |
+| p26 | {++«Waarom een spel? →» (p07, automatische route)++} |
 
 ### Kernformuleringen en waar ze staan *(doorgevoerd in de HTML, 30-11)*
 | Formulering | Pagina |
@@ -95,10 +118,10 @@ De cijfers moeten kloppen voordat het magazine breder wordt gedeeld; vooral onde
 | «Handhaving blijft nodig; de manier waarop bepaalt of de groep meewerkt. Denk daarom niet alleen na over wát je doet, maar ook over hoe het optreden wordt ervaren.» | p06, popup Euro 2004 |
 | «Een campagne maakt de norm zichtbaar … seizoen na seizoen.» | p10, lead |
 | «…op groepsniveau, niet herleidbaar tot personen … een signaal om vroeg en gastvrij bij te sturen» | p13, lead |
-| «Roken is kleine, alledaagse overlast, maar bepaalt mee wat op de tribune normaal voelt.» | p16, lead |
-| «Positieve veiligheid maakt het vakmanschap van stewards en beveiligers zichtbaarder, niet overbodig.» | p21, kader «Kansen voor wie de veiligheid verzorgt» |
-| «Technologie verschuift van detectie en controle naar het meten van beleving en fan-interactie. Weet vooraf wat binnen het voetbal mag: regelgeving, statuten …» | p27, Les uit de praktijk |
-| «Zo werk je aan veiligheid aan de voorkant.» · vooroverleg en evaluatie | p29, Zo begin je |
+| «Roken is kleine, alledaagse overlast, maar bepaalt mee wat op de tribune normaal voelt.» | p15, lead |
+| «Positieve veiligheid maakt het vakmanschap van stewards en beveiligers zichtbaarder, niet overbodig.» | p20, kader «Kansen voor wie de veiligheid verzorgt» |
+| «Technologie verschuift van detectie en controle naar het meten van beleving en fan-interactie. Weet vooraf wat binnen het voetbal mag: regelgeving, statuten …» | p26, Les uit de praktijk |
+| «Zo werk je aan veiligheid aan de voorkant.» · vooroverleg en evaluatie | p28, Zo begin je |
 
 ### Goede praktijken en overige doorvoeringen *(doorgevoerd in de HTML, 1-12)*
 | Pagina | Wijziging |
@@ -107,35 +130,35 @@ De cijfers moeten kloppen voordat het magazine breder wordt gedeeld; vooral onde
 | p03 | Popup beleid: citaat «minder generieke beperkende maatregelen nodig» + kop «Goede praktijken» (verdrag: evalueren en uitwisselen; Nederland: succesvolle voorbeelden breder uitrollen) |
 | p06 | Popup Euro 2004: «Ook het Verdrag van Saint-Denis noemt proportioneel optreden en dialoog met supporters.» |
 | p12 | Inviting, Care & Comfort «bruikbaar in belevingsonderzoek onder stadionbezoekers» |
-| p13 | Waarde «KNVB & beleid» → «Goede praktijken delen» (tooltip: sfeerdata laten zien wat werkt; verdrag vraagt evaluatie in het licht van goede praktijken) · knop «Wat heeft de veiligheidsorganisatie eraan? →» (p21) |
-| p23 | «Waarom werkt inrichting? De automatische route naar gedrag →» (p07) |
-| p27 | «Waarom een spel? Twee routes naar gedrag →» (p07) |
-| p29 | Stap 5 «Meet, leer en deel» |
-| p16 | Geen extra doorkijkje (link «→ Enquête» bestaat al) |
+| p13 | Waarde «KNVB & beleid» → «Goede praktijken delen» (tooltip: sfeerdata laten zien wat werkt; verdrag vraagt evaluatie in het licht van goede praktijken) · knop «Wat heeft de veiligheidsorganisatie eraan? →» (p20) |
+| p22 | «Waarom werkt inrichting? De automatische route naar gedrag →» (p07) |
+| p26 | «Waarom een spel? Twee routes naar gedrag →» (p07) |
+| p28 | Stap 5 «Meet, leer en deel» |
+| p15 | Geen extra doorkijkje (link «→ Enquête» bestaat al) |
 
 Nuance (bronnen): in de toelichtende nota volgen «minder generieke beperkende maatregelen» uit het weren van relschoppers (security); in GRASS uit een verschuiving van de norm. Zelfde uitkomst, andere route; dat is de aanvulling van GRASS.
 
 ### Wijzigingen 1-12 (middag) *(doorgevoerd in de HTML)*
-- Pagina «Go Ahead Eagles in beeld» (oude p26) verwijderd: gelijk aan de video bij fan-interactie. Pagina's daarna één plek opgeschoven (fan-interactie nu p27–28, Zo begin je p29, canvas p30–31, Wie p32–34).
-- Alle YouTube-video's (p01, p02, p17, p27, p28) openen nu in een popup met hybride afspelen (zie §1, Video's).
+- Pagina «Go Ahead Eagles in beeld» (oude p25) verwijderd: gelijk aan de video bij fan-interactie. Pagina's daarna één plek opgeschoven (fan-interactie nu p26–27, Zo begin je p28, canvas p29–30, Wie p31–33).
+- Alle YouTube-video's (p01, p02, p16, p26, p27) openen nu in een popup met hybride afspelen (zie §1, Video's).
 
 ### Ethische verfijning *(doorgevoerd in de HTML, 01-12; per punt besproken)*
 Bron: kritische ethische reflectie op GRASS (document onderzoeksteam; auteur bevestigen) en de bespreking daarvan. Verfijning van bestaande pagina's, geen nieuwe pagina; toon positief over technologie. Kern: monitoring meet op groepsniveau, niet herleidbaar (privacy by design); het dashboard signaleert, mensen beslissen.
 
 | # | Pagina | Besluit en tekst |
 |---|---|---|
-| E1 | p13, lead | {~~«Naast de evaluatie achteraf geeft dat signalen tijdens de wedstrijd: vroeg en gastvrij bijsturen, en leren van wat goed gaat.»~>«…: op groepsniveau, niet herleidbaar tot personen. Zo zie je of gastvrije interventies werken, en krijgen [stewards](→ p21) tijdens de wedstrijd een signaal om vroeg en gastvrij bij te sturen.»~~} |
+| E1 | p13, lead | {~~«Naast de evaluatie achteraf geeft dat signalen tijdens de wedstrijd: vroeg en gastvrij bijsturen, en leren van wat goed gaat.»~>«…: op groepsniveau, niet herleidbaar tot personen. Zo zie je of gastvrije interventies werken, en krijgen [stewards](→ p20) tijdens de wedstrijd een signaal om vroeg en gastvrij bij te sturen.»~~} |
 | E2 | p13, blok «Proactief handelen» | {~~«Bijvoorbeeld via een steward, de omroep of een LED-boodschap.»~>«Het dashboard signaleert, mensen beslissen: een steward, de omroep of een LED-boodschap.»~~} |
 | E3 | p13, slogan | {--«Het publiek is een sensor.»--} verwijderd |
 | E4 | p14, (i) Privacy by design | {++«Meet de groep, niet het individu. … geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»++} *(«hoeft»: bewaren kan technisch wel; ontwerpkeuze)* |
-| E5 | {~~p15~>demo-dashboard (popup p13/p14)~~}, voetregel | {++«Het dashboard toont de stemming per vak, geen oordeel over de mensen in dat vak.»++} |
+| E5 | demo-dashboard (popup p13/p14), voetregel | «Het dashboard toont de stemming per vak, geen oordeel over de mensen in dat vak.» |
 | E6 | p03, (i) bij de definitie | {++«Je kunt veiligheid op twee manieren zien: veiligheid ván risico's, door beheersing, en veiligheid óm samen een goede wedstrijd te maken, door er zelf vorm aan te geven. Positieve veiligheid hoort bij de tweede.»++} |
 | E7 | p05, popup «Gastvrijheid als instrument» | {++Kop «De prijs van veiligheid» · «Collectieve maatregelen leggen de last van een kleine groep bij iedereen; gerichte maatregelen vragen dat je personen herkent. Positieve veiligheid richt zich vooral op wat je aan de voorkant kunt bereiken: de meerderheid draagt de norm die de minderheid corrigeert, en meten op groepsniveau laat zien of dat werkt. Het neemt de noodzaak van repressieve maatregelen niet weg, maar kan de omvang ervan wel beperken.»++} |
 | E8 | p05, popup, deel «De dam» | {++«Weerstand groeit vooral waar inspraak ontbreekt. Wie supporters zeggenschap geeft, neemt een deel van die weerstand weg.»++} |
-| E9 | p23, ontwerpprincipe hekken/signaalrood | Weggelaten (besluit gebruiker) |
-| E10 | p23, lead | {~~«onbewust stuurt naar»~>«uitnodigt tot»~~} |
+| E9 | p22, ontwerpprincipe hekken/signaalrood | Weggelaten (besluit gebruiker) |
+| E10 | p22, lead | {~~«onbewust stuurt naar»~>«uitnodigt tot»~~} |
 | E11 | p08, (i) publiciteitstoets | Weggelaten (besluit gebruiker) |
-| E12 | p21, kader «Kansen» | {++«Training en bewustwording passen er het best bij: ze versterken de eigen verantwoordelijkheid.»++} |
+| E12 | p20, kader «Kansen» | {++«Training en bewustwording passen er het best bij: ze versterken de eigen verantwoordelijkheid.»++} |
 
 **Niet meegenomen:** historische voorbeelden (Vriezenveen, Houten, Pont-de-l'Arche), strategie-indeling (eventueel later in het canvas), het 10%/90%-cijfer (geen bron).
 **Besluit monitoring:** het dashboard signaleert, mensen beslissen (geen automatische real-time sturing).
@@ -148,14 +171,14 @@ Bron: kritische ethische reflectie op GRASS (document onderzoeksteam; auteur bev
 |---|---|---|---|
 | Causale netwerken | p09 | Diagnose WP1; hulpmiddel; focusgroep stewards opgezet | Michael de Louwere, Danny Plass-Oude Bos, Brenda Groen |
 | Guest journey | p11–12 | Uitgewerkt; enquête in plan van aanpak | Tessa Maassen, Brenda Groen |
-| Monitoring | {~~p13–15~>p13–14~~} | Technische haalbaarheid getoetst | Evander van Wolfswinkel, Dongying Wang, Wouter Teeuw |
-| Rookvrij stadion | p16–20 | Enquête afgerond; video's gemaakt, effect niet gemeten | Studenten Smart Solutions; begeleiding Justin Meerenburgh, Danny Plass-Oude Bos; namen studenten |
-| Stewards en melden | p21–22 | Focusgroep opgezet; meldconcepten nog niet in gebruik | Michael de Louwere |
-| Interieur | p23–26 | Ontwerpconcepten | Brenda Groen, Justin Meerenburgh |
-| Fan-interactie | p27–28 | Concepten, getoond in demo's; KNVB-regels nog niet helder | Alejandro Moreno Celleri, met Sorama |
-| Interventiecanvas | p30–31 | Afgerond (2026) | C. Kaptein |
+| Monitoring | p13–14 | Technische haalbaarheid getoetst | Evander van Wolfswinkel, Dongying Wang, Wouter Teeuw |
+| Rookvrij stadion | p15–19 | Enquête afgerond; video's gemaakt, effect niet gemeten | Studenten Smart Solutions; begeleiding Justin Meerenburgh, Danny Plass-Oude Bos; namen studenten |
+| Stewards en melden | p20–21 | Focusgroep opgezet; meldconcepten nog niet in gebruik | Michael de Louwere |
+| Interieur | p22–25 | Ontwerpconcepten | Brenda Groen, Justin Meerenburgh |
+| Fan-interactie | p26–27 | Concepten, getoond in demo's; KNVB-regels nog niet helder | Alejandro Moreno Celleri, met Sorama |
+| Interventiecanvas | p29–30 | Afgerond (2026) | C. Kaptein |
 
-Opgeruimd: tekstlink «Over het onderzoek» (p18), knop en popup «Over het onderzoek» (p20), knop en popup «Zo zijn de video's gemaakt» (p17, inhoud nu onder Rookvrij), knop en popup «Over het onderzoek» (p30, inhoud nu onder Interventiecanvas). Verschoven om ruimte te maken: doorlinks p09 en p23 naast de knop; p16 slogan op één regel; p21 kader iets hoger, notitie naast de knop.
+Opgeruimd: tekstlink «Over het onderzoek» (p17), knop en popup «Over het onderzoek» (p19), knop en popup «Zo zijn de video's gemaakt» (p16, inhoud nu onder Rookvrij), knop en popup «Over het onderzoek» (p29, inhoud nu onder Interventiecanvas). Verschoven om ruimte te maken: doorlinks p09 en p22 naast de knop; p15 slogan op één regel; p20 kader iets hoger, notitie naast de knop.
 
 **Te controleren / aan te vullen**
 - [ ] Monitoring: «getraind op bestaande, open crowd-audio; leert bij op eigen stadiondata» klopt nog? (eerder open punt: getraind op eigen stadionaudio?)
@@ -164,7 +187,7 @@ Opgeruimd: tekstlink «Over het onderzoek» (p18), knop en popup «Over het onde
 - [ ] Interieur: ontwerpers van de drie clubconcepten; bronvermelding posters (jaar).
 - [ ] Fan-interactie: bron (rapport/demo) en jaar; «getest binnen het Sorama-ecosysteem» akkoord voor publicatie?
 - [ ] Causale netwerken en stewards: jaartal WP1-documenten (nu 2025).
-- [x] p34: De Boer e.a. (2013) en Pijls e.a. (2019, 2023) toegevoegd (v19).
+- [x] p33: De Boer e.a. (2013) en Pijls e.a. (2019, 2023) toegevoegd (v19).
 
 ### Bron Wolsink e.a. (2023) · *(doorgevoerd in de HTML, v18; p06 in de popup)*
 Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van voetbalrellen leren: Een onderzoek naar modern voetbalgeweld en de tekortkomingen van en kansen voor de aanpak*. Bureau Beke, in opdracht van de Nationale Politie.
@@ -176,8 +199,8 @@ Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van v
 |---|---|---|
 | p05 | popup «Gastvrijheid als instrument», onder «De prijs van veiligheid» | {++«Gastvrijheid als minder doen werkt niet: onderzoek naar het voetbalgeweld na corona laat zien dat met minder maatregelen ook de alertheid verdween (Wolsink e.a., 2023). Positieve veiligheid vraagt juist structurele inspanning: gastvrijheid als actief ontwerp.»++} |
 | p06 | popup «Zelfde fans, ander optreden» (Euro 2004), of (i) | {++Een aanpak die op personen is gericht, is nooit genoeg, omdat groepsprocessen een belangrijke rol spelen (Wolsink e.a., 2023, p. 63).++} |
-| p21 | (i) bij «Weerstand voorkomen» | {++Ongetrainde stewards ervaren moeite om adequaat op te treden (Wolsink e.a., 2023, p. 29).++} |
-| p34 | Literatuur en beleid | {++Volledige verwijzing (zie boven)++} |
+| p20 | (i) bij «Weerstand voorkomen» | {++Ongetrainde stewards ervaren moeite om adequaat op te treden (Wolsink e.a., 2023, p. 29).++} |
+| p33 | Literatuur en beleid | {++Volledige verwijzing (zie boven)++} |
 | p03 | — | Bewust **niet** gebruikt: botst direct met «minder generieke beperkende maatregelen»; het verschil in route (weren van relschoppers tegenover een verschuivende norm) staat al in de nuance-notitie bij §1 Kernformuleringen. |
 
 - [x] Paginanummers en bewering gecontroleerd (gebruiker, 02-12).
@@ -199,26 +222,26 @@ Wolsink, J., Torre, E. van der, Esseveldt, J. van, & Ferwerda, H. (2023). *Van v
 - p12 · Wat maakt of breekt de beleving? — *Hoe*
 - p13 · Monitoring: sfeer meetbaar maken — *Wat · Monitoring*
 - p14 · Audio monitoring: hoe werkt het? — *Wat · Monitoring*
-- {--p15 · Live sentimentdashboard — *Wat · Monitoring*--} {>>p15 vervalt als pagina; het dashboard blijft alleen bereikbaar via de popups op p13 en p14. De pagina's erna schuiven één nummer op (p16 → p15 … p34 → p33).<<}
-- p16 · Samen naar een rookvrij stadion — *Wat · Rookvrij*
-- p17 · Bewustzijnsvideo: roken — *Wat · Rookvrij*
-- p18 · Hoe denken supporters over roken en het rookverbod? — *Wat · Rookvrij*
-- p19 · Stille ergernis op de tribune — *Wat · Rookvrij*
-- p20 · Bekend met het verbod betekent niet mee eens — *Wat · Rookvrij*
-- p21 · Stewards als gastheer — *Wat · Stewards*
-- p22 · Meld wat er gebeurt tijdens de wedstrijd — *Wat · Stewards*
-- p23 · Interieur — *Wat · Interieur*
-- p24 · De Rode Draad (FC Twente) — *Wat · Clubconcepten*
-- p25 · De Adelaarsroute (Go Ahead Eagles) — *Wat · Clubconcepten*
-- p26 · Verbinding (Heracles Almelo) — *Wat · Clubconcepten*
-- p27 · Geef positief gedrag een podium — *Wat · Fan-interactie*
-- p28 · Vier interventieconcepten — *Wat · Fan-interactie*
-- p29 · Zo begin je — *Aan de slag*
-- p30 · Canvas positieve veiligheid — *Aan de slag*
-- p31 · Evaluatiecanvas invullen — *Aan de slag*
-- p32 · Samen voor een gastvrij en veilig stadion — *Wie*
-- p33 · De onderzoekers — *Wie*
-- p34 · Projecten, publicaties en auteurs — *Wie*
+-
+- p15 · Samen naar een rookvrij stadion — *Wat · Rookvrij*
+- p16 · Bewustzijnsvideo: roken — *Wat · Rookvrij*
+- p17 · Hoe denken supporters over roken en het rookverbod? — *Wat · Rookvrij*
+- p18 · Stille ergernis op de tribune — *Wat · Rookvrij*
+- p19 · Bekend met het verbod betekent niet mee eens — *Wat · Rookvrij*
+- p20 · Stewards als gastheer — *Wat · Stewards*
+- p21 · Meld wat er gebeurt tijdens de wedstrijd — *Wat · Stewards*
+- p22 · Interieur — *Wat · Interieur*
+- p23 · De Rode Draad (FC Twente) — *Wat · Clubconcepten*
+- p24 · De Adelaarsroute (Go Ahead Eagles) — *Wat · Clubconcepten*
+- p25 · Verbinding (Heracles Almelo) — *Wat · Clubconcepten*
+- p26 · Geef positief gedrag een podium — *Wat · Fan-interactie*
+- p27 · Vier interventieconcepten — *Wat · Fan-interactie*
+- p28 · Zo begin je — *Aan de slag*
+- p29 · Canvas positieve veiligheid — *Aan de slag*
+- p30 · Evaluatiecanvas invullen — *Aan de slag*
+- p31 · Samen voor een gastvrij en veilig stadion — *Wie*
+- p32 · De onderzoekers — *Wie*
+- p33 · Projecten, publicaties en auteurs — *Wie*
 
 ---
 
@@ -244,19 +267,19 @@ Het miniatuurstadion als interactieve inhoudsopgave.
 #### Interactie en verborgen inhoud
 **Pins (hotspots) met labels** op het stadion; elke pin heeft een tooltip en springt naar een pagina. **Rookvrij-sticker** op de muur onder «Vanzelfsprekend» → rookenquête. De stadionfoto zoomt langzaam (30 s).
 - **Tooltips:**
-  - «Interventiecanvas»: «Interventiecanvas → pagina 28»
-  - «Stewardtraining»: «Stewardtraining: stewards als gastheren → pagina 19»
-  - «Fan-interactie»: «Scorebord: audio-gamificatie → pagina 26»
+  - «Interventiecanvas»: «Interventiecanvas → pagina 27»
+  - «Stewardtraining»: «Stewardtraining: stewards als gastheren → pagina 18»
+  - «Fan-interactie»: «Scorebord: audio-gamificatie → pagina 25»
   - «Communicatie»: «Campagne maakt de norm zichtbaar → pagina 10» *(v18)*
   - «Audio opnemen»: «Microfoons per tribune: hoe werkt het? → pagina 12»
   - «Monitoring»: «Monitoring: sfeer meetbaar maken → pagina 11»
   - «Rookvrij stadion»: «Tribune: samen naar een rookvrij stadion → pagina 14»
-  - «Interieur»: «Vak 317-318: interieurontwerp → pagina 21»
+  - «Interieur»: «Vak 317-318: interieurontwerp → pagina 20»
   - «Rivier en dam»: «Gewenst gedrag vanzelfsprekend: de rivier en de dam → pagina 4»
   - «Guest journey»: «Supporters: de guest journey → pagina 9»
-  - «Meldinstrument»: «Steward: meld wat er gebeurt → pagina 20»
+  - «Meldinstrument»: «Steward: meld wat er gebeurt → pagina 19»
   - «Gewenst gedrag»: «Gewenst gedrag: positieve veiligheid → pagina 3»
-  - «Rookenquête»: «Rookvrij stadion: de rookenquête onder supporters → pagina 16»
+  - «Rookenquête»: «Rookvrij stadion: de rookenquête onder supporters → pagina 15»
 
 #### Links (uit)
 - «Start het magazine →» → p02
@@ -289,7 +312,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 
 **Kernboodschap:** GRASS ontwikkelt met de clubs interventies die uitnodigen tot gewenst gedrag, naast handhaving, omdat alleen handhaving weerstand kan oproepen.
 
-**Verhaal:** Opent het «Waarom»: de afkorting, het probleem (harde handhaving → weerstand → minder beleving en bezoekers) en het doel. De spiraal laat zien hoe een negatieve spiraal van controle kan omslaan in een positieve spiraal. Het blok «Meer weten?» nodigt uit verder te lezen en verwijst naar de visie (p03), de aanpak (p08), het canvas (p30) en naar de mensen achter het project (p32–p34). Leidt naar de definitie (p03).
+**Verhaal:** Opent het «Waarom»: de afkorting, het probleem (harde handhaving → weerstand → minder beleving en bezoekers) en het doel. De spiraal laat zien hoe een negatieve spiraal van controle kan omslaan in een positieve spiraal. Het blok «Meer weten?» nodigt uit verder te lezen en verwijst naar de visie (p03), de aanpak (p08), het canvas (p29) en naar de mensen achter het project (p31–p33). Leidt naar de definitie (p03).
 
 #### Inhoud (letterlijk)
 - «Waarom» · «Over het project» · «Waar staat GRASS voor?» · «G Gastvrij» · «R Respectvol» · «A gedrAg» · «S Supporters» · «S Stadions» · «De uitdaging»
@@ -305,9 +328,9 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - «Beter gedrag, betere sfeer»
 - «Draai de spiraal om ↻» · 
 - «Meer weten over positieve veiligheid?»
-- «Wat is positieve veiligheid? →» (p03) · «Ontwerpen voor gewenst gedrag →» (p08) · «Aan de slag met het evaluatiecanvas →» (p30)
-- «Wie zitten erachter?» · «De partners →» (p32) · «De onderzoekers →» (p33) · «Projecten en publicaties →» (p34)
-- Logostrook (klein, grijswaarden, klikbaar → p32): Saxion · Windesheim · Heracles Almelo · FC Twente · Go Ahead Eagles
+- «Wat is positieve veiligheid? →» (p03) · «Ontwerpen voor gewenst gedrag →» (p08) · «Aan de slag met het evaluatiecanvas →» (p29)
+- «Wie zitten erachter?» · «De partners →» (p31) · «De onderzoekers →» (p32) · «Projecten en publicaties →» (p33)
+- Logostrook (klein, grijswaarden, klikbaar → p31): Saxion · Windesheim · Heracles Almelo · FC Twente · Go Ahead Eagles
 - «Mogelijk gemaakt door Regieorgaan SIA (RAAK-mkb), met hogescholen, clubs en partners»
 
 #### Interactie en verborgen inhoud
@@ -315,9 +338,9 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 
 #### Links (uit)
 - «Monitoren Sentiment en groepsgedrag op de tribune meten met technologi» → p13
-- «Betrekken Fans interactief betrekken om de fanbeleving te verhogen» → p27
+- «Betrekken Fans interactief betrekken om de fanbeleving te verhogen» → p26
 - «Nudgen Gedrag positief en niet-dwingend sturen» → p10
-- «Mogelijk gemaakt door SIA (RAAK-mkb), met hogescholen, clubs en partne» → p32
+- «Mogelijk gemaakt door SIA (RAAK-mkb), met hogescholen, clubs en partne» → p31
 
 #### Media
 - Geen.
@@ -328,7 +351,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - Partners.md (financier SIA, RAAK-mkb)
 
 #### Open punten
-- [x] Punt 1: blok «Meer weten?» en logostrook doorgevoerd. Nog open: (a) blok «Meer weten?» met links naar p03/p08/p30 en p32–p34; (b) kleine logostrook van hogescholen en clubs → p32; (c) contactpersoon/projectleider met e-mail (aanleveren); (d) projectwebsite of Publinova-pagina (aanleveren).
+- [x] Punt 1: blok «Meer weten?» en logostrook doorgevoerd. Nog open: (a) blok «Meer weten?» met links naar p03/p08/p29 en p31–p33; (b) kleine logostrook van hogescholen en clubs → p31; (c) contactpersoon/projectleider met e-mail (aanleveren); (d) projectwebsite of Publinova-pagina (aanleveren).
 - [ ] «Aanpak»-kaarten (monitoren, betrekken, nudgen) vervallen; dit staat nu uitgewerkt op p08.
 - [ ] Stappen van de negatieve spiraal zijn een samenvatting van Project description.md en de rivier/dam-tekst: ter review.
 
@@ -378,7 +401,6 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - **Popup** «Bouwsteen 05 · Focus op gewenst gedrag & herstel» (via «05 Gewenst gedrag»):
   - «Verschuif de aandacht van alleen verbieden en straffen naar het zichtbaar stimuleren en belonen van gewenst gedrag, met oog voor herstelgesprekken of positieve alternatieven als het toch misgaat.»
   - «→ Ontwerpen voor gewenst gedrag»
-- 
   - «Positieve veiligheid begint niet bij één maatregel, maar bij overzicht. Een schets dwingt je een stap terug te zetten: hoe hangen gastvrijheid, communicatie, monitoring en gedrag in het stadion met elkaar samen?»
   - «Het uitgewerkte beeld is één invulling van dat geheel. De schets is een uitnodiging: pak pen en papier en schets je eigen stadion . Waar stroomt gewenst gedrag vanzelf, als een rivier? En waar ontstaat een dam?»
   - «Naar de rivier en de dam →»
@@ -409,7 +431,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
 - [ ] «Wat is nieuw»: stelling «in beleid bekend, in de praktijk van Nederlandse clubs nog niet ingevoerd» onderbouwen met de interviews.
 - [ ] Punt 6: bouwstenen groter op de pagina (ruimte van het vervallen kernboodschap-blok); korte omschrijving zichtbaar op de kaart, uitleg in de popup.
 - [ ] Punt 5: de definitie staat alleen op p03; de inhoudelijke herhaling zat in de kernboodschap (vervalt).
-- [ ] Volledige literatuurverwijzing Schuilenburg & Van Steden aanleveren en op p34 opnemen; tot dan geen auteursnamen op de pagina.
+- [ ] Volledige literatuurverwijzing Schuilenburg & Van Steden aanleveren en op p33 opnemen; tot dan geen auteursnamen op de pagina.
 - [ ] Menutitel «Positieve veiligheid» wijkt af van de paginatitel «Wat is positieve veiligheid?»: welke geldt?
 
 #### Wijzigingslog
@@ -495,7 +517,7 @@ Het probleem, de visie en het kernidee: gastvrijheid als instrument voor veiligh
   - «De prijs van veiligheid» · «Collectieve maatregelen leggen de last van een kleine groep bij iedereen; gerichte maatregelen vragen dat je personen herkent. Positieve veiligheid richt zich vooral op wat je aan de voorkant kunt bereiken: de meerderheid draagt de norm die de minderheid corrigeert, en meten op groepsniveau laat zien of dat werkt. Het neemt de noodzaak van repressieve maatregelen niet weg, maar kan de omvang ervan wel beperken.» *(E7, al in de HTML)*
   - Onder «De prijs van veiligheid»: «Gastvrijheid als minder doen werkt niet: onderzoek naar het voetbalgeweld na corona laat zien dat met minder maatregelen ook de alertheid verdween (Wolsink e.a., 2023). Positieve veiligheid vraagt juist structurele inspanning: gastvrijheid als actief ontwerp.» *(v18)*
 #### Links (uit)
-- «Positief gedrag bekrachtigen met fan-interactie →» → p27 (onderaan, als doorlink) *(v22)*
+- «Positief gedrag bekrachtigen met fan-interactie →» → p26 (onderaan, als doorlink) *(v22)*
 
 #### Media
 - `rivier.jpg`, `dam.jpg` · CVD_GRASS-pitch.pptx, dia 2–3 · alt: «Getekende rivier die vrij door het landschap stroomt» / «Getekende stuwdam waartegen het water opbeukt»
@@ -596,7 +618,7 @@ Van visie naar aanpak: hoe gedrag ontstaat en verandert (twee routes), vier wege
 
 **Kernboodschap:** Gedrag ontstaat langs twee routes: bewust (openstaan → begrijpen, willen, kunnen → doen → volhouden) en automatisch (gewoonte en omgeving → doen). Wie volhoudt, maakt van nieuw gedrag een gewoonte.
 
-**Verhaal:** Hubpagina aan het begin van «Hoe». Eigen vorm van het gedragsmodel van Balm, aangevuld met een automatische route voor routines en onbewust gedrag. Elke stap verwijst naar de pagina's waar je die stap beïnvloedt. Rookvrij (p16) is het voorbeeld dat alle fasen doorloopt. Leidt naar Ontwerpen voor gewenst gedrag (p08).
+**Verhaal:** Hubpagina aan het begin van «Hoe». Eigen vorm van het gedragsmodel van Balm, aangevuld met een automatische route voor routines en onbewust gedrag. Elke stap verwijst naar de pagina's waar je die stap beïnvloedt. Rookvrij (p15) is het voorbeeld dat alle fasen doorloopt. Leidt naar Ontwerpen voor gewenst gedrag (p08).
 
 #### Inhoud (letterlijk)
 - «Hoe» · «Gedrag» · «Hoe ontstaat en verandert gedrag?» (accent: «verandert»)
@@ -610,17 +632,17 @@ Van visie naar aanpak: hoe gedrag ontstaat en verandert (twee routes), vier wege
 
 #### Interactie en verborgen inhoud
 Klik op een stap; het paneel toont:
-- Openstaan («Bewuste route · 1»): «Supporters moeten eerst zien dat er iets speelt, en dat het hen aangaat.» → Bewustzijnsvideo (p17), Campagne (p10)
+- Openstaan («Bewuste route · 1»): «Supporters moeten eerst zien dat er iets speelt, en dat het hen aangaat.» → Bewustzijnsvideo (p16), Campagne (p10)
 - Begrijpen («Bewuste route · 2»): «Ze weten wat er van hen verwacht wordt, en waarom.» → Campagne (p10), Guest journey (p11)
 - Willen («Bewuste route · 2»): «Ze willen het zelf: omdat de groep het doet en de club het waard is.» → De rivier en de dam (p05), De kracht van de groep (p06), Beleving (p12)
-- Kunnen («Bewuste route · 2»): «De omgeving maakt het gewenste gedrag makkelijk.» → Ontwerpen (p08), Interieur (p23)
-- Doen («Beide routes»): «Het gedrag zelf, op het moment in het stadion. Steun het daar: met een steward, een seintje of een spel.» → Stewards (p21), Fan-interactie (p27)
+- Kunnen («Bewuste route · 2»): «De omgeving maakt het gewenste gedrag makkelijk.» → Ontwerpen (p08), Interieur (p22)
+- Doen («Beide routes»): «Het gedrag zelf, op het moment in het stadion. Steun het daar: met een steward, een seintje of een spel.» → Stewards (p20), Fan-interactie (p26)
 - Volhouden («Bewuste route · 4»): «Gedrag beklijft pas als de boodschap elke wedstrijd terugkomt. Dan wordt het een nieuwe gewoonte.» → Campagne: continuïteit (p10), Monitoring (p13)
-- Gewoonte en omgeving («Automatische route»): «Veel gedrag gaat vanzelf: uit gewoonte, door de inrichting of omdat anderen het ook doen. Wie de omgeving ontwerpt, stuurt zonder dat iemand hoeft na te denken.» → Ontwerpen (p08), Guest journey (p11), Interieur (p23)
+- Gewoonte en omgeving («Automatische route»): «Veel gedrag gaat vanzelf: uit gewoonte, door de inrichting of omdat anderen het ook doen. Wie de omgeving ontwerpt, stuurt zonder dat iemand hoeft na te denken.» → Ontwerpen (p08), Guest journey (p11), Interieur (p22)
 - (i): «Naar het gedragsmodel van Marcel Balm (2021): openstaan, begrijpen, willen en kunnen, doen en volhouden, binnen de fysieke en sociale omgeving. In eigen vorm, aangevuld met een automatische route voor gewoontegedrag.»
 
 #### Links (uit)
-- p05, p06, p08, p10, p11, p12, p13, p16, p17, p21, p23, p27 (zie hierboven)
+- p05, p06, p08, p10, p11, p12, p13, p15, p16, p20, p22, p26 (zie hierboven)
 
 #### Media
 - Schema in HTML/SVG (eigen vorm; de afbeelding van Balm is niet overgenomen vanwege auteursrecht).
@@ -713,15 +735,15 @@ Klik op een stap; het paneel toont:
   - «Context bepaalt de mix: stem de interventies af op het type wedstrijd, van familiewedstrijd tot risicowedstrijd.»
 
 #### Links (uit)
-- «Interieur →» → p23
-- «Clubconcepten →» → p24
+- «Interieur →» → p22
+- «Clubconcepten →» → p23
 - «Stadionbeleving →» → p12
 - «Monitoring →» → p13
-- «Meldinstrument →» → p22
-- «Fan-interactie →» → p27
+- «Meldinstrument →» → p21
+- «Fan-interactie →» → p26
 - «Communicatie →» → p10
-- «Rookvrij →» → p16
-- «Stewards →» → p21
+- «Rookvrij →» → p15
+- «Stewards →» → p20
 
 #### Media
 - Geen.
@@ -737,7 +759,7 @@ Klik op een stap; het paneel toont:
 - [ ] Titel gewijzigd in «Ontwerpen voor gewenst gedrag» (keuze 2026-11-30); ook de linklabels op p03 en p06 aangepast.
 - [ ] Het cijfer «97% menselijke factor» uit het voorstel is weggelaten (net als bij p06: geen exacte cijfers). Akkoord?
 - [ ] Volledige versie van het interactieve raamwerk als bijlage bereikbaar maken?
-- [ ] Literatuurgegevens De Boer e.a. (2013) controleren en op p34 opnemen.
+- [ ] Literatuurgegevens De Boer e.a. (2013) controleren en op p33 opnemen.
 
 #### Wijzigingslog
 - 2026-11-30 · Titel «Ontwerpen voor gewenst gedrag»; layoutvoorstel assen, paneel en kleuren *(doorgevoerd in de HTML)*
@@ -749,7 +771,7 @@ Klik op een stap; het paneel toont:
 
 **Kernboodschap:** Een causaal netwerk is gereedschap: het helpt aangrijpingspunten te vinden, een gedeeld beeld te maken en aannames bespreekbaar te maken. Het is een hulpmiddel, geen bewezen model.
 
-**Verhaal:** Tweede pagina van «Hoe». Links: wat een causaal netwerk is en waarvoor je het gebruikt (drie functies), met de kanttekening «hulpmiddel, geen bewezen model». Rechts (v24): de stadionkaart met het uitgebreide netwerk; de twee WP1-netwerken staan onder «Over het onderzoek». Voorheen: de twee GRASS-netwerken als kaarten met doorkijkjes. Elke kaart opent het interactieve netwerk in een grote popup. Onderaan de volgende stap: de pijlen rond stewards toetsen (→ p21).
+**Verhaal:** Tweede pagina van «Hoe». Links: wat een causaal netwerk is en waarvoor je het gebruikt (drie functies), met de kanttekening «hulpmiddel, geen bewezen model». Rechts (v24): de stadionkaart met het uitgebreide netwerk; de twee WP1-netwerken staan onder «Over het onderzoek». Voorheen: de twee GRASS-netwerken als kaarten met doorkijkjes. Elke kaart opent het interactieve netwerk in een grote popup. Onderaan de volgende stap: de pijlen rond stewards toetsen (→ p20).
 
 #### Inhoud (letterlijk)
 - «Hoe» · «Causaal netwerk»
@@ -774,7 +796,7 @@ Klik op een stap; het paneel toont:
 - **Popups (formaat xl)** `p09-roken`, `p09-pos`, `p09-neg`: interactieve netwerkviewer (`netwerken/index.html#roken`, `#ongewenst-gedrag/positief`, `#ongewenst-gedrag/negatief`). De viewer laadt pas bij openen en stopt bij sluiten. In de viewer: tabbladen per netwerk, wissel positief/negatief, zoeken, zoomen, klik op een knooppunt voor «wordt beïnvloed door» en «beïnvloedt». In het zijpaneel: «Hulpmiddel, geen bewezen model. Elke pijl is een bewering om te bespreken, te toetsen of te weerleggen.»
 
 #### Links (uit)
-- «Stewards →» → p21
+- «Stewards →» → p20
 
 #### Media
 - `netwerken/index.html` (viewer), `netwerken/data/roken.json|.js`, `netwerken/data/ongewenst-gedrag.json|.js`. De `.js`-varianten laden de data ook bij openen via dubbelklik (file://); de `.json` blijven de bron. b.sh kopieert de map naar de dist.
@@ -794,7 +816,7 @@ Klik op een stap; het paneel toont:
 #### Verwijderd bij herinrichting
 - Tabs «Positief netwerk» / «Negatief netwerk» met de bijbehorende teksten, het decoratieve bolletjesnetwerk en de oude les («Veiligheid is in een club over veel afdelingen…»).
 - Accordeon «De 3 pijlers» (aanpak vanuit het hele netwerk, fan-participatie, proactieve communicatie). {>>Voorstel: de pijler «proactieve communicatie» als opstap in de lead van p10 noemen, zodat de brug naar Campagne blijft.<<}
-- Popup «Kerngedachte». Dit citaat is de conclusie van de WP1-diagnose rookvrij stadion. {++Voorstel: opnemen op p16 (Rookvrij), als popup of slotzin.++}
+- Popup «Kerngedachte». Dit citaat is de conclusie van de WP1-diagnose rookvrij stadion. {++Voorstel: opnemen op p15 (Rookvrij), als popup of slotzin.++}
 
 #### Open punten
 - [ ] Wie hebben het uitgebreide netwerk (explorer v8) gemaakt? Nodig voor «Wie» in «Over het onderzoek».
@@ -814,7 +836,7 @@ Klik op een stap; het paneel toont:
 
 **Kernboodschap:** Een campagne werkt pas als supporters overal hetzelfde verhaal tegenkomen. Elke C beantwoordt een eigen vraag: de boodschap (consistentie), de herkenbaarheid (coherentie), de tijd (continuïteit) en de taakverdeling (complementariteit).
 
-**Verhaal:** Werkt de pijler «proactieve communicatie» uit. De pagina gaat niet over tijd als geheel, maar continuïteit voegt die dimensie toe: gedrag verandert niet in één wedstrijd (zie Volhouden op p07). Complementariteit koppelt elk middel aan een fase uit p07 (video → openstaan, borden → kunnen, stewards → doen). Voorbeelden uit de rookvrij-campagne (p16). Leidt naar de guest journey (p11).
+**Verhaal:** Werkt de pijler «proactieve communicatie» uit. De pagina gaat niet over tijd als geheel, maar continuïteit voegt die dimensie toe: gedrag verandert niet in één wedstrijd (zie Volhouden op p07). Complementariteit koppelt elk middel aan een fase uit p07 (video → openstaan, borden → kunnen, stewards → doen). Voorbeelden uit de rookvrij-campagne (p15). Leidt naar de guest journey (p11).
 
 #### Inhoud (letterlijk)
 - «Hoe» · «Het 4C-model» · «Campagne»
@@ -917,7 +939,7 @@ Klik op een stap; het paneel toont:
   - «4»: «4 veiligheidsscenario’s»
 
 #### Links (uit)
-- «→ Enquête» → p18
+- «→ Enquête» → p17
 - «leren van wat goed ging →» → p13
 - Paginanavigatie: «De reis» → p11 · «Stadionbeleving» → p12
 
@@ -1090,8 +1112,8 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 #### Links (uit)
 - «Hoe werkt het? →» → p14
-- «Demo dashboard →» → popup met de live demo ({~~p15~>losse asset `media/demo-dashboard.html`~~}, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
-- woord «stewards» in de inleiding → p21 *(v21; vervangt de knop «Wat heeft de veiligheidsorganisatie eraan? →», die is verwijderd)*
+- «Demo dashboard →» → popup met de live demo (tool `tools/demo-dashboard/`, geschaald; laadt bij openen, stopt bij sluiten) *(v21)*
+- woord «stewards» in de inleiding → p20 *(v21; vervangt de knop «Wat heeft de veiligheidsorganisatie eraan? →», die is verwijderd)*
 
 #### Media
 - Geen.
@@ -1154,7 +1176,7 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
   - «Privacy by design: geluid, geen gesprekken ⓘ»: «Meet de groep, niet het individu. Het systeem analyseert het geluid van de massa, niet wat mensen zeggen: geen spraakherkenning en geen koppeling met camera- of ticketgegevens. Er hoeft geen opname bewaard te worden: een sentimentscore per seconde volstaat. De data is bedoeld voor sfeer en evaluatie, niet voor opsporing.»
 
 #### Links (uit)
-- «Demo dashboard →» → popup met de live demo ({~~p15~>losse asset `media/demo-dashboard.html`~~}) *(v21)*
+- «Demo dashboard →» → popup met de live demo (tool `tools/demo-dashboard/`) *(v21)*
 
 #### Media
 - `stadion-microfoons.png` · alt: «Stadion met microfoons per tribune»
@@ -1168,15 +1190,15 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 #### Open punten
 - [ ] Bronvermelding EfficientNet toevoegen aan het magazine?
 
-### p15 · Live sentimentdashboard
+### Tool · Demo-dashboard (voorheen p15) · `tools/demo-dashboard/`
 
-`pages/15-live-dashboard.html` · Menutitel: «Live dashboard (demo)» · Status: {~~review~>vervalt als pagina~~}
+`tool-src/demo-dashboard.html` · geen menu-item · Status: tool (v27)
 
-{>>p15 vervalt als pagina in het magazine (geen menu-item, geen eigen paginanummer, niet bereikbaar met ←/→). De inhoud hieronder blijft de bron voor het demo-dashboard in de popups «Demo dashboard →» op p13 en p14: het wordt een losse asset `media/demo-dashboard.html` (zelfde widget, zonder bovenbalk en zonder «Over het onderzoek»-tab). De voetregel met «Gesimuleerde data» en E5 blijft in die asset staan.<<}
+
 
 **Kernboodschap:** Een gesimuleerd dashboard laat zien hoe sentiment per vak en events (goal, spanning) live zichtbaar worden.
 
-**Verhaal:** Maakt monitoring tastbaar: bezoekers spelen zelf met vakken, events en de tijdlijn. De melding bij oplopende spanning («steward, omroep of LED-boodschap») laat zien hoe gastvrij bijsturen werkt. {--Sluit het hoofdstuk Monitoring af; daarna volgt Rookvrij (p16).--}
+**Verhaal:** Maakt monitoring tastbaar: bezoekers spelen zelf met vakken, events en de tijdlijn. De melding bij oplopende spanning («steward, omroep of LED-boodschap») laat zien hoe gastvrij bijsturen werkt. {--Sluit het hoofdstuk Monitoring af; daarna volgt Rookvrij (p15).--}
 
 #### Inhoud (letterlijk)
 - «Wat · Monitoring · Interactieve demo Live sentimentdashboard»
@@ -1209,13 +1231,13 @@ Sfeer meetbaar maken om vroeg bij te sturen en te leren van wat werkt.
 
 Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 
-### p16 · Samen naar een rookvrij stadion
+### p15 · Samen naar een rookvrij stadion
 
-`pages/16-rookvrij.html` · Menutitel: «Samen naar een rookvrij stadion» · Status: concept
+`pages/15-rookvrij.html` · Menutitel: «Samen naar een rookvrij stadion» · Status: concept
 
 **Kernboodschap:** Minder roken vraagt een mentaliteitsverandering met een geïntegreerde campagne; alleen repressie is niet voldoende.
 
-**Verhaal:** Opent het hoofdstuk Rookvrij als voorbeeld van positieve veiligheid in de praktijk. De bouwstenen van de campagne (landelijke consistentie, publieksinzicht, verbindende communicatie, signalering, draagvlak) sluiten aan op het 4C-model (p10). Leidt naar de bewustzijnsvideo (p17) en de enquête (p18).
+**Verhaal:** Opent het hoofdstuk Rookvrij als voorbeeld van positieve veiligheid in de praktijk. De bouwstenen van de campagne (landelijke consistentie, publieksinzicht, verbindende communicatie, signalering, draagvlak) sluiten aan op het 4C-model (p10). Leidt naar de bewustzijnsvideo (p16) en de enquête (p17).
 
 #### Inhoud (letterlijk)
 - «Wat · Rookvrij» · «Campagne»
@@ -1241,7 +1263,7 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 **Bouwstenen** als lijst met link «→ Enquête».
 
 #### Links (uit)
-- «→ Enquête» → p18
+- «→ Enquête» → p17
 
 #### Media
 - Geen.
@@ -1250,15 +1272,15 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 - Magazine_V1.pptx, dia 10
 
 #### Open punten
-- [ ] Link naar de bewustzijnsvideo (p17) toevoegen?
+- [ ] Link naar de bewustzijnsvideo (p16) toevoegen?
 
-### p17 · Bewustzijnsvideo: roken
+### p16 · Bewustzijnsvideo: roken
 
-`pages/17-rookvrij-video.html` · Menutitel: «Bewustzijnsvideo: roken» · Status: placeholder
+`pages/16-rookvrij-video.html` · Menutitel: «Bewustzijnsvideo: roken» · Status: placeholder
 
 **Kernboodschap:** PLACEHOLDER (afhankelijk van de video).
 
-**Verhaal:** Toont de bewustzijnsvideo met de boodschap over roken in het stadion, als onderdeel van de bouwsteen «verbindende communicatie» (p16).
+**Verhaal:** Toont de bewustzijnsvideo met de boodschap over roken in het stadion, als onderdeel van de bouwsteen «verbindende communicatie» (p15).
 
 #### Inhoud (letterlijk)
 - «Wat · Rookvrij» · «Bewustzijnsvideo» · «Bewustzijnsvideo: roken»
@@ -1267,11 +1289,11 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 - «Video volgt Bewustzijnsvideo roken · bestand: bewustzijnsvideo-roken.mp4»
 
 #### Interactie en verborgen inhoud
-**Videoplaats** (placeholder). Links terug naar p16 en door naar p18.
+**Videoplaats** (placeholder). Links terug naar p15 en door naar p17.
 
 #### Links (uit)
-- «← Samen naar een rookvrij stadion» → p16
-- «Wat vinden supporters? De enquête →» → p18
+- «← Samen naar een rookvrij stadion» → p15
+- «Wat vinden supporters? De enquête →» → p17
 
 #### Media
 - `poster-rookvrije-generatie.jpg` · alt: «Poster 'Rookvrij: op weg naar een rookvrije generatie'»
@@ -1302,15 +1324,15 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 - Popup «Rookvrij Juichen · zo zijn de video's gemaakt»: opdracht en hoofdvraag; aanpak (design thinking, voxpops en diepte-interviews, observatie, ASE-model, storyboards, geteste AI-conceptvideo's; grootste invloeden: sociale druk, verslaving, gewenning, bereikbaarheid rookzone); wat opviel (weinig roken op de tribune, vooral in de omloop; aanspreken lastig; niet iedere steward gaf dezelfde uitleg → korte briefing); beperkingen (kleine testgroep, effect niet gemeten).
 - Bron: Overeem, D., Koerts, F., Koster, F., Graafmans, J., Mars, S., & Kromhof, D. (2026). *Rookvrij Juichen*: verantwoordingsdossier (21 januari 2026), handleiding en eindpresentatie. Saxion, Smart Solutions 25/26, in opdracht van GRASS (opdrachtgever Danny Plas).
 - ⚠ Tegenstrijdigheid in de bronnen: de handleiding noemt 20 seconden én «ongeveer 15 seconden»; het dossier besluit tot 15 seconden. Magazine volgt 15 seconden.
-- Aansluiting: take-away 5 sluit aan op de les uit de praktijk (p20) en het kader «Kansen voor wie de veiligheid verzorgt» (p21).
+- Aansluiting: take-away 5 sluit aan op de les uit de praktijk (p19) en het kader «Kansen voor wie de veiligheid verzorgt» (p20).
 
-### p18 · Hoe denken supporters over roken en het rookverbod?
+### p17 · Hoe denken supporters over roken en het rookverbod?
 
-`pages/18-enquete-deelname.html` · Menutitel: «Enquête roken 1/3: deelname & mening» · Status: concept
+`pages/17-enquete-deelname.html` · Menutitel: «Enquête roken 1/3: deelname & mening» · Status: concept
 
 **Kernboodschap:** Een op de zes respondenten rookt in het stadion; het verbod is bekend, maar draagvlak ontbreekt bij rokers.
 
-**Verhaal:** Eerste van drie enquêtepagina's, samengenomen over drie clubs: wie rookt, waar en wat men van het verbod vindt. Levert het publieksinzicht dat de campagne (p16) als fundament noemt. Leidt naar beleving en reactie (p19).
+**Verhaal:** Eerste van drie enquêtepagina's, samengenomen over drie clubs: wie rookt, waar en wat men van het verbod vindt. Levert het publieksinzicht dat de campagne (p15) als fundament noemt. Leidt naar beleving en reactie (p18).
 
 #### Inhoud (letterlijk)
 - «Wat · Rookvrij» · «Enquête 1/3»
@@ -1341,8 +1363,8 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
   - «Uitvoering: studenten van het Saxion Smart Solutions Semester, begeleiding Justin Meerenburgh.»
 
 #### Links (uit)
-- «Verder: beleving & reactie →» → p19
-- Paginanavigatie: «Deelname & mening» → p18 · «Beleving & reactie» → p19 · «Stemmen & conclusie» → p20
+- «Verder: beleving & reactie →» → p18
+- Paginanavigatie: «Deelname & mening» → p17 · «Beleving & reactie» → p18 · «Stemmen & conclusie» → p19
 
 #### Media
 - Geen.
@@ -1355,13 +1377,13 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 #### Open punten
 - [ ] ⚠ Enquête: «onbekend» tegenover «bekend»; n = 1.739 tegenover 2.149; Excel-labels «negatief» bij positieve items.
 
-### p19 · Stille ergernis op de tribune
+### p18 · Stille ergernis op de tribune
 
-`pages/19-enquete-beleving.html` · Menutitel: «Enquête roken 2/3: beleving & reactie» · Status: concept
+`pages/18-enquete-beleving.html` · Menutitel: «Enquête roken 2/3: beleving & reactie» · Status: concept
 
 **Kernboodschap:** Niet-rokers ergeren zich, maar de meesten ondernemen geen actie; een laagdrempelig meldinstrument kan helpen.
 
-**Verhaal:** Laat de beleving van niet-rokers en hun (gebrek aan) reactie zien, met een citaat uit de enquête. Verbindt de enquête met het meldinstrument (p22). Leidt naar de conclusie (p20).
+**Verhaal:** Laat de beleving van niet-rokers en hun (gebrek aan) reactie zien, met een citaat uit de enquête. Verbindt de enquête met het meldinstrument (p21). Leidt naar de conclusie (p19).
 
 #### Inhoud (letterlijk)
 - «Wat · Rookvrij» · «Enquête 2/3»
@@ -1378,8 +1400,8 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 **Grafieken** (eigen widget); citaat; link «Meldinstrument →».
 
 #### Links (uit)
-- «Meldinstrument →» → p22
-- Paginanavigatie: «Deelname & mening» → p18 · «Beleving & reactie» → p19 · «Stemmen & conclusie» → p20
+- «Meldinstrument →» → p21
+- Paginanavigatie: «Deelname & mening» → p17 · «Beleving & reactie» → p18 · «Stemmen & conclusie» → p19
 
 #### Media
 - Geen.
@@ -1390,13 +1412,13 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 #### Open punten
 - [x] n gelijkgetrokken naar 2.149 (zie Werkpunten, data-integriteit).
 
-### p20 · Bekend met het verbod betekent niet mee eens
+### p19 · Bekend met het verbod betekent niet mee eens
 
-`pages/20-enquete-conclusie.html` · Menutitel: «Enquête roken 3/3: stemmen & conclusie» · Status: concept
+`pages/19-enquete-conclusie.html` · Menutitel: «Enquête roken 3/3: stemmen & conclusie» · Status: concept
 
 **Kernboodschap:** Rokers zien roken als deel van de stadioncultuur; de oplossing ligt in draagvlak en alternatieven, niet alleen in handhaving.
 
-**Verhaal:** Sluit de enquête af met de open antwoorden en de conclusie, en koppelt terug naar de campagne (p16) en de beleving (p19).
+**Verhaal:** Sluit de enquête af met de open antwoorden en de conclusie, en koppelt terug naar de campagne (p15) en de beleving (p18).
 
 #### Inhoud (letterlijk)
 - «Wat · Rookvrij» · «Enquête 3/3»
@@ -1423,7 +1445,7 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 - «Over het onderzoek» · «Naar de campagne →»
 
 #### Interactie en verborgen inhoud
-**Commentaren** met aantallen; popup «Over het onderzoek»; tooltips; links terug naar p16 en p19.
+**Commentaren** met aantallen; popup «Over het onderzoek»; tooltips; links terug naar p15 en p18.
 - **Achterkant flipkaart:**
   - «Voor niet-rokers verhoogt een rookvrij stadion de gastvrijheid, vooral rondom gezondheid (45%) en kinderen (34%).»
   - «Zie beleving →»
@@ -1441,9 +1463,9 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
   - «Uitvoering: Saxion Smart Solutions Semester, begeleiding Justin Meerenburgh. Groep 1: Luka Evelo, Indy de Groot, Nina ter Harmsel, Romée Jacobs, Tim Kuik, Luuk Meijer, Senna Noordman. Groep 2: Jill van Dijk, Liz Koeleman, Rico Kroef, Nomi Kruiper, Charlotte Legters, Finn Lesscher, Isa Notkamp.»
 
 #### Links (uit)
-- «Zie beleving →» → p19
-- «Naar de campagne →» → p16
-- Paginanavigatie: «Deelname & mening» → p18 · «Beleving & reactie» → p19 · «Stemmen & conclusie» → p20
+- «Zie beleving →» → p18
+- «Naar de campagne →» → p15
+- Paginanavigatie: «Deelname & mening» → p17 · «Beleving & reactie» → p18 · «Stemmen & conclusie» → p19
 
 #### Media
 - Geen.
@@ -1452,7 +1474,7 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 - grass-enquete-roken-infographic.html (aangeleverd 2026-11)
 
 #### Les uit de praktijk
-«Les uit de praktijk» · «Het verbod is bekend, maar niet altijd begrepen: waarom mag het buiten niet, en wat zijn de gevolgen? En iemand aanspreken voelt lastig: wie ben ik om er iets van te zeggen, en wat als hij een grote mond geeft? Heldere regels en steun voor wie aanspreekt helpen.» (verwijzing in de .md: enquête p18–20, aanspreken p19) *(bron: enquête p20 «buitenlucht-misverstand», «NVWA-boetes onbekend»; reacties op roken p19; gebruiker: handelingsverlegenheid, angst voor een grote mond)*  *(doorgevoerd in de HTML als tooltip)*
+«Les uit de praktijk» · «Het verbod is bekend, maar niet altijd begrepen: waarom mag het buiten niet, en wat zijn de gevolgen? En iemand aanspreken voelt lastig: wie ben ik om er iets van te zeggen, en wat als hij een grote mond geeft? Heldere regels en steun voor wie aanspreekt helpen.» (verwijzing in de .md: enquête p17–19, aanspreken p18) *(bron: enquête p19 «buitenlucht-misverstand», «NVWA-boetes onbekend»; reacties op roken p18; gebruiker: handelingsverlegenheid, angst voor een grote mond)*  *(doorgevoerd in de HTML als tooltip)*
 
 #### Open punten
 - Geen.
@@ -1463,13 +1485,13 @@ Samen naar een rookvrij stadion: aanpak, bewustzijn en wat supporters vinden.
 
 Stewards als gastheer en als ogen en oren in het stadion.
 
-### p21 · Stewards als gastheer
+### p20 · Stewards als gastheer
 
-`pages/21-stewardtraining.html` · Menutitel: «Stewardtraining: stewards als gastheer» · Status: placeholder
+`pages/20-stewardtraining.html` · Menutitel: «Stewardtraining: stewards als gastheer» · Status: placeholder
 
 **Kernboodschap:** Stewards bepalen mede of het stadion gastvrij of gecontroleerd aanvoelt; training helpt hen gastheer te zijn en vroeg te signaleren.
 
-**Verhaal:** Opent het hoofdstuk Stewards: waarom training belangrijk is (gezicht van de club, weerstand voorkomen, vroeg signaleren). Het derde punt leidt naar het meldinstrument (p22).
+**Verhaal:** Opent het hoofdstuk Stewards: waarom training belangrijk is (gezicht van de club, weerstand voorkomen, vroeg signaleren). Het derde punt leidt naar het meldinstrument (p21).
 
 #### Inhoud (letterlijk)
 - «Wat · Stewards» · «Training»
@@ -1489,7 +1511,7 @@ Geen interactie behalve de link «Meld wat er gebeurt →».
 - (i) bij «Weerstand voorkomen»: «Ook politieonderzoek ziet dat ongetrainde stewards moeite hebben om adequaat op te treden (Wolsink e.a., 2023, p. 29). Training maakt het verschil.» *(v18)*
 
 #### Links (uit)
-- «Meld wat er gebeurt →» → p22
+- «Meld wat er gebeurt →» → p21
 
 #### Media
 - `stewardtraining-miniatuur.jpg` · alt: «Miniatuur: stewardtraining bij het stadion»
@@ -1502,13 +1524,13 @@ Geen interactie behalve de link «Meld wat er gebeurt →».
 #### Open punten
 - [ ] PLACEHOLDER: opzet en resultaten van de stewardtraining.
 
-### p22 · Meld wat er gebeurt tijdens de wedstrijd
+### p21 · Meld wat er gebeurt tijdens de wedstrijd
 
-`pages/22-melden.html` · Menutitel: «Meld wat er gebeurt» · Status: concept
+`pages/21-melden.html` · Menutitel: «Meld wat er gebeurt» · Status: concept
 
 **Kernboodschap:** Melden van zowel positieve als negatieve ervaringen stimuleert eigenaarschap en maakt vroeg bijsturen mogelijk.
 
-**Verhaal:** Toont vier conceptontwerpen: drie stewardmeldingen (Heracles, GA Eagles, FC Twente) en een fanmelding (ClubAssist), en de bouwstenen van een goed meldinstrument. Sluit aan op «leren van elke verandering» (p05) en de enquête (p19). Na de stewards volgt het interieur (p23).
+**Verhaal:** Toont vier conceptontwerpen: drie stewardmeldingen (Heracles, GA Eagles, FC Twente) en een fanmelding (ClubAssist), en de bouwstenen van een goed meldinstrument. Sluit aan op «leren van elke verandering» (p05) en de enquête (p18). Na de stewards volgt het interieur (p22).
 
 #### Inhoud (letterlijk)
 - «Wat · Stewards» · «Meldinstrument»
@@ -1564,13 +1586,13 @@ Geen interactie behalve de link «Meld wat er gebeurt →».
 
 De omgeving als stille gastheer.
 
-### p23 · Interieur
+### p22 · Interieur
 
-`pages/23-interieur.html` · Menutitel: «Interieur» · Status: concept
+`pages/22-interieur.html` · Menutitel: «Interieur» · Status: concept
 
 **Kernboodschap:** Een doordacht interieur stuurt gedrag zonder controlerend over te komen.
 
-**Verhaal:** Introduceert ruimtelijk ontwerp als stille gastheer, met een afvinklijst van ontwerpdoelen (o.a. sociale controle, doorstroming, minder spanningsplekken). Leidt naar de drie clubconcepten (p24, p25, p26).
+**Verhaal:** Introduceert ruimtelijk ontwerp als stille gastheer, met een afvinklijst van ontwerpdoelen (o.a. sociale controle, doorstroming, minder spanningsplekken). Leidt naar de drie clubconcepten (p23, p24, p25).
 
 #### Inhoud (letterlijk)
 - «Wat · Interieur» · «Ruimtelijk ontwerp»
@@ -1601,9 +1623,9 @@ De omgeving als stille gastheer.
 **Checklist** (eigen widget, «vink af ✓»); tooltips; drie kaarten naar de clubconcepten.
 
 #### Links (uit)
-- «FC Twente De Rode Draad →» → p24
-- «Go Ahead Eagles De Adelaarsroute →» → p25
-- «Heracles Almelo Verbinding →» → p26
+- «FC Twente De Rode Draad →» → p23
+- «Go Ahead Eagles De Adelaarsroute →» → p24
+- «Heracles Almelo Verbinding →» → p25
 
 #### Media
 - `twente-f3-b.jpg`
@@ -1622,9 +1644,9 @@ De omgeving als stille gastheer.
 
 Ontwerpconcepten per club.
 
-### p24 · De Rode Draad (FC Twente)
+### p23 · De Rode Draad (FC Twente)
 
-`pages/24-fc-twente.html` · Menutitel: «FC Twente · De Rode Draad» · Status: concept
+`pages/23-fc-twente.html` · Menutitel: «FC Twente · De Rode Draad» · Status: concept
 
 **Kernboodschap:** Een rode draad door het stadion leidt supporters intuïtief en versterkt clubgevoel: nudging via ruimtelijk ontwerp.
 
@@ -1648,7 +1670,7 @@ Ontwerpconcepten per club.
 - «← Interieur»
 
 #### Interactie en verborgen inhoud
-**Fasetabs** met beeldgalerij (lightbox) en tooltips; popup «Ons antwoord is nudging»; link terug naar p23.
+**Fasetabs** met beeldgalerij (lightbox) en tooltips; popup «Ons antwoord is nudging»; link terug naar p22.
 - **Tabblad:**
   - «Duidelijke signing zorgt voor snelle oriëntatie en een prettige gebruikerservaring. Bezoekers vinden intuïtief hun weg.»
   - «Toegepast: de visualiteit van tekst en vaknummers vergroten, in combinatie met de rode draad die supporters van aankomst tot hun vak naar binnen leidt.»
@@ -1673,7 +1695,7 @@ Ontwerpconcepten per club.
   - «Het doelgericht inrichten van een fysieke omgeving kan gewenst gedrag stimuleren en ongewenst gedrag ontmoedigen. Door psychologisch te ontwerpen kan er een stadionomgeving gecreëerd worden waar veiligheid niet voelt als controle, maar als vanzelfsprekendheid. De bezoekers worden niet gecorrigeerd, maar begeleid.»
 
 #### Links (uit)
-- «← Interieur» → p23
+- «← Interieur» → p22
 
 #### Media
 - `twente-f2-c.jpg` · alt: «FC Twente: ontwerpimpressie»
@@ -1698,13 +1720,13 @@ Ontwerpconcepten per club.
 #### Open punten
 - [ ] Ontwerpers van het concept vermelden.
 
-### p25 · De Adelaarsroute (Go Ahead Eagles)
+### p24 · De Adelaarsroute (Go Ahead Eagles)
 
-`pages/25-go-ahead-eagles.html` · Menutitel: «Go Ahead Eagles · De Adelaarsroute» · Status: concept
+`pages/24-go-ahead-eagles.html` · Menutitel: «Go Ahead Eagles · De Adelaarsroute» · Status: concept
 
 **Kernboodschap:** De Adelaarsroute verbindt plein, supportershome en hallen tot één gastvrije route.
 
-**Verhaal:** Ontwerpconcept in vier fasen (signing & nudging, IJsseltribune & B-Side, supportershome, plein). Leidt naar de video over Go Ahead Eagles (p25).
+**Verhaal:** Ontwerpconcept in vier fasen (signing & nudging, IJsseltribune & B-Side, supportershome, plein). Leidt naar de video over Go Ahead Eagles (p24).
 
 #### Inhoud (letterlijk)
 - «Wat · Clubconcepten» · «Go Ahead Eagles»
@@ -1727,7 +1749,7 @@ Ontwerpconcepten per club.
 - «← Interieur»
 
 #### Interactie en verborgen inhoud
-Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
+Als p23: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
 - **Tabblad:**
   - «Duidelijke signing zorgt voor snelle oriëntatie en een prettige gebruikerservaring. Bezoekers vinden intuïtief hun weg.»
   - «Toegepast: de visualiteit van tekst en vaknummers vergroten, in combinatie met de rode draad die supporters van aankomst tot hun vak naar binnen leidt.»
@@ -1752,7 +1774,7 @@ Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
   - «Het doelgericht inrichten van een fysieke omgeving kan gewenst gedrag stimuleren en ongewenst gedrag ontmoedigen. Door psychologisch te ontwerpen kan er een stadionomgeving gecreëerd worden waar veiligheid niet voelt als controle, maar als vanzelfsprekendheid. De bezoekers worden niet gecorrigeerd, maar begeleid.»
 
 #### Links (uit)
-- «← Interieur» → p23
+- «← Interieur» → p22
 
 #### Media
 - `gae-f4-b.jpg` · alt: «Go Ahead Eagles: ontwerpimpressie»
@@ -1774,13 +1796,13 @@ Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
 - [ ] Ontwerpers van het concept vermelden.
 - [ ] Tekst «Toegepast: … rode draad» op deze pagina komt van FC Twente: klopt dat voor Go Ahead Eagles?
 
-### p26 · Verbinding (Heracles Almelo)
+### p25 · Verbinding (Heracles Almelo)
 
-`pages/26-heracles-almelo.html` · Menutitel: «Heracles Almelo · Verbinding» · Status: concept
+`pages/25-heracles-almelo.html` · Menutitel: «Heracles Almelo · Verbinding» · Status: concept
 
 **Kernboodschap:** Verbinding tussen spelers, supporters en club als ontwerpprincipe voor het stadion.
 
-**Verhaal:** Ontwerpconcept in vier fasen (signing, clubcultuur, verlichting, verbinding). Sluit de clubconcepten af; daarna volgt fan-interactie (p27).
+**Verhaal:** Ontwerpconcept in vier fasen (signing, clubcultuur, verlichting, verbinding). Sluit de clubconcepten af; daarna volgt fan-interactie (p26).
 
 #### Inhoud (letterlijk)
 - «Wat · Clubconcepten» · «Heracles Almelo»
@@ -1805,7 +1827,7 @@ Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
 - «← Interieur»
 
 #### Interactie en verborgen inhoud
-Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
+Als p23: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
 - **Tabblad:**
   - «Duidelijke signing zorgt voor snelle oriëntatie en een prettige gebruikerservaring. Bezoekers vinden intuïtief hun weg.»
   - «Toegepast: kolommen zwart-wit in de strepen van Heracles te schilderen met vaknummers, in combinatie met wegwijsborden in overeenkomend lettertype vanuit de huisstijl van Heracles.»
@@ -1832,7 +1854,7 @@ Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
   - «“Hoe kan de huidige balans tussen veiligheid, gastvrijheid en voetbalsfeer in de stadionomgeving bij Heracles Almelo worden geanalyseerd en vertaald naar een ruimtelijk ontwerp dat zowel functioneel, veilig als mensgericht is en verbinding naar voren laat komen?”»
 
 #### Links (uit)
-- «← Interieur» → p23
+- «← Interieur» → p22
 
 #### Media
 - `heracles-f2-a.jpg` · alt: «Heracles Almelo: ontwerpimpressie»
@@ -1861,13 +1883,13 @@ Als p24: fasetabs met galerij, tooltips, popup «Ons antwoord is nudging».
 
 Supporters actief betrekken en positief gedrag belonen.
 
-### p27 · Geef positief gedrag een podium
+### p26 · Geef positief gedrag een podium
 
-`pages/27-gamificatie.html` · Menutitel: «Fan-interactie: audio-gamificatie» · Status: concept
+`pages/26-gamificatie.html` · Menutitel: «Fan-interactie: audio-gamificatie» · Status: concept
 
 **Kernboodschap:** Audio-gamificatie zet tribunespanning om in collectief enthousiasme door positief gedrag te belonen.
 
-**Verhaal:** Opent het hoofdstuk Fan-interactie: publieksgeluid gekoppeld aan visuele beloningen maakt supporters medescheppers van de sfeer (pijler «actieve betrokkenheid» in Positive Safety.md). Leidt naar de vier interventieconcepten (p28).
+**Verhaal:** Opent het hoofdstuk Fan-interactie: publieksgeluid gekoppeld aan visuele beloningen maakt supporters medescheppers van de sfeer (pijler «actieve betrokkenheid» in Positive Safety.md). Leidt naar de vier interventieconcepten (p27).
 
 #### Inhoud (letterlijk)
 - «Wat · Fan-interactie» · «Audio-gamificatie»
@@ -1901,7 +1923,7 @@ Supporters actief betrekken en positief gedrag belonen.
   - [media] `belonen-bottle-shaker.jpg` · «Bottle Shaker demo»
 
 #### Links (uit)
-- «Naar de vier interventieconcepten →» → p28
+- «Naar de vier interventieconcepten →» → p27
 
 #### Media
 - Geen.
@@ -1920,13 +1942,13 @@ Supporters actief betrekken en positief gedrag belonen.
 #### Wijzigingslog
 - 2026-12-01: demo-tabs Bottle Shaker en Banner Battle tonen nu de aangeleverde animaties (omgezet van GIF naar MP4, ca. 1–2 MB); Fan Video en Anthem Builder openen YouTube (https://youtu.be/rVmCTLWyxtg, https://youtu.be/XgwmT0AeHZg). *(doorgevoerd in de HTML)*
 
-### p28 · Vier interventieconcepten
+### p27 · Vier interventieconcepten
 
-`pages/28-vier-concepten.html` · Menutitel: «Vier interventieconcepten» · Status: concept
+`pages/27-vier-concepten.html` · Menutitel: «Vier interventieconcepten» · Status: concept
 
 **Kernboodschap:** Supportersenergie kan worden omgezet in positieve betrokkenheid door te activeren, belonen, kanaliseren en verbinden.
 
-**Verhaal:** Vier concepten (Fan Video, Bottle Shaker, Banner Battle, Anthem Builder) maken de vier strategieën concreet; Banner Battle is zelf te spelen. Daarna volgt «Aan de slag» met het canvas (p30).
+**Verhaal:** Vier concepten (Fan Video, Bottle Shaker, Banner Battle, Anthem Builder) maken de vier strategieën concreet; Banner Battle is zelf te spelen. Daarna volgt «Aan de slag» met het canvas (p29).
 
 #### Inhoud (letterlijk)
 - «Wat · Fan-interactie» · «Vier interventieconcepten»
@@ -1997,24 +2019,24 @@ Zelf interventies ontwerpen en evalueren.
 - 2026-12-01: bij omdraaien van een kaart verdwijnen titel en demo-knop van de voorkant (stonden door de tekst heen). *(doorgevoerd in de HTML)*
 - 2026-12-01: kaarten Belonen en Kanaliseren spelen de animaties (MP4, in een lus, zonder geluid); demo Activeren → YouTube https://youtu.be/rVmCTLWyxtg; demo Verbinden → YouTube https://youtu.be/XgwmT0AeHZg. *(doorgevoerd in de HTML)*
 
-### p29 · Zo begin je
+### p28 · Zo begin je
 
-`pages/29-zo-begin-je.html` · Menutitel: «Zo begin je» · Status: concept
+`pages/28-zo-begin-je.html` · Menutitel: «Zo begin je» · Status: concept
 
 **Kernboodschap:** Begin klein: kies één gedrag, begrijp waar het ontstaat, kies ingrepen per fase, zorg voor draagvlak, en meet wat het doet. Zo werk je aan veiligheid aan de voorkant.
 
-**Verhaal:** Beantwoordt de vierde vraag van de lezer («Hoe begin ik?») en vat het magazine samen in vijf stappen, elk met links naar de pagina's waar je die stap uitwerkt. Stap 4 haakt in op processen die clubs al kennen (vooroverleg en evaluatie van de wedstrijd). Leidt naar het canvas (p30).
+**Verhaal:** Beantwoordt de vierde vraag van de lezer («Hoe begin ik?») en vat het magazine samen in vijf stappen, elk met links naar de pagina's waar je die stap uitwerkt. Stap 4 haakt in op processen die clubs al kennen (vooroverleg en evaluatie van de wedstrijd). Leidt naar het canvas (p29).
 
 #### Inhoud (letterlijk)
 - «Aan de slag» · «Eerste stappen» · «Zo begin je» (accent: «begin»)
 - «Positieve veiligheid hoef je niet in één keer in te voeren. Begin met één gedrag, en bouw van daaruit verder. Zo werk je aan veiligheid aan de voorkant.»
 - Vijf stappen:
-  1. «Kies één gedrag» · «Concreet en zichtbaar, bijvoorbeeld roken op de tribune.» → «Rookvrij →» (p16)
+  1. «Kies één gedrag» · «Concreet en zichtbaar, bijvoorbeeld roken op de tribune.» → «Rookvrij →» (p15)
   2. «Zoek uit waar het ontstaat» · «Op welk moment van de reis, en langs welke route: bewust of uit gewoonte?» → «Guest journey →» (p11), «Twee routes →» (p07)
-  3. «Kies ingrepen per fase» · «Ontwerp de omgeving, zet een campagne op, rust stewards toe.» → «Ontwerpen →» (p08), «Campagne →» (p10), «Stewards →» (p21)
+  3. «Kies ingrepen per fase» · «Ontwerp de omgeving, zet een campagne op, rust stewards toe.» → «Ontwerpen →» (p08), «Campagne →» (p10), «Stewards →» (p20)
   4. «Zorg voor draagvlak» · «Betrek vroeg wie mag beslissen, en de supporters zelf. Neem het mee in het vooroverleg en de evaluatie van de wedstrijd.» → «Causaal netwerk →» (p09), «De groep →» (p06)
   5. «Meet, leer en deel» · «Leg vast wat werkt, ook als het goed gaat, en deel het als goed praktijkvoorbeeld.» → «Monitoring →» (p13)
-- «Werk je interventie uit: Canvas positieve veiligheid →» (p30)
+- «Werk je interventie uit: Canvas positieve veiligheid →» (p29)
 
 #### Interactie en verborgen inhoud
 - Geen; vijf kaarten met links.
@@ -2025,13 +2047,13 @@ Zelf interventies ontwerpen en evalueren.
 #### Wijzigingslog
 - 2026-11-30: nieuwe pagina vóór het canvas. *(doorgevoerd in de HTML)*
 
-### p30 · Canvas positieve veiligheid
+### p29 · Canvas positieve veiligheid
 
-`pages/30-canvas.html` · Menutitel: «Canvas positieve veiligheid» · Status: concept
+`pages/29-canvas.html` · Menutitel: «Canvas positieve veiligheid» · Status: concept
 
 **Kernboodschap:** Het canvas is een gespreksmiddel, een praatplaat: club, KNVB en partners bespreken er samen een interventie mee, en zien waar de barrières en de kansen liggen.
 
-**Verhaal:** Opent «Aan de slag»: wat het canvas is en de uitkomst van 14 besproken interventies, die als inspiratie dienen; de onderzoeksopzet staat in de popup «Over het onderzoek». Elk vak van het canvas heeft een popup. Leidt naar het zelf invullen (p31).
+**Verhaal:** Opent «Aan de slag»: wat het canvas is en de uitkomst van 14 besproken interventies, die als inspiratie dienen; de onderzoeksopzet staat in de popup «Over het onderzoek». Elk vak van het canvas heeft een popup. Leidt naar het zelf invullen (p30).
 
 #### Inhoud (letterlijk)
 - «Aan de slag» · «Evaluatiecanvas»
@@ -2115,7 +2137,7 @@ Zelf interventies ontwerpen en evalueren.
   - «Detectie van ongewenste spreekkoren Automatische herkenning van discriminerende of ongewenste spreekkoren»
 
 #### Links (uit)
-- «Vul het canvas zelf in →» → p31
+- «Vul het canvas zelf in →» → p30
 
 #### Media
 - `evaluatiecanvas-template.jpg` · alt: «Evaluatiecanvas audiovisuele interventies binnen voetbalstadions (template)»
@@ -2134,13 +2156,13 @@ Zelf interventies ontwerpen en evalueren.
 - 2026-11-30 · «Hoe het canvas tot stand kwam» → popup «Over het onderzoek»; interventielijst als inspiratie *(doorgevoerd in de HTML)*
 
 
-### p31 · Evaluatiecanvas invullen
+### p30 · Evaluatiecanvas invullen
 
-`pages/31-canvas-invullen.html` · Menutitel: «Evaluatiecanvas invullen» · Status: concept
+`pages/30-canvas-invullen.html` · Menutitel: «Evaluatiecanvas invullen» · Status: concept
 
 **Kernboodschap:** Lezers vullen het canvas zelf in voor hun eigen interventie of bekijken het voorbeeld Fan Cam.
 
-**Verhaal:** Activeert de lezer: het canvas als werkinstrument met stoplichtmodel. Sluit «Aan de slag» af; daarna volgt «Wie» (p32).
+**Verhaal:** Activeert de lezer: het canvas als werkinstrument met stoplichtmodel. Sluit «Aan de slag» af; daarna volgt «Wie» (p31).
 
 #### Inhoud (letterlijk)
 - «Aan de slag» · «Canvas invullen» · «Titel:» (vrij invulveld)
@@ -2195,7 +2217,7 @@ Zelf interventies ontwerpen en evalueren.
   - «Todo / opmerkingen» en «Toelichting» (i): «Onderbouw je oordeel. Bij oranje: welke aanpassingen zijn nodig? Bij groen: hoe en wanneer voer je het uit? Bij rood: waarom niet?»
 
 #### Links (uit)
-- «← Achtergrond» → p30
+- «← Achtergrond» → p29
 
 #### Media
 - Geen.
@@ -2217,13 +2239,13 @@ Zelf interventies ontwerpen en evalueren.
 
 De mensen en bronnen achter het project.
 
-### p32 · Samen voor een gastvrij en veilig stadion
+### p31 · Samen voor een gastvrij en veilig stadion
 
-`pages/32-partners.html` · Menutitel: «Partners» · Status: review
+`pages/31-partners.html` · Menutitel: «Partners» · Status: review
 
 **Kernboodschap:** GRASS is een samenwerking van hogescholen, drie clubs, technologie- en veiligheidspartners, de KNVB en SIA.
 
-**Verhaal:** Opent «Wie» met alle partners en hun rol. De clubs linken naar hun concepten (p24, p25, p26).
+**Verhaal:** Opent «Wie» met alle partners en hun rol. De clubs linken naar hun concepten (p23, p24, p25).
 
 #### Inhoud (letterlijk)
 - «Wie» · «Partners»
@@ -2274,10 +2296,10 @@ De mensen en bronnen achter het project.
   - «Go Ahead Eagles Co-creatie, implementatie, evaluatie»: «Locatie voor co-creatie, implementatie en evaluatie van interventies → conceptpagina»
 
 #### Links (uit)
-- «Heracles Almelo Co-creatie, implementatie, evaluatie» → p26
-- «FC Twente Co-creatie, implementatie, evaluatie» → p24
-- «Go Ahead Eagles Co-creatie, implementatie, evaluatie» → p25
-- Paginanavigatie: «Partners» → p32 · «Onderzoekers» → p33 · «Bronnen» → p34
+- «Heracles Almelo Co-creatie, implementatie, evaluatie» → p25
+- «FC Twente Co-creatie, implementatie, evaluatie» → p23
+- «Go Ahead Eagles Co-creatie, implementatie, evaluatie» → p24
+- Paginanavigatie: «Partners» → p31 · «Onderzoekers» → p32 · «Bronnen» → p33
 - Overige links: zie de tooltips hierboven.
 
 #### Media
@@ -2298,9 +2320,9 @@ De mensen en bronnen achter het project.
 - 2026-11-30 · Logo's en websites per partner; SIA als ondertitel i.p.v. zwarte kaart *(doorgevoerd in de HTML)*
 
 
-### p33 · De onderzoekers
+### p32 · De onderzoekers
 
-`pages/33-onderzoekers.html` · Menutitel: «Onderzoekers» · Status: concept
+`pages/32-onderzoekers.html` · Menutitel: «Onderzoekers» · Status: concept
 
 **Kernboodschap:** De mensen achter GRASS: een team van Saxion en Windesheim met expertise in technologie, gastvrijheid en ethiek.
 
@@ -2326,7 +2348,7 @@ De mensen en bronnen achter het project.
 Kaarten; e-maillinks (mailto) bij alle twaalf.
 
 #### Links (uit)
-- Paginanavigatie: «Partners» → p32 · «Onderzoekers» → p33 · «Bronnen» → p34
+- Paginanavigatie: «Partners» → p31 · «Onderzoekers» → p32 · «Bronnen» → p33
 - `mailto:` per onderzoeker (zie kaarten)
 
 #### Media
@@ -2344,9 +2366,9 @@ Kaarten; e-maillinks (mailto) bij alle twaalf.
 - 2026-12-01: Alejandro Moreno Celleri toegevoegd (12 kaarten, vóór Egbert en Peter).
 - 2026-12-01: e-mailadressen toegevoegd; bijdrage Ben van Oeveren teruggebracht tot «Projectleiding» (ML-pipeline kwam uit een presentatie van Ben) *(doorgevoerd in de HTML)*
 
-### p34 · Projecten, publicaties en auteurs
+### p33 · Projecten, publicaties en auteurs
 
-`pages/34-bronnen.html` · Menutitel: «Projecten, publicaties en auteurs» · Status: concept
+`pages/33-bronnen.html` · Menutitel: «Projecten, publicaties en auteurs» · Status: concept
 
 **Kernboodschap:** Verder lezen: projecten en publicaties uit GRASS.
 
@@ -2358,17 +2380,17 @@ Kaarten; e-maillinks (mailto) bij alle twaalf.
 - Kolom «Uit GRASS»: Kaptein (2026) → canvas · Maassen (2026) → guest journey · Overeem e.a. (2026) → video · GRASS (2025) WP1-diagnose ongewenst gedrag → causaal netwerk · GRASS (2025) WP1-diagnose rookvrij stadion → rookvrij · GRASS (2025) Onderzoek naar ongewenst gedrag: stewards → stewards *(v16)*
 - Kolom «Literatuur en beleid» (alfabetisch, elk met link naar de pagina): Balm (2021) · Brehm (1966) · Card & Dahl (2011) · Cialdini e.a. (1976) · De Boer, Heylen & Teeuw (2014) · De la Mar (2019) · Hollnagel (2014) · Mehrabian (1971) · Pickton & Broderick (2001) · Pijls e.a. (2017) · Raad van Europa (2016) · Stott e.a. (2007) · Stott, Hoggett & Pearson (2012) · Wann (2006) · Wolsink e.a. (2023) *(v16; Wolsink v18)*
 
-- Kolom «Literatuur en beleid»: «European Club Association (2020). *Fan of the Future: Defining modern football fandom*. ECA.» → p31
+- Kolom «Literatuur en beleid»: «European Club Association (2020). *Fan of the Future: Defining modern football fandom*. ECA.» → p30
 
 #### Interactie en verborgen inhoud
-Lijst met links naar p05, p12, p13, p30.
+Lijst met links naar p05, p12, p13, p29.
 
 #### Links (uit)
-- «→ canvas» → p30
+- «→ canvas» → p29
 - «→ rivier & dam» → p05
 - «→ monitoring» → p13
 - «→ beleving» → p12
-- Paginanavigatie: «Partners» → p32 · «Onderzoekers» → p33 · «Bronnen» → p34
+- Paginanavigatie: «Partners» → p31 · «Onderzoekers» → p32 · «Bronnen» → p33
 
 #### Media
 - Geen.
